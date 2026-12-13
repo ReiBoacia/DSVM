@@ -3,6 +3,7 @@
 #include <objbase.h>
 #include <dlgs.h>
 #include <commdlg.h>
+#include <commctrl.h>
 #include <aclapi.h>
 #include <string.h>
 
@@ -64,17 +65,37 @@ static int desktop(App *a)
     CHECK(settings_load(a) && a->prefs.language==2 && !a->prefs.binary && !a->prefs.welcome);
     return 0;
 }
+/* The hidden test simulates up to 192 DPI even on small hosted desktops.
+   Let it request the full 780 x 640 DIP rectangle beyond the monitor edge.
+   Keep the real window procedure, logical-width assertions and hit tests. */
+static LRESULT CALLBACK dpi_test_bounds(HWND hwnd,UINT msg,WPARAM wp,LPARAM lp,
+                                       UINT_PTR id,DWORD_PTR data)
+{
+    (void)id;(void)data;
+    LRESULT result=DefSubclassProc(hwnd,msg,wp,lp);
+    if(msg==WM_GETMINMAXINFO){
+        MINMAXINFO *limits=(MINMAXINFO *)lp;
+        if(limits->ptMaxTrackSize.x<1560)limits->ptMaxTrackSize.x=1560;
+        if(limits->ptMaxTrackSize.y<1280)limits->ptMaxTrackSize.y=1280;
+    }
+    return result;
+}
 static int dpi_layout(App *a)
 {
     UINT dpis[]={96,120,144,168,192};RECT start;
     CHECK(GetWindowRect(a->hwnd,&start));
+    CHECK(SetWindowSubclass(a->hwnd,dpi_test_bounds,1,0));
+    printf("display=%dx%d\n",GetSystemMetrics(SM_CXSCREEN),GetSystemMetrics(SM_CYSCREEN));
     for (unsigned i=0;i<5;i++) {
         RECT at={start.left,start.top,start.left+MulDiv(780,dpis[i],96),start.top+MulDiv(640,dpis[i],96)};
         SendMessageW(a->hwnd,0x02e0,MAKEWPARAM(dpis[i],dpis[i]),(LPARAM)&at);
-        CHECK(a->dpi==dpis[i] && layout(a) && a->width>600 && a->scrollMax>=0);
+        CHECK(a->dpi==dpis[i] && layout(a));
+        printf("test dpi=%u width=%d scrollMax=%d\n",a->dpi,a->width,a->scrollMax);
+        CHECK(a->width>600 && a->scrollMax>=0);
         CHECK(click(a,NAV+7) && click(a,LANG+2) && click(a,NAV));
         for (size_t j=0;j<a->hitCount;j++) CHECK(a->hits[j].rect.right>a->hits[j].rect.left);
     }
+    CHECK(RemoveWindowSubclass(a->hwnd,dpi_test_bounds,1));
     ShowWindow(a->hwnd,SW_MAXIMIZE);CHECK(IsZoomed(a->hwnd));
     ShowWindow(a->hwnd,SW_RESTORE);CHECK(!IsZoomed(a->hwnd));
     return 0;

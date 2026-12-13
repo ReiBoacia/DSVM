@@ -33,4 +33,4 @@ History and index use version 2 of their respective SQLite schemas. Recent analy
 
 The script refuses existing package paths. It installs the Release payload, checks the expected list and release PE fields, then writes a manifest covering every other file. Verify the ZIP with `Get-FileHash -Algorithm SHA256` against its independent .sha256 file. Unpack the whole archive to a fresh folder. This procedure rebuilds the application from source. PE timestamps, toolchain versions, file times and compression can affect the bytes.
 
-CI builds and runs tests on Windows with read-only checkout and no publish job. TDM-GCC is checked locally. Local tests cannot establish hosted runner success.
+CI uses the Windows Server 2025 runner with Visual Studio 2022 for the DWM assertions. The synthetic DPI test permits a hidden window larger than the host screen so the requested 780 × 640 DIP layout fits at 200% scaling. CI builds and runs tests with read-only checkout and no publish job. TDM-GCC is checked locally. Local tests cannot establish hosted runner success.

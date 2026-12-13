@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   msvc:
-    runs-on: windows-2022
+    runs-on: windows-2025
     timeout-minutes: 45
     strategy:
       fail-fast: false
