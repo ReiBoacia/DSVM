@@ -1,0 +1,6 @@
+SQLite 3.55.0
+Official amalgamation: https://www.sqlite.org/2026/sqlite-amalgamation-3550000.zip
+Archive SHA3-256: d1ae05ff834bde94ce8d795034d3727ea12fae09711b96703539ba580b824214
+SQLite source is dedicated to the public domain by its authors.
+https://sqlite.org/copyright.html
+Original notices are retained in sqlite3.c and sqlite3.h.

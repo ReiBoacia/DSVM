@@ -1,0 +1,32 @@
+#include <windows.h>
+#ifndef DSVM_ORIGINAL_FILENAME
+#define DSVM_ORIGINAL_FILENAME "DSVM-CLI.exe\0"
+#endif
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Disk Space Visualization & Management\0"
+            VALUE "FileVersion", "1.0.0.0\0"
+            VALUE "OriginalFilename", DSVM_ORIGINAL_FILENAME
+            VALUE "CompanyName", "Rei\0"
+            VALUE "LegalCopyright", L"Copyright \x00A9 2026 Rei\0"
+            VALUE "Comments", "v1.0.0\0"
+            VALUE "ProductName", "DSVM\0"
+            VALUE "ProductVersion", "1.0.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

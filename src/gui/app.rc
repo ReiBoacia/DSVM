@@ -1,0 +1,10 @@
+#include <windows.h>
+#include "explorer.rc"
+#include "history.rc"
+#include "report.rc"
+#include "automation.rc"
+1 RT_MANIFEST "app.manifest"
+101 ICON "dsvm.ico"
+
+#define DSVM_ORIGINAL_FILENAME "DSVM.exe\0"
+#include "version.rc"

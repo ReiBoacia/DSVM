@@ -1,0 +1,4 @@
+# UTF-8. switch|priority|axis|category|extension-list or absolute directory
+# Higher priority wins. First matching line wins ties.
+on|10|format|project-dataset|dsvmdata,dsvm.tar.gz
+off|20|usage|local-scratch|%TEMP%

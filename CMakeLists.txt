@@ -1,0 +1,91 @@
+cmake_minimum_required(VERSION 3.22)
+project(DSVM VERSION 1.0.0 LANGUAGES C)
+set(DSVM_DISPLAY_VERSION "v${PROJECT_VERSION}")
+
+if(NOT WIN32 OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "DSVM requires a 64-bit Windows x86-64 target.")
+endif()
+include(CheckCSourceCompiles)
+check_c_source_compiles("#if !defined(_M_X64) && !defined(__x86_64__)\n#error x86-64 required\n#endif\nint main(void){return 0;}" DSVM_TARGET_X64)
+if(NOT DSVM_TARGET_X64)
+    message(FATAL_ERROR "Select an x86-64 toolchain.")
+endif()
+set(CMAKE_C_STANDARD 17)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+set(CMAKE_C_EXTENSIONS OFF)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_compile_definitions(UNICODE _UNICODE _WIN32_WINNT=0x0A00 WINVER=0x0A00 WIN32_LEAN_AND_MEAN NOMINMAX)
+if(MSVC)
+    add_compile_options(/W4 /utf-8)
+else()
+    add_compile_options(-Wall -Wextra -Wpedantic -finput-charset=UTF-8)
+endif()
+
+add_library(dsvm_core STATIC src/core/storage.c src/platform/windows/volumes.c
+    src/platform/windows/path.c src/scanner/scan.c src/analyzer/directories.c src/platform/windows/metadata.c
+    src/analyzer/inventory.c src/analyzer/classification.c src/analyzer/large.c
+    src/duplicate/duplicates.c src/cleanup/catalog.c src/cleanup/rules.c src/cleanup/providers.c
+    src/cleanup/detect.c src/cleanup/accounting.c)
+target_link_libraries(dsvm_core PUBLIC bcrypt shell32 ole32 uuid shlwapi)
+target_include_directories(dsvm_core PUBLIC include PRIVATE src/core)
+add_library(dsvm_sqlite STATIC third_party/sqlite/sqlite3.c)
+target_include_directories(dsvm_sqlite PUBLIC third_party/sqlite)
+target_compile_definitions(dsvm_sqlite PRIVATE SQLITE_THREADSAFE=1 SQLITE_OMIT_LOAD_EXTENSION SQLITE_DQS=0 SQLITE_TEMP_STORE=2)
+if(MSVC)
+    target_compile_options(dsvm_sqlite PRIVATE /W0 /bigobj)
+else()
+    target_compile_options(dsvm_sqlite PRIVATE -w)
+endif()
+add_library(dsvm_history STATIC src/history/database.c src/history/save.c src/history/compare.c src/history/query.c)
+target_compile_definitions(dsvm_history PRIVATE DSVM_HISTORY_VERSION="${DSVM_DISPLAY_VERSION}")
+target_include_directories(dsvm_history PUBLIC include PRIVATE src/core)
+target_link_libraries(dsvm_history PUBLIC dsvm_core PRIVATE dsvm_sqlite)
+add_library(dsvm_index STATIC src/index/index.c src/index/database.c src/index/rows.c src/index/journal.c)
+target_include_directories(dsvm_index PUBLIC include PRIVATE src/core)
+target_link_libraries(dsvm_index PUBLIC dsvm_history PRIVATE dsvm_sqlite advapi32)
+add_library(dsvm_automation STATIC src/automation/schedule.c src/automation/model.c
+    src/automation/store.c src/automation/worker.c)
+target_include_directories(dsvm_automation PUBLIC include PRIVATE src/core)
+target_link_libraries(dsvm_automation PUBLIC dsvm_index)
+enable_language(RC)
+add_executable(DSVM-CLI src/gui/version.rc src/cli/main.c src/cli/index.c src/cli/analysis.c src/cli/history.c src/cli/cleanup.c)
+target_link_libraries(DSVM-CLI PRIVATE dsvm_automation)
+target_compile_definitions(DSVM-CLI PRIVATE DSVM_VERSION_W=L"${DSVM_DISPLAY_VERSION}")
+add_library(dsvm_gui STATIC src/gui/settings.c src/gui/recent.c src/gui/surface.c src/gui/theme.c src/gui/tasks.c
+    src/gui/product.c src/gui/navigation.c src/gui/report.c src/gui/report_ui.c src/gui/report_rows.c
+    src/gui/index_ui.c src/gui/automation.c src/gui/automation_page.c src/gui/automation_dialog.c src/gui/automation_shell.c
+    src/gui/render.c src/gui/pages.c src/gui/hardware.c src/gui/visual.c src/gui/window.c src/gui/view_model.c src/gui/workspace.c
+    src/gui/browser.c src/gui/dialogs.c src/gui/history_ui.c src/gui/history_page.c src/gui/cleanup_page.c src/gui/cache_estimate.c src/gui/cache_panel.c)
+target_link_libraries(dsvm_gui PUBLIC dsvm_automation dwmapi comdlg32 gdi32 user32 advapi32 comctl32 shlwapi uxtheme PRIVATE dsvm_sqlite)
+target_include_directories(dsvm_gui PUBLIC src/gui PRIVATE src/core)
+target_compile_definitions(dsvm_gui PUBLIC DSVM_TAG_W=L"v${PROJECT_VERSION}" PRIVATE DSVM_VERSION_W=L"${DSVM_DISPLAY_VERSION}")
+set_property(SOURCE src/gui/app.rc APPEND PROPERTY OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/src/gui/dsvm.ico;${PROJECT_SOURCE_DIR}/src/gui/report.rc;${PROJECT_SOURCE_DIR}/src/gui/version.rc")
+add_executable(DSVM WIN32 src/gui/main.c src/gui/app.rc)
+target_link_libraries(DSVM PRIVATE dsvm_gui)
+if(MSVC)
+    target_link_options(DSVM PRIVATE /MANIFEST:NO)
+endif()
+if(MINGW)
+    target_link_options(DSVM PRIVATE -municode -static)
+    target_link_options(DSVM-CLI PRIVATE -municode -static)
+endif()
+add_custom_command(TARGET DSVM POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_directory
+    "${PROJECT_SOURCE_DIR}/locales" "$<TARGET_FILE_DIR:DSVM>/locales"
+    COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:DSVM>/config"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${PROJECT_SOURCE_DIR}/config/classification.rules"
+    "$<TARGET_FILE_DIR:DSVM>/config/classification.rules"
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${PROJECT_SOURCE_DIR}/config/cleanup.rules"
+    "$<TARGET_FILE_DIR:DSVM>/config/cleanup.rules")
+if(MSVC)
+    target_link_options(DSVM PRIVATE /PDBALTPATH:%_PDB%)
+    target_link_options(DSVM-CLI PRIVATE /PDBALTPATH:%_PDB%)
+endif()
+include(CTest)
+if(BUILD_TESTING)
+    add_subdirectory(tests)
+endif()
+install(FILES third_party/sqlite/NOTICE.txt DESTINATION third_party/sqlite)
+install(FILES config/classification.rules config/cleanup.rules DESTINATION config)
+install(DIRECTORY locales DESTINATION .)
+install(TARGETS DSVM DSVM-CLI RUNTIME DESTINATION .)
+install(FILES LICENSE NOTICE.txt THIRD_PARTY_NOTICES.md USAGE.md USAGE_zh-CN.md DESTINATION .)

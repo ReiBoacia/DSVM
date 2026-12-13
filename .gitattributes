@@ -1,0 +1,5 @@
+* text=auto eol=lf
+LICENSE -text
+third_party/sqlite/NOTICE.txt -text
+*.jpg binary
+*.ico binary

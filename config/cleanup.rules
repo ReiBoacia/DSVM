@@ -1,0 +1,3 @@
+# UTF-8. Off by default. Use only for a verified application cache.
+# id|enabled|category|display name|target|file match|excluded subtree|risk|impact
+custom.example.cache|0|applications|Example application cache|%LOCALAPPDATA%\ExampleApp\Cache|*.cache|Keep|R2|Cache entries may need rebuilding.
