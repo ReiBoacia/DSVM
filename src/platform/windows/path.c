@@ -50,6 +50,7 @@ DWORD ds_path(const wchar_t *input, wchar_t **out)
     if (len < 3 || !drive_path(full)) goto done;
     while (len > 3 && full[len - 1] == L'\\') full[--len] = 0;
     if (len + 5 > 32767) { error = ERROR_FILENAME_EXCED_RANGE; goto done; }
+    if(ds_protected_path(full)){error=ERROR_ACCESS_DENIED;goto done;}
     wchar_t root[4] = {full[0], L':', L'\\', 0};
     error = ds_local_root(root);
     if (error) goto done;

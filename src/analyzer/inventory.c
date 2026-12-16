@@ -40,7 +40,8 @@ static void missed(const wchar_t *path, bool dir, DsvmReason why, DWORD e, void 
     if (!ds_add(*n, 1, n))
         t->r->error = ERROR_ARITHMETIC_OVERFLOW;
     ds_issue(t, path,
-             why == DSVM_REPARSE       ? L"reparse"
+             why == DSVM_EXCLUDED      ? L"excluded"
+             : why == DSVM_REPARSE       ? L"reparse"
              : why == DSVM_PLACEHOLDER ? L"placeholder"
                                        : L"scan",
              e);

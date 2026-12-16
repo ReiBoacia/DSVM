@@ -1,4 +1,4 @@
-#include "report.h"
+#include "semantic_ui.h"
 #include "internal.h"
 #include <string.h>
 #define HEAD(...) const wchar_t *cols[]={__VA_ARGS__};if(!rp_columns(r,cols,ARRAYSIZE(cols)))return false
@@ -194,9 +194,73 @@ static bool history_rows(Report *r)
     if(rc && !rp_stopped(r))r->error=ERROR_READ_FAULT;
     return !r->error;
 }
+/* The scan gate pins the same inventory for the complete write. Identifiers
+   in a hidden export are local row references, never names or path hashes. */
+static bool insight_rows(Report *r)
+{
+    const SmSet *set=&r->insights->display;
+    const DsvmSemantic *s=&set->result;
+    const DsvmAnalysis *a=&set->inventory;
+    if(!set->ready||s->count!=a->count||s->count!=r->inventory->data.count)return false;
+    const wchar_t *cols[]={L"row",L"path",L"logical_bytes",L"charged_bytes",L"mode",L"summary",
+        L"type",L"type_state",L"type_basis",L"format",L"format_state",L"format_basis",
+        L"location",L"location_state",L"location_basis",L"purpose",L"purpose_state",L"purpose_basis",
+        L"detail",L"detail_state",L"detail_basis",L"file_owner",L"owner_state",L"owner_basis",
+        L"module",L"module_state",L"module_basis",L"location_id",L"owner_id",L"module_id",
+        L"conflicts",L"support",L"needs",L"checked_flags",L"suffix_hint",L"directory_word_hint",L"store_entry_type",L"engine_check",L"catalog_note",
+        L"layout_hint",L"layout_scope",L"layout_rule",L"layout_evidence",L"allocation_state",L"membership_state"};
+    if(!rp_columns(r,cols,ARRAYSIZE(cols)))return false;
+    for(size_t j=0;j<r->semantic_count;j++){
+        if((j&127u)==0&&rp_stopped(r))return false;
+        uint32_t i=r->semantic_ids?r->semantic_ids[j]:(uint32_t)j;
+        if(i>=s->count)return false;
+        const SemFile *f=s->rows+i;
+        const DsvmFile *item=&a->entries[i].file;
+        const wchar_t *v[ARRAYSIZE(cols)]={0};
+        wchar_t n[10][32]={{0}},text[600]={0};
+        swprintf(n[0],32,L"%u",i+1);v[0]=n[0];v[1]=r->hide?NULL:ex_path(item->path);
+        swprintf(n[1],32,L"%llu",item->logical_bytes);v[2]=n[1];
+        swprintf(n[2],32,L"%llu",sem_charge(a,i));v[3]=n[2];
+        v[4]=f->assessed==SEM_BASIC?L"basic":f->assessed==SEM_SMART?L"smart":L"deep";
+        if(!r->hide){sem_description(s,f,r->chinese,text,ARRAYSIZE(text));v[5]=text;}
+        unsigned conflicts=0;
+        for(unsigned k=0;k<SL_COUNT+2;k++){
+            SemFact fact=k<SL_COUNT?f->facts[k]:(k==SL_COUNT?f->owner_fact:f->module_fact);
+            if(sem_conflict(fact))conflicts|=1u<<k;
+            unsigned at=6+k*3;
+            if(k<SL_COUNT){
+                if(k==SL_SCOPE&&r->hide)v[at]=sem_group_name(fact.value,r->chinese);
+                else v[at]=sem_fact_name(s,f,k,r->chinese);
+            }else if(!r->hide)v[at]=sem_relation_name(s,fact,r->chinese);
+            v[at+1]=sem_conflict(fact)?L"conflict":sem_known(fact)?L"checked":sem_trust(fact)==ST_LIKELY?L"inferred":
+                sem_trust(fact)==ST_HINT?L"hint":L"unresolved";
+            v[at+2]=sem_basis_name(fact.basis,r->chinese);
+        }
+        swprintf(n[3],32,L"%u",f->scope);v[27]=n[3];
+        swprintf(n[4],32,L"%u",(unsigned)f->owner_fact.value);v[28]=n[4];
+        swprintf(n[5],32,L"%u",(unsigned)f->module_fact.value);v[29]=n[5];
+        swprintf(n[6],32,L"%u",conflicts);v[30]=n[6];
+        v[31]=sem_special(f,r->chinese);v[32]=sem_need(f,r->chinese);
+        swprintf(n[7],32,L"%u",f->checks);v[33]=n[7];v[34]=sem_suffix_hint(f->public_hint,r->chinese);
+        v[35]=sem_directory_hint(f->directory_hint,r->chinese);v[36]=sem_store_kind(f->store_kind,r->chinese);v[37]=sem_engine_note(f,r->chinese);
+        v[38]=sem_catalog_note(s,f,r->chinese);
+        wchar_t rule[64];
+        if(f->layout_rule&&!r->hide){
+            v[39]=sem_layout_label(s,f->layout_rule,r->chinese);
+            v[40]=sem_layout_location(s,f)?L"location_only":L"candidate";
+            swprintf(rule,ARRAYSIZE(rule),L"%hs",sem_layout_id(s,f->layout_rule));v[41]=rule;
+            v[42]=sem_layout_basis(s,f->layout_rule,r->chinese);
+        }
+        v[43]=sem_allocation_text(sem_allocation(a,i),r->chinese);
+        v[44]=sem_attribution_text(sem_attribution(f),r->chinese);
+        if(!rp_row(r,cols,v,ARRAYSIZE(v)))return false;
+    }
+    return !rp_stopped(r);
+}
 bool rp_data(Report *r)
 {
     switch(r->type){
+    case RP_SEMANTIC:return r->insights&&insight_rows(r);
     case RP_VOLUMES:return volumes(r);
     case RP_TASKS:return task_rows(r);
     case RP_CACHE:return cache_rows(r);

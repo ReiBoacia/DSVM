@@ -1,9 +1,10 @@
+#include "hub.h"
+#include "semantic_ui.h"
 #include "product.h"
 #define W(zh,en) ex_word(a,L##zh,L##en)
 #include "automation_ui.h"
 #include "cleanup_ui.h"
 #include <math.h>
-static const wchar_t glyphs[]={0xe7f1,0xe8b7,0xe9f9,0xe8c8,0xea99,0xe9ec,0xe81c,0xe713};
 static TextId phase(DsvmPhase p)
 {
     switch (p) {
@@ -26,32 +27,6 @@ static void count_text(uint64_t n,wchar_t *buf) {swprintf(buf,48,L"%llu",(unsign
 static void amount(const App *a,bool known,uint64_t n,wchar_t *buf)
 {
     if (known) size_text(a,n,buf,64);else swprintf(buf,64,L"%ls",tr(a,T_unknown));
-}
-static void sidebar(Canvas *c,int width)
-{
-    App *a=c->a;Theme *t=&a->theme;bool wide=width>80;
-    pr_icon(c,16,11,36);
-    if(wide)label(c,61,10,width-64,38,L"DSVM",F_SUBTITLE,t->ink,0);
-    pr_summary(c,width);
-    int step=(a->height-132)/8;if(step>48)step=48;
-    int row=step<40?step-2:38;
-    for (int i=0;i<8;i++) {
-        int y=i==7?a->height-8-row:103+i*step+(i>3?14:0),id=NAV+i;
-        bool active=a->page==i;
-        if (active || a->hot==id || a->focus==id) box(c,9,y,width-18,row,7,active?t->selected:t->raised,a->focus==id?t->ink:active?t->selected:t->raised);
-        if (active) box(c,10,y+row/2-9,4,18,2,t->accent,t->accent);
-        if (i==5) {
-            POINT points[4];const int coords[][2]={{24,25},{30,18},{35,21},{43,12}};
-            for (int j=0;j<4;j++) points[j]=(POINT){gui_scale(a,coords[j][0]),gui_scale(a,y+coords[j][1])};
-            SetDCPenColor(c->dc,t->ink);Polyline(c->dc,points,4);
-        } else {
-            wchar_t g[]={glyphs[i],0};label(c,18,y,32,row,g,F_ICON,t->ink,DT_CENTER);
-        }
-        if (wide) label(c,57,y,width-64,row,tr(a,(TextId)(T_overview+i)),F_BODY,t->ink,0);
-        hit(c,id,9,y,width-18,row,true);
-    }
-    box(c,16,103+4*step+4,width-32,1,0,t->line,t->line);
-    box(c,width-1,16,1,a->height-32,0,t->line,t->line);
 }
 static void distribution(Canvas *c,int x,int y,int w,const DsvmCategory *items,size_t n)
 {
@@ -212,7 +187,7 @@ static void volume_card(Canvas *c,int k,int x,int y,int w,int h)
     }
     int unit=(w-12)/3,at=y+h-48;
     if(busy)button(c,CANCEL_SCAN,x,at,unit,32,tr(a,T_cancel),0,true);
-    else button(c,SCAN+k,x,at,unit,32,tr(a,T_analyze),1,ready);
+    else button(c,SCAN+k,x,at,unit,32,a->prefs.skipInsights?tr(a,T_analyze):sm_mode(a,a->sem?a->sem->mode:SEM_SMART),1,ready&&!sm_busy(a));
     button(c,PR_DRIVE+k,x+unit+6,at,unit,32,W("目录分析","Folders"),0,ready);
     button(c,DETAILS+k,x+unit*2+12,at,w-2*unit-12,32,busy?tr(a,T_progress):W("详细信息","Details"),0,true);
 }
@@ -251,8 +226,8 @@ static int device_details(Canvas *c,int k,int x,int y,int w)
     swprintf(buf,800,L"%ls  (%lc:)   ·   %ls",v->label,*v->root,*v->filesystem?v->filesystem:tr(a,T_unknown));
     label(c,x,y,w,28,buf,F_SUBTITLE,t->ink,0);y+=34;
     for(size_t i=0;i<set->count;i++){
-        DiskInfo *d=set->items+i;hardware_line(a,d,tmp,320);
-        swprintf(buf,800,L"%ls %lu    %ls",W("磁盘","Disk"),d->number,tmp);
+        DiskInfo *d=set->items+i;rc_hardware(a,d,tmp,320);
+        gui_copy(buf,tmp,800);
         label(c,x,y,w,26,buf,F_BODY,t->ink,0);y+=28;
         if(d->error){swprintf(buf,800,L"%ls · Win32 %lu",tr(a,T_unknown),d->error);label(c,x,y,w,20,buf,F_SMALL,t->muted,0);y+=22;}
     }
@@ -391,12 +366,18 @@ static int settings(Canvas *c,int x,int y,int w)
     return option_row(c,x,y,w,T_units,UNITS,units,2,s->binary);
     }
     if(a->settingsTab==1){
+    y=rc_acceleration(c,x,y,w)+15;
     label(c,x,y+6,w,31,W("扫描与分析","Scan and analysis"),F_SUBTITLE,a->theme.ink,0);y+=44;
     const wchar_t *sections[]={W("快速扫描记录","File index and scan mode"),W("自动化与监控","Automation and monitoring"),W("系统托盘及通知","System tray and notifications")};
     const int ids[]={IM_OPEN,AM_OPEN,AM_SYSTEM};
     int cols=w<660?1:3;
     for(int i=0;i<3;i++)button(c,ids[i],x+i%cols*(w/cols),y+i/cols*37,cols==1?278:w/cols-6,31,sections[i],0,true);
     y+=37*(3/cols);
+    button(c,AUTO_INSIGHTS,x,y+6,w<330?w:330,32,
+        s->skipInsights?W("扫描后自动识别用途  ·  关","Identify purposes after scan  ·  Off"):
+            W("扫描后自动识别用途  ·  开","Identify purposes after scan  ·  On"),s->skipInsights?0:2,true);
+    label(c,x,y+44,w,24,W("用本机智能模式核对文件头和清单，可随时停止。","Smart mode checks headers and manifests locally. Stop at any time."),F_SMALL,a->theme.muted,0);
+    y+=75;
     return hu_draw(c,x,y+12,w)+14;
     }
     label(c,x,y,w,30,W("本地数据及隐私","Local data and privacy"),F_SUBTITLE,a->theme.ink,0);y+=32;
@@ -424,13 +405,16 @@ static int prompt(Canvas *c,int x,int y,int w)
     }
     RECT r={gui_scale(a,x+18),gui_scale(a,y+c->yoff+105),gui_scale(a,x+w-18),gui_scale(a,y+c->yoff+163)};
     SelectObject(c->dc,a->fonts[F_BODY]);SetTextColor(c->dc,t->muted);
-    DrawTextW(c->dc,tr(a,scan?T_confirmText:T_exitText),-1,&r,DT_WORDBREAK|DT_NOPREFIX);
+    const wchar_t *message=scan&&!a->prefs.skipInsights?
+        W("只读清点后，将在本机核对文件头、清单与目录以识别用途。可以在设置中关闭。","After the inventory, Smart mode checks file headers, manifests and folders locally. You can turn this off in Settings."):
+        tr(a,scan?T_confirmText:T_exitText);
+    DrawTextW(c->dc,message,-1,&r,DT_WORDBREAK|DT_NOPREFIX);
     button(c,DISMISS_DIALOG,x+16,y+166,100,32,tr(a,T_cancel),0,true);
     button(c,CONFIRM,x+124,y+166,w-140>200?200:w-140,32,tr(a,scan?T_start:T_exit),1,true);return y+236;
 }
 void draw_pages(Canvas *c)
 {
-    App *a=c->a;int side=66;
+    App *a=c->a;int side=rc_side(a);if(c->record)a->hub.editShown=false;
     a->product->hint[0]=0;
     int clip=SaveDC(c->dc);
     IntersectClipRect(c->dc,a->dialog?0:gui_scale(a,rail_width(a)),0,gui_scale(a,a->width),gui_scale(a,a->height-24));
@@ -448,26 +432,28 @@ void draw_pages(Canvas *c)
             label(c,x,y,w-76,27,W("本机自动保存文件名、路径和分析统计，可在隐私设置中关闭。","Names, paths and statistics are saved locally. Turn this off in Privacy."),F_SMALL,a->theme.muted,0);
             button(c,ACK_RESULTS,x+w-72,y,72,26,W("知道了","Got it"),0,true);y+=34;
         }
+        if(a->product->first&&a->prefs.welcome&&!a->product->panel&&!a->page&&a->detail<0){
+            rc_link(c,PR_GUIDE,x,y,154,26,W("首次使用？查看引导","New here? Quick start"),false);y+=30;
+        }
         if (a->banner>=0) {
             box(c,x,y,w,40,7,a->theme.raised,a->theme.line);
             label(c,x+12,y,w-102,40,a->notice[0]?a->notice:tr(a,(TextId)a->banner),F_SMALL,a->theme.ink,0);
             button(c,DISMISS,x+w-77,y+6,70,28,tr(a,T_dismiss),0,true);y+=50;
         }
         if(a->product->panel){y=pr_draw(c,x,y,w);goto finish;}
-        bool stack=!a->page && w<505;
-        label(c,x,y,w-100-(!a->page && !stack?104:0),42,heading,F_TITLE,a->theme.ink,0);
-        button(c,PR_EXPORT,x+w-94,y+5,94,32,W("导出…","Export…"),0,!a->report);
-        if(!a->page)button(c,a->detail<0?REFRESH:BACK,stack?x:x+w-198,y+(stack?46:5),96,32,a->detail<0?tr(a,T_refresh):W("返回","Back"),0,a->detail>=0||!a->enumeration.thread);
-        y+=stack?84:44;
-        if((!a->page && a->detail<0) || a->page>=4){label(c,x,y,w,23,pr_subtitle(a),F_SMALL,a->theme.muted,0);y+=30;}
-        else y+=12;
-        if (a->page>=1 && a->page<=3) y=ex_draw(c,x,y,w);
-        else if (a->page==4) y=cu_ui_draw(c,x,y,w);
+        y=rc_header(c,x,y,w,heading);
+        if(!a->page && (a->detail>=0||a->hub.view.overview==2))y=sm_overview(c,x,y,w);
+        if(a->page>=1 && a->page<=3)y=rc_files(c,x,y,w);
+        else if(a->page==4)y=rc_clean(c,x,y,w);
         else if (a->page==7 && a->indexes->open)y=im_draw(c,x,y,w);
         else if (a->page==7 && a->automation && a->automation->open)y=am_draw(c,x,y,w);
         else if (a->page==7) y=settings(c,x,y,w);
         else if (a->page==5 || a->page==6)y=hu_draw(c,x,y,w);
-        else if (a->page==0) y=a->detail<0?overview(c,x,y,w):details(c,a->detail,x,y,w);
+        else if (a->page==0){
+            if(a->detail>=0)y=details(c,a->detail,x,y,w);
+            else if(a->hub.view.overview==2)y=overview(c,x,y,w);
+            else y=rc_overview(c,x,y,w);
+        }
         else {box(c,x,y,w,108,12,a->theme.surface,a->theme.line);
             label(c,x+20,y+24,w-40,60,tr(a,T_coming),F_SUBTITLE,a->theme.muted,DT_CENTER);y+=108;}
     }
@@ -481,7 +467,8 @@ finish:
     if(!a->dialog){
         int width=rail_width(a);
         /* The rail uses the same DWM backdrop as the body throughout motion. */
-        sidebar(c,width);
+        rc_sidebar(c,width);
     }
+    rc_overlay(c);
     pr_hint(c);
 }

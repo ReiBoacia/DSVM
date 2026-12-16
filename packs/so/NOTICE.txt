@@ -1,0 +1,10 @@
+DSVM SO 1.1, P1 explicit unknown, native inference pack
+Required Notice: Copyright © 2026 Rei
+DSVM project terms are in LICENSE in the core package.
+
+Local DSVM training artefact. 14,713 learned parameters. The binary also
+contains the finite reference set and calibration data. This model scores
+candidates. A score does not establish file ownership, integrity or safety.
+No raw user paths, contents or private survey records are in this pack.
+The manifest records both the source ONNX digest and this binary's digest.
+Requires the matching DSVM 1.1 release. Do not use with 1.0.0.

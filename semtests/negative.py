@@ -1,0 +1,40 @@
+import struct,json,tempfile,sys
+from pathlib import Path
+from contracts import execute,rows,tensor,png,toc,U,Q,snapshot
+def run():
+    folder=Path(sys.argv[2]).resolve();folder.mkdir(exist_ok=True,parents=True)
+    temp=tempfile.TemporaryDirectory(prefix='negative-',dir=folder)
+    base=Path(temp.name)
+    def put(p,b):
+        f=base/p;f.parent.mkdir(parents=True,exist_ok=True);f.write_bytes(b)
+    put('mismatch/model.safetensors.index.json',b'{"weight_map":{"missing.weight":"model.safetensors"}}')
+    put('mismatch/model.safetensors',tensor())
+    put('unlisted/model.safetensors.index.json',b'{"weight_map":{"proj.weight":"model.safetensors","q":"model.safetensors"}}')
+    put('unlisted/model.safetensors',tensor())
+    key=b'general.architecture'
+    put('lookalike.gguf',b'GGUF'+U(3)+Q(1,1,len(key))+key+U(8)+Q(4)+b'fake'+bytes(96))
+    put('forged/model.safetensors.index.json',b'{"weight_map":{"proj.weight":"model.safetensors"}}')
+    put('forged/model.safetensors',tensor()[:-2])
+    put('offset/test.utoc',toc()[:-7]+(131072).to_bytes(3,'little')+toc()[-4:])
+    put('offset/test.ucas',bytes(131072))
+    put('underflow.gguf',b'GGUF'+U(3)+Q(2,2,3)+b'foo'+U(8)+Q(2**64-1)+bytes(512))
+    put('old/forged.db',b'SQLite format 3\0'+bytes(496))
+    put('nested/bad.png',png()[:-2]+bytes(2))
+    put('ambiguous/default.json',b'{}')
+    put('assets/texture.png',b'\x89PNG\r\n\x1a\n'+bytes(512))
+    put('bin/module.dll',b'MZ'+bytes(200))
+    put('logs/debug.log',b'not-an-event')
+    put('config/options.ini',b'not-an-ini')
+    put('src/main.txt',b'unknown')
+    put('saves/slot.dat',b'unspecified')
+    put('cache/chunk.tmp',b'persist')
+    put('models/model.bin',bytes(256))
+    before=snapshot(base)
+    obj=execute(Path(sys.argv[1]).resolve(),base,'smart','--paths')
+    data=rows(obj,base)
+    bad={k:v['purpose'] for k,v in data.items() if v['purpose']!='Unknown'}
+    assert before==snapshot(base)
+    print(json.dumps({'cases':len(data),'unexpected':bad,'accepted':len(bad),'unchanged':True}))
+    temp.cleanup()
+    if bad:sys.exit(1)
+if __name__=='__main__':run()

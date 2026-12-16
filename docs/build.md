@@ -1,36 +1,33 @@
-# Building DSVM for Windows x64
+# Disk Space Visualization & Management (DSVM) v1.1.0
 
-Use a local NTFS workspace with a short path. CMake 3.31.10, Visual Studio 2022 Build Tools (MSVC x64, Windows SDK 10.0.22621.0), TDM-GCC 9.2.0 x64 and CPython 3.14.7 were used for local verification. CMake 3.22 is the declared minimum. Select x64. The Visual Studio C++ workload includes the C compiler, linker and resource compiler. TDM-GCC needs gcc, windres and mingw32-make on PATH. The two compilers can use separate terminals.
+Use a short NTFS workspace outside protected personal folders, on a local volume separate from the system drive. Some fixtures require two visible names for one object. The system drive intentionally excludes ambiguous hard links, and a cleanup test inside Documents intentionally sees no eligible temporary files. Do not weaken those checks. If your machine only has a system volume, expect these differences. The app itself supports system volumes.
 
-Use Windows PowerShell or PowerShell 7. For tests, make sure Windows PowerShell and Python are available. If CMake selects the Microsoft Store alias, pass `-DPython3_EXECUTABLE=<full path to python.exe>` at configuration. No package manager or network fetch is required. The SQLite amalgamation is included. The icon is already built. Optional tooling for the SVG is in tools.
+## MSVC x64
 
-```powershell
-# MSVC x64
-cmake -S . -B build/msvc -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
-cmake --build build/msvc --config Release --parallel 8
-ctest --test-dir build/msvc -C Release --output-on-failure
+Use Visual Studio 2022 with Desktop development with C++, the Windows SDK, CMake 3.22+ and Python 3.12. The project compiles as C17. CI uses the matching Visual Studio 2026 generator on the Windows Server 2025 runner.
 
-# TDM-GCC x64
-cmake -S . -B build/gcc -G "MinGW Makefiles" -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
-cmake --build build/gcc --parallel 8
-ctest --test-dir build/gcc -C Release --output-on-failure
+~~~powershell
+$env:DSVM_INVENTORY_ONLY='1'
+$env:PYTHONDONTWRITEBYTECODE='1'
+cmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
+cmake --build build --config Release --parallel 6
+ctest --test-dir build -C Release --no-tests=error --output-on-failure
+.\tools\package.ps1 -Build build -Output out
+~~~
 
-# MSVC portable release
-cmake -S . -B build/ship -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=OFF
-cmake --build build/ship --config Release --parallel 8
-.\tools\package.ps1 -Build build/ship -Output build/package
-```
+Repeat with Debug for checks only. Package a clean MSVC Release tree. The package script creates a fresh output directory, checks the list of install files and PE versions, and writes a ZIP and SHA-256. The archive excludes optional Deep assets.
 
-Use fresh build directories for Debug. Set `--config Debug` and `-C Debug` for MSVC. For GCC set `-DCMAKE_BUILD_TYPE=Debug` before building. Run one CTest suite at a time. The application coordinates scans across instances. Do not use parallel CTest. Add `--output-junit result.xml` to retain the individual results outside the source tree. Tests rely on an interactive Windows session for native windows, shell and window station checks. Hosted runner or policy restrictions can affect those results. Do not weaken security controls in response to a failure.
+## TDM-GCC x64
 
-## Product boundary
+With the x64 TDM-GCC 9.2 toolchain on PATH, configure a separate directory for each build type.
 
-The Windows frontends use the same C17 storage, analysis, duplicate verification, history, index, automation and cache detection libraries. The GUI uses GDI and native DWM. Source-level rules restrict product file operations. Tests cover the read-only estimator as linked into the product. A separate test frontend replays older move behavior inside a newly created synthetic cache tree. It cannot be used to configure the product. The shipping build excludes all test executables and fixture providers. No tests require a browser profile, a full drive scan, elevation or changes to a real sign-in shortcut.
+~~~powershell
+$env:DSVM_INVENTORY_ONLY='1'
+cmake -S . -B gcc-release -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+cmake --build gcc-release --parallel 6
+ctest --test-dir gcc-release -C Release --no-tests=error --output-on-failure
+~~~
 
-History and index use version 2 of their respective SQLite schemas. Recent analysis uses a separate version 1 database with its own format identifier. Never change the data format number to match the application release. The optional automation store has version 1. Test upgrades on copies with matching sidecars after a clean shutdown.
+The public suite uses self-contained synthetic fixtures and Python standard library tests. Run tests serially. The independent numerical check semantic.math is registered only when the optional DSVM_MATH_REFERENCE driver is supplied. Training and validation material is excluded. Rebuilding the application and its release package does not require any external model, private checkout or research folder. The included SQLite amalgamation, inference headers, model and catalog files are pinned inputs. The reasoning assistant checks exact binary hashes. Use only its matching optional components.
 
-## Distribution
-
-The script refuses existing package paths. It installs the Release payload, checks the expected list and release PE fields, then writes a manifest covering every other file. Verify the ZIP with `Get-FileHash -Algorithm SHA256` against its independent .sha256 file. Unpack the whole archive to a fresh folder. This procedure rebuilds the application from source. PE timestamps, toolchain versions, file times and compression can affect the bytes.
-
-CI uses the Windows Server 2025 runner with Visual Studio 2026 for the DWM assertions. The synthetic DPI test permits a hidden window larger than the host screen so the requested 780 × 640 DIP layout fits at 200% scaling. CI builds and runs tests with read-only checkout and no publish job. TDM-GCC is checked locally. Local tests cannot establish hosted runner success.
+See [GPU preparation](GPU.md), [licenses](../THIRD_PARTY_NOTICES.md) and [user guide](../USAGE.md).

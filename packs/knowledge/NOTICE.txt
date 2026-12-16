@@ -1,0 +1,23 @@
+DSVM DKB 1.1, offline knowledge pack
+Required Notice: Copyright © 2026 Rei
+DSVM project terms are in LICENSE in the core package.
+
+See catalog.json and the SQLite source table for public references.
+The rules are project-authored. The base catalog keeps its original version. public.sqlite R4 adds metadata from
+Wikidata contributors (CC0), microsoft/winget-pkgs (MIT, Microsoft Corporation)
+and github-linguist/linguist (MIT, GitHub, Inc.). See public-catalog.json,
+LICENSE-winget.txt, LICENSE-linguist.txt and THIRD_PARTY_NOTICES.md.
+The package contains no third-party
+distribution archives, private software inventory, raw paths or training set.
+No online lookup occurs. No rule or prediction grants file modification rights.
+A replacement database requires review and a matching core digest.
+
+The optional layout.dkl catalog (Windows 2026.12.15-2) contains
+165 directory templates. See layout-sources.json for per-rule origins,
+reviewed facts and version limits. Package names are only clues.
+The project owner authorized redistribution of the compiled rules and
+their source descriptions. No third-party documentation is bundled.
+
+R5 adds local evidence checks. The 23 provider reviews include six
+revisits to existing references. See provider_reviews in layout-sources.json.
+The comparison snapshots section contains only metadata and hashes.

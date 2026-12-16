@@ -56,7 +56,8 @@ DWORD ds_local_root(const wchar_t *root)
     /* Reject DOS path aliases (SUBST may hide a junction or UNC path). */
     wchar_t letter[3] = {root[0], L':', 0}, target[1024];
     if (!QueryDosDeviceW(letter, target, 1024)) return GetLastError();
-    if (!wcsncmp(target, L"\\??\\", 4)) return ERROR_NOT_SUPPORTED;
+    if (!wcsncmp(target,L"\\??\\",4) || _wcsnicmp(target,L"\\Device\\",8) ||
+        !target[8] || wcschr(target+8,L'\\')) return ERROR_NOT_SUPPORTED;
     UINT t = GetDriveTypeW(root);
     if (t == DRIVE_REMOTE) return ERROR_BAD_NETPATH;
     if (t != DRIVE_FIXED && t != DRIVE_REMOVABLE && t != DRIVE_RAMDISK && t != DRIVE_CDROM)

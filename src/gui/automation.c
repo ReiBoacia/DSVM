@@ -7,7 +7,7 @@
 bool am_lock(App *a,bool manual)
 {
     if(!a->scanGate && !recent_busy(a)){
-        HANDLE h=CreateMutexW(NULL,FALSE,L"Local\\DSVM.Scan.v1");
+        HANDLE h=CreateMutexW(NULL,FALSE,L"Local\\DSVM.Candidate11.B2.Scan");
         if(h && GetLastError()!=ERROR_ALREADY_EXISTS){
             a->scanGate=h;
             if(a->automation && a->automation->slowTimer && SetTimer(a->hwnd,1,100,NULL))

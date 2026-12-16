@@ -1,5 +1,6 @@
 #include <windows.h>
 #include "explorer.rc"
+#include "semantic.rc"
 #include "history.rc"
 #include "report.rc"
 #include "automation.rc"

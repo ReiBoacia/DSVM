@@ -4,8 +4,8 @@
 #endif
 
 1 VERSIONINFO
- FILEVERSION 1,0,0,0
- PRODUCTVERSION 1,0,0,0
+ FILEVERSION 1,1,0,0
+ PRODUCTVERSION 1,1,0,0
  FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
  FILEFLAGS 0x0L
  FILEOS VOS_NT_WINDOWS32
@@ -15,14 +15,14 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "Disk Space Visualization & Management\0"
-            VALUE "FileVersion", "1.0.0.0\0"
+            VALUE "FileDescription", "Disk Space Visualization & Management (DSVM)\0"
+            VALUE "FileVersion", "1.1.0\0"
             VALUE "OriginalFilename", DSVM_ORIGINAL_FILENAME
             VALUE "CompanyName", "Rei\0"
             VALUE "LegalCopyright", L"Copyright \x00A9 2026 Rei\0"
-            VALUE "Comments", "v1.0.0\0"
-            VALUE "ProductName", "DSVM\0"
-            VALUE "ProductVersion", "1.0.0.0\0"
+            VALUE "Comments", "v1.1.0\0"
+            VALUE "ProductName", L"Disk Space Visualization & Management (DSVM) \x00b7 \x78c1\x76d8\x7a7a\x95f4\x53ef\x89c6\x5316\x7ba1\x7406\x5de5\x5177\0"
+            VALUE "ProductVersion", "1.1.0\0"
         END
     END
     BLOCK "VarFileInfo"

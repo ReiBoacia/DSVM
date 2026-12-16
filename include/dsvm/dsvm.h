@@ -22,7 +22,7 @@ typedef void (*DsvmVolumeVisitor)(const DsvmVolume *, void *);
 DWORD dsvm_volumes(DsvmVolumeVisitor visit, void *context);
 
 typedef enum { DSVM_RUNNING, DSVM_COMPLETE, DSVM_PARTIAL, DSVM_CANCELLED, DSVM_FAILED } DsvmState;
-typedef enum { DSVM_IO, DSVM_REPARSE, DSVM_PLACEHOLDER } DsvmReason;
+typedef enum { DSVM_IO, DSVM_REPARSE, DSVM_PLACEHOLDER, DSVM_EXCLUDED } DsvmReason;
 
 typedef struct {
     DsvmState state;

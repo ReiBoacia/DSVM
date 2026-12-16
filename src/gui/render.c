@@ -1,4 +1,4 @@
-#include "product.h"
+#include "semantic_ui.h"
 #include <string.h>
 #include <math.h>
 static RECT rect(Canvas *c,int x,int y,int w,int h)
@@ -111,15 +111,44 @@ static Backing *layers(App *a,HDC dc,int w,int h)
     SetTimer(a->hwnd,74,1800,NULL);
     return b;
 }
-static void foreground(App *a,HDC dc,const RECT *clip,COLORREF fill,bool record)
+/* A rounded list box fills its interior on both canvases. Within that
+   interior black/white reconstruction is exactly opaque. Never extend
+   this to the rounded border, a popup or the translucent window margins. */
+static bool solid_list(App *a,const RECT *clip,RECT *solid)
+{
+    if(!sm_active(a)||a->dialog||a->product->hover||a->sem->more||a->sem->thread)return false;
+    RECT r={0};int n=0;
+    for(size_t k=0;k<a->hitCount;k++){
+        const Hit *h=a->hits+k;
+        if(h->id<SM_ROW||h->id>=SM_END)continue;
+        if(h->id!=SM_ROW+n)return false;
+        if(n++==0)r=h->rect;
+        else{
+            if(r.left!=h->rect.left||r.right!=h->rect.right||r.bottom!=h->rect.top)return false;
+            r.bottom=h->rect.bottom;
+        }
+    }
+    if(n<3)return false;
+    int pad=gui_scale(a,9);
+    InflateRect(&r,-pad,-pad);
+    int bottom=gui_scale(a,a->height-24);
+    if(r.bottom>bottom)r.bottom=bottom;
+    return IntersectRect(solid,&r,clip)!=0;
+}
+static void foreground(App *a,HDC dc,const RECT *clip,COLORREF fill,bool record,const RECT *opaque)
 {
     int saved=SaveDC(dc);
     if(!saved)return;
     IntersectClipRect(dc,clip->left,clip->top,clip->right,clip->bottom);
+    if(opaque)ExcludeClipRect(dc,opaque->left,opaque->top,opaque->right,opaque->bottom);
     SetDCBrushColor(dc,fill);FillRect(dc,clip,(HBRUSH)GetStockObject(DC_BRUSH));
     Canvas c={a,dc,0,record};draw_pages(&c);RestoreDC(dc,saved);
 }
 void gui_paint(App *a,HDC target)
+{
+    gui_paint_region(a,target,NULL,false);
+}
+void gui_paint_region(App *a,HDC target,const RECT *region,bool full)
 {
     RECT client;GetClientRect(a->hwnd,&client);
     int w=client.right,h=client.bottom;
@@ -131,10 +160,13 @@ void gui_paint(App *a,HDC target)
     }
     RECT clip=client,dirty;
     if(WindowFromDC(target)==a->hwnd && GetClipBox(target,&dirty)!=ERROR && IntersectRect(&dirty,&client,&dirty))clip=dirty;
+    if(region&&!IntersectRect(&clip,&clip,region))return;
     Backing *b=layers(a,target,w,h);
     if(b){
-        foreground(a,b->dark.dc,&clip,b->glass?0:a->theme.base,true);
-        if(b->glass)foreground(a,b->light.dc,&clip,RGB(255,255,255),false);
+        foreground(a,b->dark.dc,&clip,b->glass?0:a->theme.base,true,NULL);
+        RECT solid={0};
+        bool skip=!full&&b->glass&&solid_list(a,&clip,&solid);
+        if(b->glass)foreground(a,b->light.dc,&clip,RGB(255,255,255),false,skip?&solid:NULL);
         GdiFlush();
         /* The black/white transmission mask covers only invalid pixels. */
         for(int y=clip.top;y<clip.bottom;y++){
@@ -142,7 +174,13 @@ void gui_paint(App *a,HDC target)
             DWORD *dst=b->dark.bits+offset;
             if(b->glass){
                 const DWORD *src=b->light.bits+offset;
-                for(int x=clip.left;x<clip.right;x++)
+                bool opaque=skip&&y>=solid.top&&y<solid.bottom;
+                int left=opaque?solid.left:clip.right;
+                int right=opaque?solid.right:clip.right;
+                for(int x=clip.left;x<left;x++)
+                    dst[x]=(dst[x]&0xffffff)|((255u-((src[x]-dst[x])&255u))<<24);
+                for(int x=left;x<right;x++)dst[x]|=0xff000000;
+                for(int x=right;x<clip.right;x++)
                     dst[x]=(dst[x]&0xffffff)|((255u-((src[x]-dst[x])&255u))<<24);
             }else for(int x=clip.left;x<clip.right;x++)dst[x]|=0xff000000;
         }

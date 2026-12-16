@@ -2,7 +2,7 @@
 #define DSVM_EXPLORER_H
 #include "gui.h"
 enum { EX_SCOPE=500, EX_SCAN, EX_FILTER, EX_CANCEL, EX_UP, EX_TREE, EX_MAP, EX_METRIC,
-       EX_PREV, EX_NEXT, EX_CRUMB, EX_BACK, EX_DETAILS, EX_MIX, EX_SORT_NAME, EX_SORT_SIZE, EX_SORT_TIME, EX_PICK, EX_TAIL, EX_PARENT, EX_LIST, EX_MORE, EX_PRECISE, EX_KIND=530,EX_LIMIT=542, EX_ROW=600, EX_TILE=700 };
+       EX_PREV, EX_NEXT, EX_CRUMB, EX_BACK, EX_DETAILS, EX_MIX, EX_SORT_NAME, EX_SORT_SIZE, EX_SORT_TIME, EX_PICK, EX_TAIL, EX_PARENT, EX_LIST, EX_MORE, EX_PRECISE, EX_KIND=530,EX_LIMIT=542, EX_ROW=600, EX_ENTER=630, EX_TILE=700 };
 #define EX_NOTIFY (WM_APP+42)
 #define EX_BATCH 12
 #define EX_TILES 48
@@ -39,8 +39,10 @@ typedef struct {size_t child,sibling,begin,end,ordinal; uint64_t files,weak;} Br
 typedef struct Inventory {
     DsvmAnalysis data; Branch *branches; size_t first,*groupOf,*children;
     wchar_t *scope; SYSTEMTIME at; Snapshot status;
-    bool verified, stale, restored;
+    bool verified, stale, restored, insightsPending;
     Summary *cards;
+    RcTop *tops; /* Borrow paths only until ex_inventory_free. */
+    LONG *owners; /* Shared immutable analysis. Explorer projections remain private. */
 } Inventory;
 typedef struct {
     int page; size_t directory, group;
@@ -48,7 +50,7 @@ typedef struct {
 } ViewRequest;
 typedef struct Browser {
     HWND hwnd; HANDLE thread,event; SRWLOCK lock; ULONGLONG tick;
-    bool scan,modal,invalidated; int origin,resume;size_t resumeOffset,resumeSelection;
+    bool scan,modal,invalidated,runInsights; int origin,resume;size_t resumeOffset,resumeSelection;
     volatile LONG queued;
     wchar_t *scope,*runScope; wchar_t rules[32768];
     Inventory cache, incoming, parked;
@@ -71,6 +73,8 @@ uint64_t ex_basis(const Inventory *,const ViewRequest *,const Projection *,const
 COLORREF ex_color(const Theme *,const Inventory *,const ViewRow *);
 bool ex_directory_known(const Inventory *,size_t);
 void ex_inventory_free(Inventory *);
+void ex_data_release(DsvmAnalysis *,LONG **);
+bool ex_data_share(DsvmAnalysis *,LONG **,const DsvmAnalysis *,LONG **);
 bool ex_init(App *);
 bool ex_busy(const App *);
 void ex_release(App *);

@@ -1,4 +1,4 @@
-#include "product.h"
+#include "semantic_ui.h"
 #include "internal.h"
 #include <commdlg.h>
 #include <string.h>
@@ -8,6 +8,7 @@ bool rp_available(App *a,unsigned t)
 {
     if(a->report || a->closing || a->scanGate || t>=RP_TYPES)return false;
     Browser *b=a->browser;Inventory *i=&b->cache;HUI *h=a->history;
+    if(t==RP_SEMANTIC)return sm_same(a)&&!sm_busy(a)&&!ex_busy(a)&&a->sem->display.result.count>0;
     if(t==RP_VOLUMES){for(int j=0;j<26;j++)if(a->present[j])return true;return false;}
     if(t==RP_TASKS)return a->automation->model.h.records!=0;
     if(t==RP_CACHE)return a->cleanup && a->cleanup->completed && !a->cleanup->retired && a->cleanup->result.count && !cu_ui_busy(a);
@@ -20,7 +21,7 @@ static void dispose(Report *r)
 {
     if(r->thread)CloseHandle(r->thread);
     if(r->cancel)CloseHandle(r->cancel);
-    free(r->scope);free(r->dir);free(r->output);free(r);
+    free(r->semantic_ids);free(r->scope);free(r->dir);free(r->output);free(r);
 }
 static bool prepare(App *a,Report *r)
 {
@@ -33,6 +34,22 @@ static bool prepare(App *a,Report *r)
             size_t j=r->count++;r->disks[j]=a->volumes[i];r->indexes[j]=a->results[i].index;
             r->verified[j]=a->results[i].verified;r->times[j]=a->results[i].at;r->phases[j]=a->results[i].phase;
         }break;
+    case RP_SEMANTIC:{
+        const SemPanel *ins=a->sem;
+        if(!sm_same(a)||sm_busy(a)||!(r->scope=_wcsdup(ins->display.scope)))return false;
+        r->insights=ins;r->chinese=*W("中","en")==L'中';
+        r->semantic_count=ins->display.result.count;
+        if(r->filtered){
+            if(!ins->view.ids)return false;
+            size_t n=ins->view.count;
+            if(n>r->semantic_count)return false;
+            r->semantic_ids=malloc((n+1)*sizeof(uint32_t));
+            if(!r->semantic_ids)return false;
+            for(size_t k=0;k<n;k++)r->semantic_ids[k]=ins->view.ids[ins->ascending?n-1-k:k];
+            r->semantic_count=n;
+        }
+        break;
+    }
     case RP_TASKS:r->activity=a->automation->model.h;break;
     case RP_CACHE:r->cleanup=&a->cleanup->result;break;
     case RP_HISTORY:case RP_CHANGES:
@@ -58,7 +75,7 @@ static bool start_checked(App *a,unsigned t,bool json,bool filtered,bool hide,co
 {
     if(!path || !rp_available(a,t)){SetLastError(ERROR_BUSY);return false;}
     Report *r=calloc(1,sizeof(*r));if(!r){SetLastError(ERROR_OUTOFMEMORY);return false;}
-    r->type=t;r->json=json;r->hide=hide;r->filtered=filtered && t>=RP_DIRS && t<=RP_CHANGES;
+    r->type=t;r->json=json;r->hide=hide;r->filtered=filtered && ((t>=RP_DIRS&&t<=RP_CHANGES)||(t==RP_SEMANTIC&&a->sem->view.ids));
     DWORD e=ds_path(path,&r->output);
     if(!e){
         const wchar_t *name=ex_leaf(r->output),*dot=wcsrchr(name,L'.');
@@ -103,8 +120,14 @@ static void options(HWND h,App *a)
     unsigned t=(unsigned)SendDlgItemMessageW(h,102,CB_GETCURSEL,0,0);
     bool ready=rp_available(a,t);
     bool filter=t>=RP_DIRS && t<=RP_CHANGES && (t!=RP_CHANGES || a->history->view==H_EVENTS || a->history->view==H_DIRS);
+    if(t==RP_SEMANTIC)filter=ready&&a->sem->view.ids;
     EnableWindow(GetDlgItem(h,IDOK),ready);EnableWindow(GetDlgItem(h,105),ready && filter);
     CheckDlgButton(h,105,filter?BST_CHECKED:BST_UNCHECKED);
+    if(t==RP_SEMANTIC&&ready){
+        SetDlgItemTextW(h,107,W("隐藏路径时，文件名、产品和模块名也会隐藏。分组视图可导出全部文件，进入文件列表后可仅导出筛选结果。",
+            "Hiding paths also removes file, product and module names. Open a file list to export just its filtered rows."));
+        return;
+    }
     SetDlgItemTextW(h,107,ready?W("报告可能包含私人路径。隐藏路径后仍可能含文件名。取消筛选将导出全部记录，包括低于大小阈值的文件。",
         "Reports may contain private paths. Names can remain visible. Clear the filter option for all rows, including files below the size threshold."):
         W("暂无可导出的结果。请先完成对应分析、选择快照或等待当前任务结束。","No result available. Finish the analysis, select snapshots or wait for the active task."));
@@ -116,14 +139,15 @@ static INT_PTR CALLBACK choose(HWND h,UINT m,WPARAM wp,LPARAM lp)
         a=(App *)lp;SetWindowLongPtrW(h,DWLP_USER,lp);gui_dialog(a,h);
         const wchar_t *types[]={W("磁盘概览","Volumes"),W("分类统计","Categories"),W("目录排行","Folder ranking"),W("大文件","Large files"),
             W("重复文件组","Duplicate groups"),W("历史摘要","Snapshot summaries"),W("空间变化 · 当前视图","Changes · selected view"),
-            W("缓存候选","Cache candidates"),W("任务执行记录","Task activity")};
+            W("缓存候选","Cache candidates"),W("任务执行记录","Task activity"),W("文件识别与证据","File insights and evidence")};
+        _Static_assert(ARRAYSIZE(types)==RP_TYPES,"report choices");
         const int pages[]={0,2,3,4,7,6,5,8};
         SetWindowTextW(h,W("导出报告","Export report"));SetDlgItemTextW(h,101,W("数据","Report"));
         SetDlgItemTextW(h,103,W("格式","Format"));SetDlgItemTextW(h,105,W("仅当前筛选或目录（所有页）","Current filters or folder only (all pages)"));
         SetDlgItemTextW(h,106,W("隐藏完整路径和卷标","Hide full paths and volume labels"));
         SetDlgItemTextW(h,IDOK,W("另存为…","Save as…"));SetDlgItemTextW(h,IDCANCEL,tr(a,T_cancel));
         for(unsigned i=0;i<RP_TYPES;i++)SendDlgItemMessageW(h,102,CB_ADDSTRING,0,(LPARAM)types[i]);
-        SendDlgItemMessageW(h,102,CB_SETCURSEL,pages[a->page],0);
+        SendDlgItemMessageW(h,102,CB_SETCURSEL,sm_active(a)?RP_SEMANTIC:pages[a->page],0);
         SendDlgItemMessageW(h,104,CB_ADDSTRING,0,(LPARAM)L"CSV");SendDlgItemMessageW(h,104,CB_ADDSTRING,0,(LPARAM)L"JSON");
         SendDlgItemMessageW(h,104,CB_SETCURSEL,0,0);CheckDlgButton(h,106,BST_CHECKED);options(h,a);return TRUE;
     }

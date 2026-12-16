@@ -10,7 +10,7 @@ def check():
     for i, label in enumerate(labels):
         doc = read_json(f"报告 {i}.json")
         assert doc["report"] == label and doc["schema"] == "1"
-        assert doc["dsvm_version"].startswith("v1.0.0") and doc["exported_utc"].endswith("Z")
+        assert doc["dsvm_version"].startswith("v1.1.0") and doc["exported_utc"].endswith("Z")
         assert doc["paths"] == "hidden" and doc["selection"] == "all" and doc["accounting"]
         assert doc["rows"] and "test-work" not in json.dumps(doc, ensure_ascii=False)
         for row in doc["rows"]:

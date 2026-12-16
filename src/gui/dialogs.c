@@ -7,7 +7,7 @@
 #include <errno.h>
 #include <string.h>
 #define W(zh,en) ex_word(a,L##zh,L##en)
-typedef struct {App *app;int type;const ViewRow *row;size_t dir;} Dialog;
+typedef struct {App *app;int type;const ViewRow *row;size_t dir;wchar_t **scope;} Dialog;
 static void message(HWND h,const wchar_t *s) {MessageBoxW(h,s,L"DSVM",MB_OK|MB_ICONINFORMATION);}
 static void shell_error(HWND h,DWORD code)
 {
@@ -108,7 +108,7 @@ static void draw_drive(App *a,const DRAWITEMSTRUCT *d)
     if(d->itemState&ODS_FOCUS)DrawFocusRect(dc,&r);
     RestoreDC(dc,state);
 }
-static bool set_scope(HWND h,App *a)
+static bool set_scope(HWND h,App *a,wchar_t **dest)
 {
     HWND edit=GetDlgItem(h,111);int n=GetWindowTextLengthW(edit);
     wchar_t *s=calloc((size_t)n+1,sizeof(*s));if(!s) {shell_error(h,ERROR_OUTOFMEMORY);return false;}
@@ -124,7 +124,7 @@ static bool set_scope(HWND h,App *a)
         if(kind!=DRIVE_FIXED && kind!=DRIVE_REMOVABLE && kind!=DRIVE_RAMDISK && kind!=DRIVE_CDROM) goto invalid;
         while(*p && *p!=L'\r' && *p!=L'\n')p++;
     }
-    free(a->browser->scope);a->browser->scope=s;return true;
+    free(*dest);*dest=s;return true;
 invalid:
     free(s);message(h,W("请输入本地绝对目录路径，每行一项。","Enter one absolute local folder path per line."));return false;
 }
@@ -323,13 +323,14 @@ static INT_PTR CALLBACK proc(HWND h,UINT msg,WPARAM wp,LPARAM lp)
             SetWindowTextW(h,W("选择要分析的位置","Choose locations"));
             SetDlgItemTextW(h,110,W("选择一个或多个磁盘","Select one or more drives"));
             SetDlgItemTextW(h,114,W("所有本地磁盘","All local drives"));
-            SetDlgItemTextW(h,115,a->page==3?W("以下位置将验证文件内容","Locations for content verification"):W("将分析以下位置，每行一项","Locations to analyze, one per line"));
+            SetDlgItemTextW(h,115,!dlg->scope&&a->page==3?W("以下位置将验证文件内容","Locations for content verification"):W("将分析以下位置，每行一项","Locations to analyze, one per line"));
             SetDlgItemTextW(h,116,W("清空","Clear"));SetDlgItemTextW(h,IDOK,W("使用所选位置","Use selection"));
             SendDlgItemMessageW(h,113,LB_SETITEMHEIGHT,0,gui_scale(a,82));
             for(int k=0;k<26;k++)if(a->present[k] && a->volumes[k].accessible && a->volumes[k].type!=DRIVE_REMOTE)
                 SendDlgItemMessageW(h,113,LB_ADDSTRING,0,k);
             SendDlgItemMessageW(h,111,EM_SETLIMITTEXT,4*1024*1024,0);
-            SetDlgItemTextW(h,111,b->scope?b->scope:L"");sync_drives(h,a,false);
+            const wchar_t *initial=dlg->scope?*dlg->scope:b->scope;
+            SetDlgItemTextW(h,111,initial?initial:L"");sync_drives(h,a,false);
             SetDlgItemTextW(h,112,W("添加文件夹…","Add folders…"));
         } else if(type==5101) {SetWindowTextW(h,W("筛选与排序","Filter and sort"));filters(h,a);}
         else if(type==5102) {SetWindowTextW(h,W("结果详情","Result details"));detail_text(h,a,dlg->row);}
@@ -359,7 +360,7 @@ static INT_PTR CALLBACK proc(HWND h,UINT msg,WPARAM wp,LPARAM lp)
             CheckDlgButton(h,145,BST_UNCHECKED);return TRUE;
         }
         if(id==IDOK) {
-            if(type==5100 && !set_scope(h,a))return TRUE;
+            if(type==5100 && !set_scope(h,a,dlg->scope?dlg->scope:&b->scope))return TRUE;
             if(type==5101 && !apply_filter(h,a))return TRUE;
             if(type==5103) {HWND tree=GetDlgItem(h,160);TVITEMW item={0};item.mask=TVIF_PARAM;item.hItem=TreeView_GetSelection(tree);
                 if(!item.hItem || !SendMessageW(tree,TVM_GETITEMW,0,(LPARAM)&item))return TRUE;
@@ -377,12 +378,16 @@ static bool show(Dialog *dlg)
     INT_PTR result=DialogBoxParamW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(dlg->type),a->hwnd,proc,(LPARAM)dlg);
     a->browser->modal=false;if(result==-1)shell_error(a->hwnd,GetLastError());return result==IDOK;
 }
+bool sm_choose(App *a,wchar_t **scope)
+{
+    Dialog d={a,5100,NULL,0,scope};return show(&d);
+}
 void ex_controls(App *a,int id)
 {
-    Dialog dlg={a,id==EX_SCOPE?5100:5101,NULL,0};
+    Dialog dlg={a,id==EX_SCOPE?5100:5101,NULL,0,NULL};
     if(show(&dlg) && id==EX_FILTER) {ex_projection_free(&a->browser->pages[a->page-1]);if(a->page==3)a->browser->views[2].group=SIZE_MAX;}
 }
-void ex_details(App *a,const ViewRow *row) {Dialog dlg={a,5102,row,0};show(&dlg);}
+void ex_details(App *a,const ViewRow *row) {Dialog dlg={a,5102,row,0,NULL};show(&dlg);}
 void ex_tree(App *a,bool crumbs)
 {
     Browser *b=a->browser;size_t dir=b->views[0].directory;
@@ -395,7 +400,7 @@ void ex_tree(App *a,bool crumbs)
         DestroyMenu(menu);if(!id)return;dir=id==1?SIZE_MAX:(size_t)id-2;
     } else {
         INITCOMMONCONTROLSEX cc={sizeof(cc),ICC_TREEVIEW_CLASSES};InitCommonControlsEx(&cc);
-        Dialog dlg={a,5103,NULL,dir};if(!show(&dlg))return;dir=dlg.dir;
+        Dialog dlg={a,5103,NULL,dir,NULL};if(!show(&dlg))return;dir=dlg.dir;
     }
     b->views[0].directory=dir;ex_projection_free(b->pages);
 }

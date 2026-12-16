@@ -1,5 +1,5 @@
 Required Notice: Copyright © 2026 Rei
 
-DSVM (Disk Space Visualization & Management)
+Disk Space Visualization & Management (DSVM) · 磁盘空间可视化管理工具（DSVM）
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
 See LICENSE for the full terms. See THIRD_PARTY_NOTICES.md for third-party components.

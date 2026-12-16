@@ -43,7 +43,11 @@ static bool finished(App *a,DWORD expected)
 static int reports(App *a)
 {
     Browser *b=a->browser;HUI *h=a->history;
+    /* This harness owns the nine legacy data sources but no semantic
+       inventory. The paired semantic.ui harness exercises both positive paths. */
+    CHECK(!rp_available(a,RP_SEMANTIC));
     for(unsigned i=0;i<RP_TYPES;i++)for(int j=0;j<2;j++){
+        if(i==RP_SEMANTIC)continue;
         wchar_t file[96];swprintf(file,96,L"报告 %u.%ls",i,j?L"json":L"csv");
         if(!rp_available(a,i))fprintf(stderr,"unavailable %u\n",i);
         CHECK(rp_start(a,i,j!=0,false,true,file,false) && finished(a,0));
@@ -97,7 +101,8 @@ static int exercise(App *a,Fixture *f,const wchar_t *name)
     int k=f->root[4]-L'A';CHECK(k>=0 && k<26 && a->present[k]);
     bool captureMode=CASE("capture");
     if(CASE("first")){
-        CHECK(p->first && p->panel==PR_GUIDE && control(a,PR_CLOSE));
+        CHECK(p->first&&!p->panel&&control(a,RC_DRIVES)&&control(a,PR_GUIDE));
+        gui_action(a,PR_GUIDE);CHECK(p->first && p->panel==PR_GUIDE && control(a,PR_CLOSE));
         gui_action(a,PR_CLOSE);CHECK(!p->first && !p->panel && settings_load(a));
         CHECK(!a->prefs.indexed && !a->prefs.autoHistory && !u->model.h.options && !u->model.h.count);return 0;
     }
@@ -146,7 +151,8 @@ static int exercise(App *a,Fixture *f,const wchar_t *name)
     }
     if(CASE("drive")){
         for(int i=0;i<5;i++){
-            gui_action(a,NAV);if(i){CHECK(control(a,DETAILS+k));gui_action(a,DETAILS+k);}
+            gui_action(a,NAV);CHECK(control(a,RC_LEGEND+k));gui_action(a,RC_LEGEND+k);
+            CHECK(a->hub.drawer==RC_VOLUME&&control(a,DETAILS+k));gui_action(a,DETAILS+k);
             CHECK(control(a,PR_DRIVE+26*i+k));gui_action(a,PR_DRIVE+26*i+k);
             CHECK(ix_drain(a) && !a->job.thread && !b->cache.scope && a->page==(i<3?i+1:i+2));
             if(i<3)CHECK(!wcscmp(a->volumes[k].root,b->scope));else CHECK(!wcscmp(h->volume,a->volumes[k].guid));

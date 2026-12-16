@@ -138,7 +138,7 @@ static int visual_model(App *a,Fixture *f,const wchar_t *name)
         CHECK(ex_scan(a) && ix_drain(a) && p->ready && !b->cache.stale);return 0;
     }
     if(CASE("switching")){
-        int k=f->root[4]-L'A';gui_action(a,NAV);CHECK(ix_drain(a) && control(a,CARD_FORMAT+k));
+        int k=f->root[4]-L'A';gui_action(a,NAV);CHECK(control(a,RC_MORE));gui_action(a,RC_MORE);CHECK(ix_drain(a) && control(a,CARD_FORMAT+k));
         gui_action(a,CARD_FORMAT+k);CHECK(a->view==1 && paint(a));gui_action(a,CARD_USAGE+k);CHECK(!a->view);
     }else if(CASE("natural")){
         CHECK(q->filter.sort==0 && q->filter.asc && !wcscmp(p->rows[0].name,L"File2.txt") && !wcscmp(p->rows[1].name,L"File10.txt"));

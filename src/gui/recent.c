@@ -1,3 +1,4 @@
+#include "hub.h"
 /* Latest local results. A single writer transaction replaces a scope.
    Version 1 is a little-endian x64 stream of fields, never pointer images.
    The first part contains only media proofs and the compact drive previews. */
@@ -20,6 +21,7 @@ typedef struct Recent {
     Inventory *data;
     CleanupPage *clean;
     Summary cards[26];
+    RcTop *top[26];wchar_t rankMedia[26][64];
     wchar_t media[26][64];
     uint64_t bytes;
 } Recent;
@@ -160,6 +162,80 @@ static bool preview(Stream *s,Inventory *inv,Recent *r,bool only)
                 gui_copy(r->media[k],vol->guid,64);r->cards[k]=*c;*c=(Summary){0};
             }
         }
+    }
+    return true;
+}
+/* previews are still part of the existing, local, opt-out results
+   record. Only a root index plus ONE component is serialized, and only
+   after the old media/file-ID checks. No new cache or background scan. */
+static const wchar_t *short_child(const wchar_t *parent,const wchar_t *folder)
+{
+    size_t n=wcslen(parent);
+    while(n>2&&parent[n-1]==L'\\')--n;
+    if(_wcsnicmp(parent,folder,n))return NULL;
+    if(!folder[n])return folder+n;
+    if(folder[n]!=L'\\'||!folder[n+1]||wcspbrk(folder+n+1,L"\\/:"))return NULL;
+    return folder+n+1;
+}
+static bool rank_item(Stream *s,const DsvmAnalysis *d,int k,RcFolder *f)
+{
+    unsigned root=0;wchar_t *leaf=NULL;
+    if(!s->reading){
+        for(root=0;root<d->root_count;root++){
+            leaf=(wchar_t *)short_child(ex_path(d->roots[root].path),f->path);
+            if(leaf)break;
+        }
+    }
+    IO(root);REQUIRE(root<d->root_count);
+    const wchar_t *base=ex_path(d->roots[root].path);
+    REQUIRE(*base==L'A'+k&&d->roots[root].volume.root[0]==L'A'+k);
+    IO(f->bytes);IO(f->logical);IO(f->files);IO(f->unknown);IO(f->index);
+    uint32_t len=s->reading?0:(uint32_t)wcslen(leaf);IO(len);
+    REQUIRE(len<=255);
+    wchar_t name[256]={0};
+    if(!s->reading)memcpy(name,leaf,len*sizeof(wchar_t));
+    REQUIRE(transfer(s,name,len*sizeof(wchar_t)));
+    REQUIRE(wcslen(name)==len&&!wcspbrk(name,L"\\/:")&&wcscmp(name,L".")&&wcscmp(name,L".."));
+    if(s->reading){
+        REQUIRE(wcslen(base)+len+2<=32768);
+        f->path=len?ds_join(base,name):_wcsdup(base);
+        REQUIRE(f->path);
+        if(ds_protected_path(f->path)){free((void *)f->path);f->path=NULL;return false;}
+        f->slot=k;
+    }
+    return true;
+}
+static bool ranks_one(Stream *s,const Inventory *inv,int k,RcTop *t)
+{
+    for(int m=0;m<2;m++){
+        int n=t->count[m];IO(n);REQUIRE(n>=0&&n<=RC_RANKED);
+        for(int i=0;i<n;i++){
+            REQUIRE(rank_item(s,&inv->data,k,&t->items[m][i]));
+            if(s->reading)++t->count[m];
+        }
+    }
+    return true;
+}
+static bool ranks_io(Stream *s,Inventory *inv,Recent *r,bool take)
+{
+    for(int k=0;k<26;k++){
+        uint8_t present=!s->reading&&inv->tops&&inv->tops[k].present?1:0;
+        IO(present);REQUIRE(present<2);if(!present)continue;
+        if(!s->reading){REQUIRE(ranks_one(s,inv,k,inv->tops+k));continue;}
+        const DsvmVolume *vol=NULL;bool whole=false;
+        for(size_t i=0;i<inv->data.root_count;i++){
+            const struct DsvmHistoryRoot *root=inv->data.roots+i;
+            if(root->volume.root[0]!=L'A'+k)continue;
+            REQUIRE(!vol||!_wcsicmp(vol->guid,root->volume.guid));
+            vol=&root->volume;whole|=wcslen(ex_path(root->path))==3;
+        }
+        REQUIRE(vol);
+        RcTop *t=calloc(1,sizeof(*t));REQUIRE(t);
+        t->present=true;t->at=inv->at;t->whole=whole;t->restored=true;
+        t->partial=inv->data.progress.phase!=DSVM_DONE;
+        if(!ranks_one(s,inv,k,t)){rc_top_destroy(t);return false;}
+        if(take&&!r->top[k]){r->top[k]=t;gui_copy(r->rankMedia[k],vol->guid,64);}
+        else rc_top_destroy(t);
     }
     return true;
 }
@@ -319,9 +395,9 @@ static bool update(Recent *r,Stream *s)
             !sqlite3_bind_int(s->st,3,(int)full) && sqlite3_step(s->st)==SQLITE_DONE);
     s->id=sqlite3_last_insert_rowid(db);s->limit=BLOCK;
     REQUIRE(statement(db,"INSERT INTO blocks VALUES(?,?,?,?)",&s->st));
-    unsigned format=0x09200001;IO(format);IO(r->kind);
+    unsigned format=clean?0x09200001u:0x09200002u;IO(format);IO(r->kind);
     if(clean)REQUIRE(clean_io(s,r->clean));
-    else REQUIRE(preview(s,r->data,r,false) && inventory_io(s,r->data));
+    else REQUIRE(preview(s,r->data,r,false) && ranks_io(s,r->data,r,false) && inventory_io(s,r->data));
     REQUIRE(block(s) && statement(db,"UPDATE results SET bytes=? WHERE id=?",&s->st));
     REQUIRE(!sqlite3_bind_int64(s->st,1,(int64_t)s->left) && !sqlite3_bind_int64(s->st,2,s->id) &&
             sqlite3_step(s->st)==SQLITE_DONE);
@@ -330,13 +406,14 @@ static bool update(Recent *r,Stream *s)
 static bool restore_one(Recent *r,Stream *s,int kind,const wchar_t *key)
 {
     unsigned format=0;int type=0;IO(format);IO(type);
-    REQUIRE(format==0x09200001 && kind==type);
+    REQUIRE((format==0x09200001||(kind!=4&&format==0x09200002)) && kind==type);
     if(kind==4){
         r->clean=calloc(1,sizeof(CleanupPage));REQUIRE(r->clean && clean_io(s,r->clean) && !s->left);
     }else{
         REQUIRE(kind==1 || kind==3);
         Inventory *inv=calloc(1,sizeof(*inv));REQUIRE(inv);
         bool ok=preview(s,inv,r,r->op==PREVIEW) && !wcscmp(key,inv->scope) && inv->verified==(kind==3);
+        if(ok&&format==0x09200002)ok=ranks_io(s,inv,r,r->op==PREVIEW);
         if(ok && r->op!=PREVIEW)ok=inventory_io(s,inv) && !s->left;
         if(ok && r->op!=PREVIEW)r->data=inv;
         else {ex_inventory_free(inv);free(inv);}
@@ -419,7 +496,7 @@ static void release(Recent *r)
     if(r->cancel)CloseHandle(r->cancel);
     if(r->op==LOAD && r->data){ex_inventory_free(r->data);free(r->data);}
     if(r->op==CLEAN_LOAD && r->clean){recent_rules_free(r->clean);cu_dispose(&r->clean->result);free(r->clean);}
-    for(int i=0;i<26;i++)summary_free(r->cards+i);
+    for(int i=0;i<26;i++){summary_free(r->cards+i);rc_top_destroy(r->top[i]);}
     free(r->path);free(r->scope);free(r);
 }
 static wchar_t *filename(App *a)
@@ -557,18 +634,25 @@ bool recent_poll(App *a)
             a->closing=false;
             warn(a,W("未能保存这次分析，请检查本机空间和写入权限。","Could not save this analysis. Check free space and write access."));
         }else if(!a->closing)warn(a,r->op==CLEAR?W("清除失败，请检查本机存储","Could not clear saved results"):W("无法打开已保存结果，请重新分析","Saved data is unavailable. Run a new analysis."));
-    }else if(r->op==CLEAR){a->hasResults=a->resultOffline=false;}
+    }else if(r->op==CLEAR){
+        a->hasResults=a->resultOffline=false;
+        for(int k=0;k<26;k++)if(a->hub.top[k]&&a->hub.top[k]->restored)rc_top_clear(a,k);
+    }
     else if(r->op==STORE || r->op==CLEAN_STORE){
         a->hasResults=true;
         if(r->skipped)warn(a,W("本次分析不完整，已保留此前的完整结果","Incomplete analysis. The previous complete result was kept."));
     }else if(!a->closing && !r->invalid){
         if(r->op==PREVIEW){
             a->hasResults=r->any;
+            for(int k=0;k<26;k++)if(r->top[k]&&a->present[k]&&!_wcsicmp(a->volumes[k].guid,r->rankMedia[k])&&
+                (!a->hub.top[k]||a->hub.top[k]->restored)){
+                rc_top_clear(a,k);a->hub.top[k]=r->top[k];r->top[k]=NULL;
+            }
             for(int i=0;i<26;i++)if(r->cards[i].scope && a->present[i] && !_wcsicmp(a->volumes[i].guid,r->media[i])){
                 summary_free(a->results+i);a->results[i]=r->cards[i];r->cards[i]=(Summary){0};
             }
         }else if(r->op==LOAD && r->data && !hu_saving(a) && !a->report && !a->browser->modal){
-            ex_take_overview(a,r->data);r->data=NULL;
+            rc_top_observe(a,r->data);ex_take_overview(a,r->data);r->data=NULL;
         }else if(r->op==CLEAN_LOAD && r->clean && !r->offline){
             cu_ui_release(a);a->cleanup=r->clean;r->clean=NULL;
         }

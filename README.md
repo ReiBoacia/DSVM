@@ -1,76 +1,23 @@
-# DSVM
+# Disk Space Visualization & Management (DSVM)
 
 [简体中文](README_zh-CN.md) · [User guide](USAGE.md) · [Build and test](docs/build.md) · [License](LICENSE)
 
-**Disk Space Visualization & Management**  
-Source-available disk space analysis and visualization tool.
+**磁盘空间可视化管理工具（DSVM）** helps you explore disk usage on Windows 11 x64, identify what files are for and which apps or games they may belong to, and find large and duplicate files. All analysis runs locally without an account.
 
-Find out which folders grew, which files take up the most space and which copies match byte for byte. DSVM runs locally on Windows 11 x64. It is free, requires no account and sets no artificial limits on scan size, file count or number of runs.
+## Download v1.1.0
 
-![Storage overview in DSVM](docs/images/overview.jpg)
+[Portable app](https://github.com/ReiBoacia/DSVM/releases/download/v1.1.0/DSVM-v1.1.0-x64.zip) · [Deep model and CPU runtime](https://github.com/ReiBoacia/DSVM/releases/download/v1.1.0/DSVM-v1.1.0-Deep-CPU-x64.zip) · [Offline GPU setup kit](https://github.com/ReiBoacia/DSVM/releases/download/v1.1.0/DSVM-v1.1.0-GPU-Setup-x64.zip) · [Source](https://github.com/ReiBoacia/DSVM/releases/download/v1.1.0/DSVM-v1.1.0-source.zip) · [Checksums](https://github.com/ReiBoacia/DSVM/releases/download/v1.1.0/SHA256SUMS.txt)
 
-## Start with a drive or folder
+Extract the entire portable archive and open **DSVM.exe**. The main package includes an offline knowledge base and a small CPU model. The separate model package adds local Deep review. The GPU kit validates and stages separately obtained libraries. It contains no NVIDIA software or drivers. See [optional components](DEEP.md).
 
-1. Download **DSVM-v1.0.0-x64.zip** and the matching **.sha256** file from [GitHub Releases](https://github.com/ReiBoacia/DSVM/releases/tag/v1.0.0). The binaries are unsigned.
-2. Extract the entire ZIP. Keep the configuration, languages and notices together. Run **DSVM.exe** without installing anything. For command-line help run `.\DSVM-CLI.exe --help`.
-3. Choose **Analyze volume** in the overview or select a folder in Directory analysis. You can cancel a scan. Check the final status for missing areas.
-4. Open the space map or sort by size. Use the file location command to inspect an item. Save a snapshot if you want to compare it with a later scan.
+## Explore your disk
 
-## Explore your results
+1. **Overview** shows volumes and physical drives. Select a drive to compare usage by purpose, type, format, application or folder. Switch to the largest folders to see where to start.
+2. **File analysis** offers categories, folders, large files and duplicates. Click to select or double-click a folder to enter it. Compare the share of the whole drive with the share of the current folder. An installation location alone cannot establish ownership.
+3. **Cleanup suggestions** are for review. DSVM does not automatically delete files. Unknown files may still be important.
 
-| View | What to look for |
-|---|---|
-| Storage overview | Windows reports used and free space. Drive cards show the physical medium and model when available. Change between purpose and format to see a compatible breakdown. |
-| Directory analysis | Navigate a list, treemap or split view. Readable mode enlarges or groups tiny items. Exact mode uses positive visible weights. Disk share and folder share use different denominators. |
-| Large files | Combine name, category and size filters. Limit results for a faster first look. |
-| Duplicate files | Authorize content access separately. DSVM checks SHA-256 and compares bytes before grouping matches. Review which copies you need. |
-| Clean up disk | Detect caches, review groups, select eligible estimates and open Windows management tools. Browser instructions explain how to choose only cached data. |
-| Space changes and scan history | Save snapshots explicitly, compare compatible observations and inspect growth. Export available reports as CSV or JSON. |
-| Settings | Switch between English and Simplified Chinese, two solid themes and two native Mica Alt themes. Select an accent, configure schedules and capacity alerts, or manage local results. |
+Basic uses rules, Smart can consult the lightweight model and Deep increases evidence limits with optional model review. Results can be wrong. Permissions, reparse points and ambiguous hard links can leave gaps in totals. Duplicate verification reads file contents.
 
-![Directory space map](docs/images/map.jpg)
+Ordinary scans save recent file names, paths and statistics locally without encryption by default. Manage this in Settings → All settings and help → Privacy & help. Inspect exports before sharing. This build is unsigned.
 
-| Large files | Verified duplicates |
-|---|---|
-| ![Large file list](docs/images/large.jpg) | ![Duplicate groups](docs/images/duplicates.jpg) |
-
-![Disk cleanup in DSVM](docs/images/cleanup.jpg)
-
-## Privacy and limits
-
-- DSVM works offline. No telemetry, ads or uploads. Portable refers to installation. Settings and enabled databases are written under `%LOCALAPPDATA%\DSVM`.
-- **Latest results are saved automatically by default.** Names, paths, file IDs, statistics and verification digests can be sensitive. They are stored locally without encryption. File contents are excluded. In Settings → Privacy & help, turn off saving or clear saved results. Turning saving off retains earlier records.
-- History auto-save, scheduling, warnings, notifications, tray residency, sign-in startup and indexing are opt-in. Scheduled work runs only while DSVM is running. Quick and Automatic preferences are retained. **Both use full scans in this version** because native USN journal reuse has not passed live validation. A stored index may be marked stale.
-- **Detection and estimates only.** Selected size counts logical bytes. Potential savings count eligible known allocation. Direct removal is disabled. Moving a file to recovery on the same drive would free 0 B immediately. Opening Windows settings or using browser controls gives DSVM no verified cleanup result.
-- Tested on Windows 11 x64 build 26300 with NTFS. Build 22621 is a design target. Other Windows builds, exFAT, FAT32 and mixed-DPI displays remain unverified. Windows may substitute a solid background. Some device models cannot be identified. Long frames can occur in large lists and during scans.
-- Review exports before sharing. Even with full paths hidden, file names and timestamps can identify a person. See [SECURITY.md](SECURITY.md) for the status of private reporting.
-
-## Build from source
-
-Use CMake 3.22+, Visual Studio 2022 with the x64 C++ build tools and Windows SDK, or TDM-GCC 9.2.0 x64 with MinGW Makefiles. Tests also use Python 3.14 and Windows PowerShell. Run the following commands from the snapshot. Use a separate shell with the chosen compiler on PATH.
-
-```powershell
-# MSVC x64
-cmake -S . -B build/msvc -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON
-cmake --build build/msvc --config Release --parallel 8
-ctest --test-dir build/msvc -C Release --output-on-failure
-
-# TDM-GCC x64
-cmake -S . -B build/gcc -G "MinGW Makefiles" -DCMAKE_C_COMPILER=gcc -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
-cmake --build build/gcc --parallel 8
-ctest --test-dir build/gcc -C Release --output-on-failure
-
-# MSVC portable release
-cmake -S . -B build/ship -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=OFF
-cmake --build build/ship --config Release --parallel 8
-.\tools\package.ps1 -Build build/ship -Output build/package
-```
-
-See [build and test details](docs/build.md) for Debug, isolated tests, package validation and the role of SQLite. [Contributions](CONTRIBUTING.md) · [Changes](CHANGELOG.md).
-
-## Author and terms
-
-Rei · Project started December 8, 2026  
-Copyright © 2026 Rei
-
-[PolyForm Noncommercial License 1.0.0](LICENSE) · [Required Notice](NOTICE.txt) · [Third-party notices](THIRD_PARTY_NOTICES.md). The license text governs permitted use, modification and redistribution.
+Source available under [PolyForm Noncommercial 1.0.0](LICENSE). Commercial use requires separate authorization. [Third-party components](THIRD_PARTY_NOTICES.md) retain their own licenses. Required Notice: Copyright © 2026 Rei

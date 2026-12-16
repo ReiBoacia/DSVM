@@ -94,6 +94,12 @@ static DiskInfo describe(DWORD number)
         else if(n>header.Size || !disk_descriptor(&out,data,n))out.error=ERROR_INVALID_DATA;
         free(data);
     }else out.error=ERROR_NOT_SUPPORTED;
+    /* Zero-access, read-only metadata on the physical device. A partition
+       length must never be used as the capacity of its underlying drive. */
+    DISK_GEOMETRY_EX geometry={0};
+    if(DeviceIoControl(h,IOCTL_DISK_GET_DRIVE_GEOMETRY_EX,NULL,0,&geometry,sizeof(geometry),&n,NULL) &&
+       n>=offsetof(DISK_GEOMETRY_EX,Data) && geometry.DiskSize.QuadPart>0)
+        out.capacity=(uint64_t)geometry.DiskSize.QuadPart;
     DEVICE_SEEK_PENALTY_DESCRIPTOR penalty={0};
     int seek=-1;
     if(property(h,StorageDeviceSeekPenaltyProperty,&penalty,sizeof(penalty),&n) &&

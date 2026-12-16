@@ -4,10 +4,11 @@
 
 static const wchar_t *const keys[]={L"schema",L"dsvm_version",L"report",L"exported_utc",L"observed_from_utc",
     L"observed_to_utc",L"scope",L"scan_mode",L"coverage",L"accounting",L"selection",L"paths"};
-static const wchar_t *const types[]={L"volumes",L"categories",L"directories",L"files",L"duplicates",L"snapshots",L"changes",L"cache",L"activity"};
+static const wchar_t *const types[]={L"volumes",L"categories",L"directories",L"files",L"duplicates",L"snapshots",L"changes",L"cache",L"activity",L"semantics"};
 static const wchar_t *const basis[]={L"system_volume_bytes",L"logical_per_path_by_dimension",L"subtree_per_path_and_unique",
     L"file_path_bytes",L"verified_groups_estimate_not_freed",L"saved_path_totals",L"historical_observations",
-    L"candidate_estimates_not_freed",L"recorded_path_totals"};
+    L"candidate_estimates_not_freed",L"recorded_path_totals",L"semantic_per_path_and_charged"};
+_Static_assert(ARRAYSIZE(basis)==RP_TYPES&&ARRAYSIZE(types)==RP_TYPES,"report metadata");
 static const wchar_t *iso(FILETIME ft,wchar_t out[48])
 {
     SYSTEMTIME s;
@@ -121,7 +122,7 @@ static void metadata(Report *r)
     r->meta[6]=r->hide?NULL:r->scope;r->meta[8]=L"per_row";r->meta[9]=basis[r->type];
     r->meta[10]=r->filtered?L"filtered":L"all";r->meta[11]=r->hide?L"hidden":L"included";
     if(r->type==RP_CACHE && (r->cleanup->cancelled || r->cleanup->error || r->cleanup->partial))r->meta[8]=L"partial";
-    if(r->type>=RP_CLASSES && r->type<=RP_GROUPS){
+    if((r->type>=RP_CLASSES && r->type<=RP_GROUPS)||r->type==RP_SEMANTIC){
         const DsvmAnalysis *d=&r->inventory->data;
         r->meta[4]=iso(d->started,r->began);r->meta[5]=iso(d->finished,r->ended);
         r->meta[7]=d->duplicates?L"full_with_verification":ix_mode(d->index.actual,false);

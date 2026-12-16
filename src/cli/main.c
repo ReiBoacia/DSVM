@@ -7,6 +7,9 @@
 #include <string.h>
 #include <wchar.h>
 
+#ifdef DSVM_SEMANTIC_CLI
+int semantic_cli(int,wchar_t **);
+#endif
 int index_cli(int,wchar_t **);
 int cleanup_cli(int,wchar_t **);
 int history_cli(int,wchar_t **);
@@ -86,7 +89,7 @@ void diagnostic(const wchar_t *path, const wchar_t *operation, DWORD code)
 
 static void help(DWORD stream)
 {
-    print(stream, L"DSVM " DSVM_VERSION_W L"\nCopyright © 2026 Rei\n"
+    print(stream, L"DSVM " DSVM_VERSION_W L"\nDisk Space Visualization & Management (DSVM) | 磁盘空间可视化管理工具\nCopyright © 2026 Rei\n"
           L"Index: scan <local-folder> --full|--incremental|--auto [--allow-index] [--db <index.db>] [--days N] [--rules FILE]\n"
           L"       index status [--db <index.db>] | index rebuild <folder> --allow-index | index remove <id> --confirm-remove\n"
           L"       --allow-index stores names, paths, sizes, times, categories and IDs locally. It uses extra disk space.\n"
@@ -96,6 +99,13 @@ static void help(DWORD stream)
           L"  large <dirs...> [--min-size 100MiB] [--metric logical|allocated] [--order asc|desc]\n"
           L"        [--top N] [--usage NAME] [--format NAME] [--ext EXT] [--rules FILE]\n"
           L"  duplicates <dirs...> [--include-empty] [--rules FILE]\n"
+#ifdef DSVM_SEMANTIC_CLI
+          L"  semantic <folder> [--root <folder>] [--mode basic|smart|deep] [--backend auto|cpu|cuda] [--rows|--paths] [--budget-ms N] [--no-so] [--no-lrm]\n"
+          L"      [--metadata-only] [--reuse] [--focus-file <path>|--focus-dir <path>] (focus in deep mode)\n"
+          L"      [--no-cache] [--probes N] [--read-mib N] [--max-lrm N]\n"
+          L"       basic: rules and bounded checks. smart: more structure and SO. deep: local LRM. --paths includes names.\n"
+          L"       JSON summary on stdout. Default mode is basic. Each --root adds one location (64 total).\n"
+#endif
           L"  cleanup --help | cleanup detect (--category system|applications | --all-categories) [--dry-run]\n"
           L"  history [--db LOCAL_PATH] list | inspect ID | compare OLD NEW | integrity\n"
           L"  history [--db LOCAL_PATH] save DIR... --confirm-save [--include-partial] [--rules FILE]\n"
@@ -256,6 +266,13 @@ int wmain(int argc, wchar_t **argv)
     if (argc == 2 && !wcscmp(argv[1], L"--help")) help(STD_OUTPUT_HANDLE);
     else if (argc == 2 && !wcscmp(argv[1], L"--version"))
         print(STD_OUTPUT_HANDLE, L"DSVM " DSVM_VERSION_W L"\nCopyright © 2026 Rei\n");
+#ifdef DSVM_SEMANTIC_CLI
+    else if(argc>=2&&!wcscmp(argv[1],L"semantic")){
+        if(!SetConsoleCtrlHandler(interrupt,TRUE))return 1;
+        code=semantic_cli(argc,argv);SetConsoleCtrlHandler(interrupt,FALSE);
+        if(code==2)help(STD_ERROR_HANDLE);
+    }
+#endif
     else if ((argc==2 || argc==3) && !wcscmp(argv[1],L"automation"))return automation(argc==3?argv[2]:NULL);
     else if((argc>=2 && !wcscmp(argv[1],L"index")) || (argc>=4 && !wcscmp(argv[1],L"scan") &&
         (!wcscmp(argv[3],L"--full") || !wcscmp(argv[3],L"--incremental") || !wcscmp(argv[3],L"--auto")))){

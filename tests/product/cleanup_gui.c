@@ -35,7 +35,7 @@ static bool has(App *a,int id)
 int cleanup_gui_case(App *a,Fixture *f,const wchar_t *which)
 {
     (void)f;
-    gui_action(a,NAV+4);
+    gui_action(a,NAV+4);CHECK(has(a,RC_TOOLS));gui_action(a,RC_TOOLS);
     CHECK(has(a,CU_SCOPE) && has(a,CU_SCOPE+1) && !has(a,CU_SCOPE+2) && has(a,CU_STORAGE));
     CleanupPage *p=a->cleanup;CHECK(p && !p->completed && !p->thread);
     bool apps=!wcscmp(which,L"cleanup-groups");
@@ -65,7 +65,7 @@ int cleanup_gui_case(App *a,Fixture *f,const wchar_t *which)
     if(closing){CHECK(!IsWindow(a->hwnd) && !a->cleanup);return 0;}
     CHECK(p->completed && !p->result.error && a->page==7);
     if(cancel){CHECK(p->result.cancelled && p->total.incomplete);return 0;}
-    gui_action(a,NAV+4);
+    gui_action(a,NAV+4);CHECK(has(a,RC_TOOLS));gui_action(a,RC_TOOLS);
     if(apps){
         CHECK(!has(a,CU_DETAIL));
         for(int g=CU_EDGE;g<=CU_FIREFOX;g++){

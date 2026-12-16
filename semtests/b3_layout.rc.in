@@ -1,0 +1,24 @@
+#include <windows.h>
+1 VERSIONINFO
+ FILEVERSION @PUBLIC_VER@,0,4
+ PRODUCTVERSION @PUBLIC_VER@,0,4
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE @PUBLIC_KIND@
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+    BLOCK "040904B0"
+    BEGIN
+        VALUE "CompanyName", "Independent Fixtures\0"
+        VALUE "FileDescription", "Public layout fixture\0"
+        VALUE "FileVersion", "@PUBLIC_TEXT@.0.4\0"
+        VALUE "OriginalFilename", "@PUBLIC_FILE@\0"
+        VALUE "ProductName", "@PUBLIC_PRODUCT@\0"
+        VALUE "ProductVersion", "@PUBLIC_TEXT@.0.4\0"
+    END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+    VALUE "Translation", 0x409, 1200
+ END
+END

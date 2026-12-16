@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(prefix="独立 路径 ", dir=work) as tmp:
     for item in ("config/classification.rules","config/cleanup.rules","locales/zh-CN.ini","locales/en-US.ini"):
         (folder/item).parent.mkdir(exist_ok=True)
         shutil.copyfile(source/item, folder/item)
-    assert subprocess.check_output([folder/cli.name,"--version"],cwd=tmp).splitlines()[0] == b"DSVM v1.0.0"
+    assert subprocess.check_output([folder/cli.name,"--version"],cwd=tmp).splitlines()[0] == b"DSVM v1.1.0"
     settings = Path(tmp)/"本地 配置.ini"
     start = subprocess.STARTUPINFO()
     start.dwFlags |= subprocess.STARTF_USESHOWWINDOW

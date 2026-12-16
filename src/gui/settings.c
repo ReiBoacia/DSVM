@@ -87,14 +87,18 @@ bool settings_load(App *a)
     if(ok && !strncmp(p,"\nindex_consent=",sizeof("\nindex_consent=")-1))
         ok=integer_field(&p,"\nindex_consent=",10,0,1,&indexed) && integer_field(&p,"\nindex_mode=",10,0,2,&mode)
            && integer_field(&p,"\nindex_days=",10,1,3650,&days);
-    long solid=0,noResults=0,seen=0;
+    long solid=0,noResults=0,seen=0,skip=0,cpu=0;
     if(ok && !strncmp(p,"\nstandard=",10))
         ok=integer_field(&p,"\nstandard=",10,0,1,&solid) &&
            integer_field(&p,"\nno_results=",10,0,1,&noResults) &&
            integer_field(&p,"\nprivacy_seen=",10,0,1,&seen);
+    if(ok && !strncmp(p,"\nskip_insights=",sizeof("\nskip_insights=")-1))
+        ok=integer_field(&p,"\nskip_insights=",10,0,1,&skip);
+    if(ok && !strncmp(p,"\ncpu_only=",sizeof("\ncpu_only=")-1))
+        ok=integer_field(&p,"\ncpu_only=",10,0,1,&cpu);
     if (!ok || p[strspn(p,"\n \t")]) return false;
     a->prefs=(Settings){(int)theme,(int)lang,(int)custom,(int)binary,(int)welcome,(int)remember,
-        (COLORREF)color,{x,y,x+w,y+h},maximized!=0,autosave!=0 && consent!=0,consent!=0,indexed!=0,(unsigned)mode,(unsigned)days,solid!=0,noResults!=0,seen!=0};
+        (COLORREF)color,{x,y,x+w,y+h},maximized!=0,autosave!=0 && consent!=0,consent!=0,indexed!=0,(unsigned)mode,(unsigned)days,solid!=0,noResults!=0,seen!=0,skip!=0,cpu!=0};
     return true;
 }
 static bool save_at(App *a,wchar_t *tmp)
@@ -108,9 +112,9 @@ static bool save_at(App *a,wchar_t *tmp)
     HANDLE file=CreateFileW(tmp,GENERIC_WRITE,0,NULL,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,NULL);
     if (file==INVALID_HANDLE_VALUE) return false;
     char data[512];
-    int n=snprintf(data,sizeof(data),"[DSVM]\nversion=1\ntheme=%d\nlanguage=%d\ncustom=%d\naccent=%06lx\nbinary=%d\nwelcome=%d\nremember=%d\nwindow=%ld,%ld,%ld,%ld,%d\nauto_history=%d\nhistory_consent=%d\nindex_consent=%d\nindex_mode=%u\nindex_days=%u\nstandard=%d\nno_results=%d\nprivacy_seen=%d\n",
+    int n=snprintf(data,sizeof(data),"[DSVM]\nversion=1\ntheme=%d\nlanguage=%d\ncustom=%d\naccent=%06lx\nbinary=%d\nwelcome=%d\nremember=%d\nwindow=%ld,%ld,%ld,%ld,%d\nauto_history=%d\nhistory_consent=%d\nindex_consent=%d\nindex_mode=%u\nindex_days=%u\nstandard=%d\nno_results=%d\nprivacy_seen=%d\nskip_insights=%d\ncpu_only=%d\n",
         s.theme,s.language,s.custom,(unsigned long)s.accent,s.binary,s.welcome,s.remember,s.bounds.left,
-        s.bounds.top,s.bounds.right-s.bounds.left,s.bounds.bottom-s.bounds.top,(int)s.maximized,(int)s.autoHistory,(int)s.historyConsent,(int)s.indexed,s.scanMode,s.verifyDays?s.verifyDays:7,(int)s.standard,(int)s.noResults,(int)s.privacySeen);
+        s.bounds.top,s.bounds.right-s.bounds.left,s.bounds.bottom-s.bounds.top,(int)s.maximized,(int)s.autoHistory,(int)s.historyConsent,(int)s.indexed,s.scanMode,s.verifyDays?s.verifyDays:7,(int)s.standard,(int)s.noResults,(int)s.privacySeen,(int)s.skipInsights,(int)s.cpuOnly);
     DWORD wrote=0;
     DWORD error=ERROR_SUCCESS;
     if (n<=0 || n>=(int)sizeof(data)) error=ERROR_INSUFFICIENT_BUFFER;
@@ -132,10 +136,20 @@ bool settings_save(App *a)
     bool ok=save_at(a,tmp);DWORD error=GetLastError();
     free(tmp);if(!ok)SetLastError(error);return ok;
 }
+static bool chinese_ui(const App *a)
+{
+    return a->prefs.language==1 || (!a->prefs.language && PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_CHINESE);
+}
+const wchar_t *gui_product_title(const App *a)
+{
+    return chinese_ui(a)?L"磁盘空间可视化管理工具（DSVM） · " DSVM_TAG_W:
+                         L"Disk Space Visualization & Management (DSVM) · " DSVM_TAG_W;
+}
 bool language_load(App *a)
 {
     memset(a->strings,0,sizeof(a->strings));
-    bool zh=a->prefs.language==1 || (!a->prefs.language && PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_CHINESE);
+    bool zh=chinese_ui(a);
+    if(a->hwnd)SetWindowTextW(a->hwnd,gui_product_title(a));
     wchar_t *path=malloc(32768*sizeof(*path));if(!path)return false;
     if (swprintf(path,32768,L"%ls\\locales\\%ls.ini",a->baseDir,zh?L"zh-CN":L"en-US")<0){free(path);return false;}
     FILE *f=_wfopen(path,L"rb");free(path);

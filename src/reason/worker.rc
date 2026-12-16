@@ -1,0 +1,3 @@
+#define DSVM_ORIGINAL_FILENAME "DSVM-Reason.exe\0"
+#include "../gui/version.rc"
+1 RT_MANIFEST "worker.manifest"

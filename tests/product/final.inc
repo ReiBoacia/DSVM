@@ -88,7 +88,7 @@ static int test_run(App *a,Fixture *f,const wchar_t *name)
         CHECK(sql && !sqlite3_exec(db,sql,NULL,NULL,NULL));sqlite3_free(sql);sqlite3_close(db);
         CHECK(owned(f,L"index.db-journal"));
     }
-    gui_action(a,NAV+4);gui_action(a,CU_START);CHECK(wait_recent(a) && paint(a));
+    gui_action(a,NAV+4);CHECK(control(a,RC_TOOLS));gui_action(a,RC_TOOLS);gui_action(a,CU_START);CHECK(wait_recent(a) && paint(a));
     CleanupPage *page=a->cleanup;CachePlan *p=page->plan;
     CHECK(p && p->stage==REVIEW && !page->restored && !page->result.error);
     CacheSum *sum=p->sums+CU_GROUPS;

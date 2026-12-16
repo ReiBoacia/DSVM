@@ -35,11 +35,11 @@ bool theme_palette(App *a,bool available,bool contrast)
     if (SUCCEEDED(DwmGetColorizationColor(&color,&opaque))) accent=RGB((color>>16)&255,(color>>8)&255,color&255);
     t->accent=a->prefs.custom?a->prefs.accent:accent;
     if (t->dark) {
-        t->base=RGB(28,30,33);t->surface=RGB(40,43,47);t->raised=RGB(55,59,64);
-        t->line=RGB(67,71,77);t->ink=RGB(247,248,251);t->muted=RGB(188,194,201);t->selected=RGB(46,64,84);
+        t->base=RGB(23,29,39);t->surface=RGB(33,41,54);t->raised=RGB(42,52,68);
+        t->line=RGB(58,70,88);t->ink=RGB(247,248,251);t->muted=RGB(188,194,201);t->selected=RGB(37,63,98);
     } else {
-        t->base=RGB(242,244,247);t->surface=RGB(255,255,255);t->raised=RGB(240,243,247);
-        t->line=RGB(215,220,226);t->ink=RGB(26,33,41);t->muted=RGB(78,89,101);t->selected=RGB(222,236,253);
+        t->base=RGB(242,246,251);t->surface=RGB(255,255,255);t->raised=RGB(240,243,247);
+        t->line=RGB(221,228,237);t->ink=RGB(28,41,60);t->muted=RGB(80,97,118);t->selected=RGB(222,236,253);
     }
     if (t->contrast) {
         t->surface=t->base=GetSysColor(COLOR_WINDOW);t->raised=t->selected=GetSysColor(COLOR_BTNFACE);
@@ -77,10 +77,11 @@ void fonts_free(App *a)
 }
 void fonts_update(App *a)
 {
-    static const int sizes[]={14,12,18,28,26,19},weights[]={400,400,600,600,600,400};
+    static const int sizes[]={14,13,18,27,25,19},weights[]={400,400,600,600,600,400};
     fonts_free(a);
+    bool zh=a->prefs.language==1||(!a->prefs.language&&PRIMARYLANGID(GetUserDefaultUILanguage())==LANG_CHINESE);
     for (int i=0;i<6;i++)
         a->fonts[i]=CreateFontW(-gui_scale(a,sizes[i]),0,0,0,weights[i],FALSE,FALSE,FALSE,DEFAULT_CHARSET,
             OUT_DEFAULT_PRECIS,CLIP_DEFAULT_PRECIS,ANTIALIASED_QUALITY,DEFAULT_PITCH,
-            i==F_ICON?L"Segoe Fluent Icons":L"Segoe UI");
+            i==F_ICON?L"Segoe Fluent Icons":zh&&i!=F_METRIC?L"Microsoft YaHei UI":L"Segoe UI");
 }

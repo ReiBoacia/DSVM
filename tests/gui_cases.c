@@ -28,7 +28,14 @@ static bool click(App *a,int id)
 {
     if (!layout(a)) return false;
     for (size_t i=0;i<a->hitCount;i++) if (a->hits[i].id==id && a->hits[i].enabled) {
-        RECT r=a->hits[i].rect;LPARAM pos=MAKELPARAM((r.left+r.right)/2,(r.top+r.bottom)/2);
+        RECT r=a->hits[i].rect;
+        if(r.bottom>gui_scale(a,a->height-23)||r.top<0){
+            if(a->hub.drawer)a->hub.drawerScroll=a->hub.drawerMax;
+            else gui_scroll(a,a->scroll+MulDiv(r.top,96,(int)a->dpi)-80);
+            if(!layout(a)||i>=a->hitCount||a->hits[i].id!=id)return false;
+            r=a->hits[i].rect;
+        }
+        LPARAM pos=MAKELPARAM((r.left+r.right)/2,(r.top+r.bottom)/2);
         SendMessageW(a->hwnd,WM_LBUTTONDOWN,MK_LBUTTON,pos);SendMessageW(a->hwnd,WM_LBUTTONUP,0,pos);return true;
     }
     return false;
@@ -38,9 +45,9 @@ static int desktop(App *a)
     CHECK(!a->job.thread && a->detail==-1 && a->page==0);
     int count=0;
     for (int i=0;i<26;i++) if (a->present[i]) {
-        count++;CHECK(a->volumes[i].type!=DRIVE_REMOTE && !a->results[i].scope);
+        count++;CHECK((a->volumes[i].type!=DRIVE_REMOTE||!a->volumes[i].accessible) && !a->results[i].scope);
     }
-    CHECK(count>0 && click(a,NAV+7));
+    CHECK(count>0 && click(a,RC_QUICK) && click(a,RC_ADVANCED) && a->page==7);
     CHECK(click(a,THEME+2) && a->theme.dark);
     CHECK(click(a,LANG+1) && !wcscmp(tr(a,T_settings),L"设置"));
     CHECK(click(a,LANG+2) && !wcscmp(tr(a,T_settings),L"Settings"));
@@ -59,7 +66,7 @@ static int desktop(App *a)
     CHECK(click(a,PREF_TAB+2) && click(a,WELCOME) && !a->prefs.welcome);
     CHECK(click(a,PREF_TAB));
     CHECK(click(a,REMEMBER+1) && a->prefs.remember);
-    for (int i=1;i<=6;i++) {CHECK(click(a,NAV+i));CHECK(a->page==i && !a->job.thread);}
+    for (int i=1;i<=6;i++) {if(i>=5)CHECK(click(a,NAV));CHECK(click(a,NAV+i));CHECK(a->page==i && !a->job.thread);}
     CHECK(click(a,NAV) && layout(a));SendMessageW(a->hwnd,WM_KEYDOWN,VK_TAB,0);
     CHECK(a->focus!=-1);
     CHECK(settings_load(a) && a->prefs.language==2 && !a->prefs.binary && !a->prefs.welcome);
@@ -92,7 +99,7 @@ static int dpi_layout(App *a)
         CHECK(a->dpi==dpis[i] && layout(a));
         printf("test dpi=%u width=%d scrollMax=%d\n",a->dpi,a->width,a->scrollMax);
         CHECK(a->width>600 && a->scrollMax>=0);
-        CHECK(click(a,NAV+7) && click(a,LANG+2) && click(a,NAV));
+        CHECK(click(a,RC_QUICK) && click(a,RC_ADVANCED) && a->page==7 && click(a,LANG+2) && click(a,NAV));
         for (size_t j=0;j<a->hitCount;j++) CHECK(a->hits[j].rect.right>a->hits[j].rect.left);
     }
     CHECK(RemoveWindowSubclass(a->hwnd,dpi_test_bounds,1));
@@ -115,7 +122,7 @@ static VOID CALLBACK choose(HWND hwnd,UINT msg,UINT_PTR id,DWORD tick)
 }
 static int accent_test(App *a)
 {
-    CHECK(click(a,NAV+7));CHECK(SetTimer(a->hwnd,9,80,choose));
+    CHECK(click(a,RC_QUICK) && click(a,RC_ADVANCED) && a->page==7);CHECK(SetTimer(a->hwnd,9,80,choose));
     CHECK(click(a,ACCENT+1));KillTimer(a->hwnd,9);
     CHECK(a->prefs.custom && a->prefs.accent==RGB(27,122,212) && a->theme.accent==a->prefs.accent);
     CHECK(click(a,ACCENT) && !a->prefs.custom);

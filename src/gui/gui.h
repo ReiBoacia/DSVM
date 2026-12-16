@@ -2,6 +2,7 @@
 #define DSVM_GUI_H
 #include "dsvm/index.h"
 #include "hardware.h"
+#include "hub_types.h"
 #include <windowsx.h>
 #include <dwmapi.h>
 #include <stdio.h>
@@ -30,7 +31,7 @@ typedef struct {
     RECT bounds;
     bool maximized,autoHistory,historyConsent,indexed;
     unsigned scanMode,verifyDays;
-    bool standard,noResults,privacySeen;
+    bool standard,noResults,privacySeen,skipInsights,cpuOnly;
 } Settings;
 typedef struct {
     COLORREF base, surface, raised, line, ink, muted, accent, accentInk, selected;
@@ -66,6 +67,7 @@ typedef struct {
     wchar_t guid[64], rules[32768];
     ULONGLONG start, lastTick;
     int slot;
+    bool insights;
 } ScanJob;
 typedef struct {
     DsvmVolume list[26];
@@ -89,6 +91,7 @@ typedef struct {
     HANDLE scanGate;
     bool customSettings;
     struct Browser *browser;
+    struct SemPanel *sem;
     struct HUI *history;
     struct CleanupPage *cleanup;
     UINT dpi;
@@ -100,6 +103,7 @@ typedef struct {
     wchar_t baseDir[32768], settingsPath[32768], strings[T_COUNT][180], notice[1024];
     Settings prefs;
     Theme theme;
+    RcUi hub;
     DsvmVolume volumes[26];
     DiskSet hardware[26];
     int settingsTab;
@@ -120,7 +124,7 @@ typedef struct {
 enum { NAV=100, REFRESH=120, DISMISS, BACK, CONFIRM, DISMISS_DIALOG, CANCEL_SCAN,
        USE_VIEW, FORMAT_VIEW, THEME=150, ACCENT=154, LANG=158, UNITS=162, WELCOME=165,
        REMEMBER=168, SCAN=200, FOLDER=230, DETAILS=260 };
-enum { SOLID_LIGHT=175,SOLID_DARK,SAVE_RESULTS,ERASE_RESULTS,ACK_RESULTS,LIVE_PATH=298, PREF_TAB=300, CARD_USAGE=320, CARD_FORMAT=350 };
+enum { SOLID_LIGHT=175,SOLID_DARK,SAVE_RESULTS,ERASE_RESULTS,ACK_RESULTS,AUTO_INSIGHTS,LIVE_PATH=298, PREF_TAB=300, CARD_USAGE=320, CARD_FORMAT=350 };
 enum { D_NONE, D_SCAN, D_EXIT };
 enum { F_BODY, F_SMALL, F_SUBTITLE, F_TITLE, F_METRIC, F_ICON };
 const wchar_t *tr(const App *, TextId);
@@ -129,6 +133,7 @@ bool gui_paths(App *, const wchar_t *);
 bool settings_load(App *);
 bool settings_save(App *);
 bool gui_persist(App *);
+const wchar_t *gui_product_title(const App *);
 bool language_load(App *);
 bool theme_apply(App *);
 bool theme_material(App *,bool available);

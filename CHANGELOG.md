@@ -1,4 +1,11 @@
-# Changelog
+# Disk Space Visualization & Management (DSVM) · 磁盘空间可视化管理工具（DSVM）
+
+## v1.1.0
+
+- Three main views for disk usage, file analysis and cleanup suggestions. Drive breakdowns distinguish size, purpose, type and software location.
+- Folder navigation keeps the selected row in place. File evidence distinguishes location, association, purpose, uncertainty and conflicts.
+- Offline Basic, Smart and Deep analysis with an optional Qwen model and verified CPU or CUDA execution.
+- 普通扫描默认本地保存最近分析结果。设置和历史仍使用正式版目录。清理建议不会自动删除文件。
 
 ## v1.0.0 · First Public Release
 

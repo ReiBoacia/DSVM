@@ -10,7 +10,7 @@ static NOTIFYICONDATAW icon(App *a)
     NOTIFYICONDATAW d={0};d.cbSize=sizeof(d);d.hWnd=a->hwnd;d.uID=1;
     d.uFlags=NIF_ICON|NIF_MESSAGE|NIF_TIP;d.uCallbackMessage=AM_CALLBACK;
     d.hIcon=LoadIconW(GetModuleHandleW(NULL),MAKEINTRESOURCEW(101));
-    gui_copy(d.szTip,L"DSVM",ARRAYSIZE(d.szTip));return d;
+    gui_copy(d.szTip,gui_product_title(a),ARRAYSIZE(d.szTip));return d;
 }
 void am_tray(App *a,bool stop)
 {
@@ -48,7 +48,7 @@ unsigned am_notify(App *a,const wchar_t *message,bool warning)
     if(!u->tray)return AU_UNCONFIRMED;
     NOTIFYICONDATAW d=icon(a);
     d.uFlags=NIF_INFO;d.dwInfoFlags=warning?NIIF_WARNING:NIIF_INFO;
-    gui_copy(d.szInfoTitle,L"DSVM",ARRAYSIZE(d.szInfoTitle));
+    gui_copy(d.szInfoTitle,gui_product_title(a),ARRAYSIZE(d.szInfoTitle));
     gui_copy(d.szInfo,message,ARRAYSIZE(d.szInfo));
     if(!Shell_NotifyIconW(NIM_MODIFY,&d))return AU_UNCONFIRMED;
     u->notify=now;return AU_SUBMITTED;
@@ -91,7 +91,8 @@ void am_shell(App *a,LPARAM event)
 
 /* 0 absent, 1 matches, 2 moved, -1 unowned or unavailable.
    Only touch links carrying our description, never resolve a missing target. */
-static const wchar_t owner[]=L"DSVM • current user • v1";
+static const wchar_t owner[]=L"Disk Space Visualization & Management (DSVM) • 磁盘空间可视化管理工具 • current user • v1";
+static const wchar_t old_owner[]=L"DSVM • current user • v1";
 static bool link_matches(IShellLinkW *link,const wchar_t *exe)
 {
     wchar_t *raw=calloc(32768,sizeof(*raw));
@@ -120,7 +121,7 @@ static int inspect_link(IShellLinkW *link,IPersistFile *file,const wchar_t *path
     if(attr&(FILE_ATTRIBUTE_DIRECTORY|FILE_ATTRIBUTE_REPARSE_POINT))return -1;
     wchar_t desc[128],args[128];
     if(FAILED(IPersistFile_Load(file,path,STGM_READ)) ||
-       FAILED(IShellLinkW_GetDescription(link,desc,128)) || wcscmp(desc,owner) ||
+       FAILED(IShellLinkW_GetDescription(link,desc,128)) || (wcscmp(desc,owner)&&wcscmp(desc,old_owner)) ||
        FAILED(IShellLinkW_GetArguments(link,args,128)) || *args)return -1;
     return link_matches(link,exe)?1:2;
 }

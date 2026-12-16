@@ -1,0 +1,6355 @@
+{
+  "additional_format_references": {
+    "asar.disk": {
+      "author": "Electron",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:36:53 UTC",
+      "fact_sha256": "ce9462093da385c949c694939eca95c1d65b4364e15d78e0c6e1eda30abb5f72",
+      "key": "asar.disk",
+      "note": "长度声明和头部读取顺序。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/electron/asar/main/src/disk.ts",
+      "version": "asar main"
+    },
+    "asar.layout": {
+      "author": "Electron",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:36:53 UTC",
+      "fact_sha256": "5fd9c2838b051c18faadd1ce88325a998f7d836eb2665e8a63395f2665833be1",
+      "key": "asar.layout",
+      "note": "归档的头部和数据区，条目类型、大小与相对偏移。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/electron/asar/main/README.md",
+      "version": "asar main"
+    },
+    "asar.pickle": {
+      "author": "Electron",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:36:53 UTC",
+      "fact_sha256": "a520e756d895cd83520ac0ab16d6cbe4669184096c4dc4624e2942692e63c688",
+      "key": "asar.pickle",
+      "note": "头部字节长度与对齐关系。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/electron/asar/main/src/pickle.ts",
+      "version": "asar main"
+    },
+    "gguf.blocks": {
+      "author": "ggml contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:53:56 UTC",
+      "fact_sha256": "8ca8f28a013434fb8ef7352b0d878b02d4d41249dd82a638a9e4ffe1be4de5d6",
+      "key": "gguf.blocks",
+      "note": "已支持量化类型的块长度与存储宽度。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/ggml-org/ggml/blob/master/src/ggml-common.h",
+      "version": "ggml master"
+    },
+    "gguf.format": {
+      "author": "ggml contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:53:56 UTC",
+      "fact_sha256": "9d18aaa87e7ab6718a080a9673eb5dfcc424e86cc368eed04c30f4909feac124",
+      "key": "gguf.format",
+      "note": "元数据、张量表、对齐、尺寸与相对偏移。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
+      "version": "ggml master, GGUF"
+    },
+    "gguf.type": {
+      "author": "ggml contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:53:56 UTC",
+      "fact_sha256": "4cb91467781e2f6d5374070d0f8389c56de31e03542ae4df3e4819d5b3cc64b0",
+      "key": "gguf.type",
+      "note": "张量类型编号与维度约束。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/ggml-org/ggml/blob/master/include/ggml.h",
+      "version": "ggml master"
+    },
+    "icu.access": {
+      "author": "Unicode",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:33:35 UTC",
+      "fact_sha256": "57b34b13c10948636c8d167e7f9ab8d234494d506722f97a90fc6a8ab3e681d4",
+      "key": "icu.access",
+      "note": "公用数据的结构校验和条目查找维度。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/common/ucmndata.cpp",
+      "version": "ICU main"
+    },
+    "icu.chromium": {
+      "author": "Chromium Authors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:33:35 UTC",
+      "fact_sha256": "cf8996b3f2129cb749c177d70fde6c0510027f3ef032646d146e1b373d108ec2",
+      "key": "icu.chromium",
+      "note": "常用数据名只用于选择检查器，不能证明所属产品。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/chromium/chromium/main/base/i18n/icu_util.cc",
+      "version": "Chromium main"
+    },
+    "icu.common": {
+      "author": "Unicode",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:33:26 UTC",
+      "fact_sha256": "d8ad0ed3e4feb63b7f5901e54e5d49f66faecd077e382266c2edd76afd3457da",
+      "key": "icu.common",
+      "note": "公用数据目录的类型、计数与条目偏移。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/common/ucmndata.h",
+      "version": "ICU main"
+    },
+    "icu.header": {
+      "author": "Unicode",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:33:35 UTC",
+      "fact_sha256": "5d4a8a5169278212200036e9b0ae5629a7accad6ae208e00b192593d093ad7a7",
+      "key": "icu.header",
+      "note": "数据头的字节序、编码系列和格式版本各自独立。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/unicode-org/icu/main/icu4c/source/common/unicode/udata.h",
+      "version": "ICU main"
+    },
+    "npm.version": {
+      "author": "npm",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:45:44 UTC",
+      "fact_sha256": "66f0eb8284dc38f8ea41b791f8dc94262209d1622235d0c07656b3706d4c331b",
+      "key": "npm.version",
+      "note": "三段数字、尖号与波浪号范围的有限子集。复杂条件维持未核对。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/npm/node-semver",
+      "version": "node-semver"
+    },
+    "venv.spec": {
+      "author": "Python Software Foundation",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:45:19 UTC",
+      "fact_sha256": "a530c72410d8b7c88f27c99687c3f404ccbaf3ff81a86fe5d39697ba8565be91",
+      "key": "venv.spec",
+      "note": "目录、解释器、站点包和配置的组合证据。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.python.org/3.13/library/venv.html",
+      "version": "Python 3.13"
+    },
+    "venv.writer": {
+      "author": "Python Software Foundation",
+      "channel": "web",
+      "checked_utc": "2026-12-15 07:45:19 UTC",
+      "fact_sha256": "b95a73696b0033119e7158d57de8e38c8d4ca67a6b0b048fb9ad2bc751c68b7a",
+      "key": "venv.writer",
+      "note": "标准环境配置的版本声明和目录处理。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/python/cpython/3.13/Lib/venv/__init__.py",
+      "version": "CPython 3.13"
+    }
+  },
+  "bytes": 99016,
+  "change": "72 seed patterns were reviewed individually. Added 93 patterns. This revision also separates direct and descendant evidence.",
+  "comparison_snapshots": {
+    "author": "Comfy-Org contributors",
+    "license_file": "GNU GPL version 3 text in each LICENSE",
+    "project": "ComfyUI",
+    "purpose": "Local declaration test only. No upstream bytes in candidate. Do not train or distribute.",
+    "redistribute_upstream": false,
+    "releases": {
+      "v0.11.0": {
+        "checked": "2026-12-15 10:53:20 UTC",
+        "commit": "09725967cf76304371c390ca1d6483e04061da48",
+        "records": {
+          "LICENSE": {
+            "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+            "bytes": 35149,
+            "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/09725967cf76304371c390ca1d6483e04061da48/LICENSE"
+          },
+          "comfyui_version.py": {
+            "blob": "d56466db2c83c082eae32b365bbecfdea9e2149d",
+            "bytes": 128,
+            "sha256": "4fcb0e6fe2c89ebb8cc61be0703274ea46a8d92552bf99d300419d250975fd30",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/09725967cf76304371c390ca1d6483e04061da48/comfyui_version.py"
+          },
+          "folder_paths.py": {
+            "blob": "9c96540e3dd90626e9a6d4c1e3e00b80fffb2df8",
+            "bytes": 18573,
+            "sha256": "da62dbe3cc99c8d2bce4dd1df01c5a0ca149f9ed8522cc477e661629052ce112",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/09725967cf76304371c390ca1d6483e04061da48/folder_paths.py"
+          },
+          "pyproject.toml": {
+            "blob": "c0e787abd86bab49b595ecf453db650761fb67c5",
+            "bytes": 2017,
+            "sha256": "7a05bcc955fc89e737103f674b11eec4e76de9e3d1598c35c2abe3402380df28",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/09725967cf76304371c390ca1d6483e04061da48/pyproject.toml"
+          }
+        }
+      },
+      "v0.3.59": {
+        "checked": "2026-12-15 10:53:24 UTC",
+        "commit": "72212fef660bcd7d9702fa52011d089c027a64d8",
+        "records": {
+          "LICENSE": {
+            "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+            "bytes": 35149,
+            "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/72212fef660bcd7d9702fa52011d089c027a64d8/LICENSE"
+          },
+          "comfyui_version.py": {
+            "blob": "ee58205f5643f9413eed9285da2790d9fe28ee66",
+            "bytes": 128,
+            "sha256": "7f1ceab7ca9073202978606fafedd03dad0f2a8a1d60be7f1641683f401b4439",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/72212fef660bcd7d9702fa52011d089c027a64d8/comfyui_version.py"
+          },
+          "folder_paths.py": {
+            "blob": "f110d832bb23c84ec27fa3135eb958cb66acb069",
+            "bytes": 16137,
+            "sha256": "df82630df610edbaf86cecf0376871e1d026a05c12aa439670916099ecdd4f7a",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/72212fef660bcd7d9702fa52011d089c027a64d8/folder_paths.py"
+          },
+          "pyproject.toml": {
+            "blob": "a7fc1a5a67583998f13b31b2faa7dfa918989fb5",
+            "bytes": 678,
+            "sha256": "f81d558d3594df80295f822d7288acd7e16ab7db609616c36e28cdf83c6c0324",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/72212fef660bcd7d9702fa52011d089c027a64d8/pyproject.toml"
+          }
+        }
+      },
+      "v0.49.0": {
+        "checked": "2026-12-15 10:53:17 UTC",
+        "commit": "81ede5430d11d1b4020e8bf0d84fbf990896696e",
+        "records": {
+          "LICENSE": {
+            "blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+            "bytes": 35149,
+            "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/81ede5430d11d1b4020e8bf0d84fbf990896696e/LICENSE"
+          },
+          "comfyui_version.py": {
+            "blob": "1ee862951af9fec0ff026e144c8aeb89ac09ebfc",
+            "bytes": 128,
+            "sha256": "a08fbf768a34df4d884b0cd88000253df513dedd28d77fbc273fa661d9db1a76",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/81ede5430d11d1b4020e8bf0d84fbf990896696e/comfyui_version.py"
+          },
+          "folder_paths.py": {
+            "blob": "0673f6c958688ee5771cca35aa653b2062b02d60",
+            "bytes": 23492,
+            "sha256": "e48ed55f125cd75b5c22d61a6d86917eb2e9154fc7eb57d1f993b4e8e18e3be2",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/81ede5430d11d1b4020e8bf0d84fbf990896696e/folder_paths.py"
+          },
+          "pyproject.toml": {
+            "blob": "89b878079530dccf4257462c3415cb424b052a21",
+            "bytes": 2017,
+            "sha256": "b8e5d11f8d149f42a745efc80c18b63858b6c4c9b7ae0950b0e3eb0101386f94",
+            "url": "https://github.com/Comfy-Org/ComfyUI/blob/81ede5430d11d1b4020e8bf0d84fbf990896696e/pyproject.toml"
+          }
+        }
+      }
+    },
+    "train": false
+  },
+  "digests": "fact_sha256 = SHA-256 of the reviewed fact record before adding key and fact_sha256, compact sorted UTF-8 JSON plus LF. Web pages may change.",
+  "evidence": [
+    {
+      "class": "root",
+      "condition_zh": "已知 Steam 客户端库记录与实际目录身份相同",
+      "gate": "library_verified",
+      "ordinal": "0"
+    },
+    {
+      "class": "link",
+      "condition_zh": "同库清单 installdir 精确绑定可达的直接子目录，无越界",
+      "gate": "manifest_path",
+      "ordinal": "1"
+    },
+    {
+      "class": "root",
+      "condition_zh": "启动器登记与其本地数据区独立相符",
+      "gate": "epic_layout",
+      "ordinal": "2"
+    },
+    {
+      "class": "root",
+      "condition_zh": "项目描述或已校验同一项目的组件和资源组合，不借用相邻项目",
+      "gate": "ue_layout",
+      "ordinal": "3"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已验证的引擎组件及配套产物确定引擎层级",
+      "gate": "engine_root",
+      "ordinal": "4"
+    },
+    {
+      "class": "root",
+      "condition_zh": "有效程序、同名前缀数据目录和有效播放器模块属于同一构建",
+      "gate": "unity_triplet",
+      "ordinal": "5"
+    },
+    {
+      "class": "format",
+      "condition_zh": "目标为有效 PE 动态模块且结构未冲突",
+      "gate": "pe_module",
+      "ordinal": "6"
+    },
+    {
+      "class": "link",
+      "condition_zh": "公司和产品组合均与同一已知玩家的独立身份一致",
+      "gate": "unity_identity",
+      "ordinal": "7"
+    },
+    {
+      "class": "root",
+      "condition_zh": "引擎项目登记或导出布局与独立运行组件吻合",
+      "gate": "godot_layout",
+      "ordinal": "8"
+    },
+    {
+      "class": "root",
+      "condition_zh": "当前实例的程序身份与该实例资源或登记吻合",
+      "gate": "code_install",
+      "ordinal": "9"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已知编辑器实例明确使用当前用户配置或扩展根",
+      "gate": "code_profile",
+      "ordinal": "10"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "同一扩展的有效声明或发布清单与成员匹配",
+      "gate": "extension_manifest",
+      "ordinal": "11"
+    },
+    {
+      "class": "link",
+      "condition_zh": "确认同一实例以便携方式使用该数据树",
+      "gate": "portable_data",
+      "ordinal": "12"
+    },
+    {
+      "class": "link",
+      "condition_zh": "IDE 实例、版本化目录和当前配置根映射一致",
+      "gate": "ide_known",
+      "ordinal": "13"
+    },
+    {
+      "class": "root",
+      "condition_zh": "当前 Blender 版本及其配置位置由登记与同级结构确认",
+      "gate": "blender_layout",
+      "ordinal": "14"
+    },
+    {
+      "class": "root",
+      "condition_zh": "Camera Raw 组件与实际预设根绑定",
+      "gate": "camera_layout",
+      "ordinal": "15"
+    },
+    {
+      "class": "root",
+      "condition_zh": "Photoshop 版本及其用户设置区相符",
+      "gate": "photoshop_layout",
+      "ordinal": "16"
+    },
+    {
+      "class": "root",
+      "condition_zh": "独立配置或目录登记确认媒体缓存所在范围",
+      "gate": "media_cache",
+      "ordinal": "17"
+    },
+    {
+      "class": "link",
+      "condition_zh": "Word 对应实例默认模板位置的独立声明",
+      "gate": "word_template",
+      "ordinal": "18"
+    },
+    {
+      "class": "root",
+      "condition_zh": "版本子目录具备 Office 登记和程序或多项匹配组件",
+      "gate": "office_install",
+      "ordinal": "19"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已登记的包族名与实际包根或数据根一一绑定",
+      "gate": "package_identity",
+      "ordinal": "20"
+    },
+    {
+      "class": "root",
+      "condition_zh": "环境本身具备嵌套相符的解释器和库结构，不看入口总数",
+      "gate": "venv_layout",
+      "ordinal": "21"
+    },
+    {
+      "class": "link",
+      "condition_zh": "发行包名与版本在同一环境内经规范化且一致",
+      "gate": "dist_metadata",
+      "ordinal": "22"
+    },
+    {
+      "class": "root",
+      "condition_zh": "该 pip 实例缓存位置与同级缓存机制吻合",
+      "gate": "pip_layout",
+      "ordinal": "23"
+    },
+    {
+      "class": "root",
+      "condition_zh": "实际项目清单和同实例依赖布局相符",
+      "gate": "js_project",
+      "ordinal": "24"
+    },
+    {
+      "class": "root",
+      "condition_zh": "npm 的实际缓存位置已核实",
+      "gate": "npm_layout",
+      "ordinal": "25"
+    },
+    {
+      "class": "root",
+      "condition_zh": "NuGet 对应包或缓存根存在独立登记或配套布局",
+      "gate": "nuget_layout",
+      "ordinal": "26"
+    },
+    {
+      "class": "root",
+      "condition_zh": "Gradle 用户主目录已知且有另一项独立布局",
+      "gate": "gradle_layout",
+      "ordinal": "27"
+    },
+    {
+      "class": "root",
+      "condition_zh": "确认当前 Cargo 用户根以及另一个索引或包结构",
+      "gate": "cargo_layout",
+      "ordinal": "28"
+    },
+    {
+      "class": "root",
+      "condition_zh": "同仓多项相邻目录或导出记录证明仓库类型和所在层级，不读取缓存",
+      "gate": "hf_repo",
+      "ordinal": "29"
+    },
+    {
+      "class": "root",
+      "condition_zh": "安装身份与实际使用的程序或用户根相符",
+      "gate": "ollama_layout",
+      "ordinal": "30"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已有 VirtualBox 机器身份记录与机器根一致，禁止新开虚拟机",
+      "gate": "vbox_identity",
+      "ordinal": "31"
+    },
+    {
+      "class": "root",
+      "condition_zh": "开发工具身份和登记根吻合，不能仅凭运行库",
+      "gate": "cuda_install",
+      "ordinal": "32"
+    },
+    {
+      "class": "link",
+      "condition_zh": "语言目录是有效且适用于目标模块的区域名",
+      "gate": "valid_locale",
+      "ordinal": "33"
+    },
+    {
+      "class": "link",
+      "condition_zh": "上一级有可验证的同名基础程序或模块",
+      "gate": "sibling_binary",
+      "ordinal": "34"
+    },
+    {
+      "class": "link",
+      "condition_zh": "缓存标签、模块名和同根源模块或清单上下文相符",
+      "gate": "pyc_match",
+      "ordinal": "35"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "服务登记或可信驱动清单绑定对应文件身份",
+      "gate": "driver_record",
+      "ordinal": "36"
+    },
+    {
+      "class": "link",
+      "condition_zh": "清单安装状态有效，排除残留、卸载和不完整更新",
+      "gate": "manifest_live",
+      "ordinal": "37"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "KeyValues 结构、数字文件名和内部编号一致",
+      "gate": "acf_match",
+      "ordinal": "38"
+    },
+    {
+      "class": "version",
+      "condition_zh": "有独立证据表明为旧版启动器",
+      "gate": "legacy_launcher",
+      "ordinal": "39"
+    },
+    {
+      "class": "version",
+      "condition_zh": "当前后缀对应文档可核对的缓存代际，其他代际未核实",
+      "gate": "cache_generation",
+      "ordinal": "40"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "同根插件描述文件的结构和位置范围有效",
+      "gate": "plugin_record",
+      "ordinal": "41"
+    },
+    {
+      "class": "link",
+      "condition_zh": "程序或 DLL 有 Unity 组件身份证据或已验证同一构建的结构性配套",
+      "gate": "unity_runtime",
+      "ordinal": "42"
+    },
+    {
+      "class": "link",
+      "condition_zh": "当前文件或目录与独立构建锚点的前缀精确一致，不能借旁支证据",
+      "gate": "bound_stem",
+      "ordinal": "43"
+    },
+    {
+      "class": "format",
+      "condition_zh": "目标是有效且非动态库的 PE 可执行映像",
+      "gate": "pe_entry",
+      "ordinal": "44"
+    },
+    {
+      "class": "version",
+      "condition_zh": "明确使用 Windows 桌面构建约定",
+      "gate": "desktop_player",
+      "ordinal": "45"
+    },
+    {
+      "class": "link",
+      "condition_zh": "确认实例仍使用默认目录，没有已知重定向或覆盖",
+      "gate": "default_path",
+      "ordinal": "46"
+    },
+    {
+      "class": "link",
+      "condition_zh": "用户安装实例存在，目标对应可用程序",
+      "gate": "user_install",
+      "ordinal": "47"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "已有非私密登记确认这是所选配置文件",
+      "gate": "setting_record",
+      "ordinal": "48"
+    },
+    {
+      "class": "format",
+      "condition_zh": "有效 Blender 文件头或可审计清单与声明一致",
+      "gate": "blend_header",
+      "ordinal": "49"
+    },
+    {
+      "class": "version",
+      "condition_zh": "已有版本证据表明支持当前子目录约定",
+      "gate": "blender_generation",
+      "ordinal": "50"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "独立的 Camera Raw 预设类型或清单证据",
+      "gate": "xmp_record",
+      "ordinal": "51"
+    },
+    {
+      "class": "link",
+      "condition_zh": "对当前缓存桶的独立绑定，非任意公共区",
+      "gate": "cache_bucket",
+      "ordinal": "52"
+    },
+    {
+      "class": "link",
+      "condition_zh": "缓存配套关系或媒体索引指向当前成员",
+      "gate": "media_pair",
+      "ordinal": "53"
+    },
+    {
+      "class": "format",
+      "condition_zh": "文档封装及模板内容类型证据",
+      "gate": "document_template",
+      "ordinal": "54"
+    },
+    {
+      "class": "link",
+      "condition_zh": "对应 Excel 桌面组件经核实",
+      "gate": "excel_instance",
+      "ordinal": "55"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "虚拟环境配置独立有效，未记录其中的主目录",
+      "gate": "venv_cfg",
+      "ordinal": "56"
+    },
+    {
+      "class": "format",
+      "condition_zh": "CSV 结构、非逃逸路径及发行包对应关系经过校验",
+      "gate": "record_schema",
+      "ordinal": "57"
+    },
+    {
+      "class": "format",
+      "condition_zh": "有效核心元数据并具有一致的发行包名和版本",
+      "gate": "metadata_schema",
+      "ordinal": "58"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "命令与依赖包的入口声明相符",
+      "gate": "command_record",
+      "ordinal": "59"
+    },
+    {
+      "class": "link",
+      "condition_zh": "版本标识与当前仓库快照布局一致",
+      "gate": "revision_layout",
+      "ordinal": "60"
+    },
+    {
+      "class": "link",
+      "condition_zh": "模型存储与有效本机实例独立关联",
+      "gate": "model_store",
+      "ordinal": "61"
+    },
+    {
+      "class": "link",
+      "condition_zh": "现有元数据绑定日志角色及生成程序，不读取日志",
+      "gate": "log_binding",
+      "ordinal": "62"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已有可信设备配置记录关联当前机器及文件",
+      "gate": "machine_binding",
+      "ordinal": "63"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已提供的磁盘清单与配置相符，共享冲突时弃权",
+      "gate": "disk_binding",
+      "ordinal": "64"
+    },
+    {
+      "class": "format",
+      "condition_zh": "已知虚拟磁盘结构或格式证据",
+      "gate": "disk_header",
+      "ordinal": "65"
+    },
+    {
+      "class": "link",
+      "condition_zh": "该快照目录由机器已有记录绑定",
+      "gate": "snapshot_binding",
+      "ordinal": "66"
+    },
+    {
+      "class": "version",
+      "condition_zh": "安装记录和编译工具对应当前版本",
+      "gate": "toolkit_version",
+      "ordinal": "67"
+    },
+    {
+      "class": "format",
+      "condition_zh": "解释器代际可核实且有有效字节码头",
+      "gate": "pyc_header",
+      "ordinal": "68"
+    },
+    {
+      "class": "format",
+      "condition_zh": "有效原生驱动映像结构，不通过运行验证",
+      "gate": "pe_driver",
+      "ordinal": "69"
+    },
+    {
+      "class": "root",
+      "condition_zh": "确认引擎或项目下当前独立插件边界",
+      "gate": "ue_plugin",
+      "ordinal": "70"
+    },
+    {
+      "class": "version",
+      "condition_zh": "同一构建的 IL2CPP 后端独立证据",
+      "gate": "il2cpp",
+      "ordinal": "71"
+    },
+    {
+      "class": "link",
+      "condition_zh": "符号标识与当前对应模块的调试信息相符",
+      "gate": "debug_pair",
+      "ordinal": "72"
+    },
+    {
+      "class": "root",
+      "condition_zh": "编辑器工程多项相邻结构和项目身份一致",
+      "gate": "unity_project",
+      "ordinal": "73"
+    },
+    {
+      "class": "format",
+      "condition_zh": "当前依赖声明结构与对应生成工具相符",
+      "gate": "dependencies_schema",
+      "ordinal": "74"
+    },
+    {
+      "class": "link",
+      "condition_zh": "程序或清单与该资源包的配套关系明确",
+      "gate": "pack_binding",
+      "ordinal": "75"
+    },
+    {
+      "class": "format",
+      "condition_zh": "相应包格式已通过独立校验",
+      "gate": "pack_header",
+      "ordinal": "76"
+    },
+    {
+      "class": "root",
+      "condition_zh": "Godot 4 项目标记与配套资源布局相符",
+      "gate": "godot_project",
+      "ordinal": "77"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核验相配的 Source 代际、运行库和模块层级",
+      "gate": "source_runtime",
+      "ordinal": "78"
+    },
+    {
+      "class": "format",
+      "condition_zh": "模块配置内文件系统与搜索路径字段嵌套有效",
+      "gate": "gameinfo_keys",
+      "ordinal": "79"
+    },
+    {
+      "class": "link",
+      "condition_zh": "同模块有配套且已校验的 VPK 资源",
+      "gate": "vpk_binding",
+      "ordinal": "80"
+    },
+    {
+      "class": "root",
+      "condition_zh": "独立安装证据和内容布局均支持此 REDmod 宿主",
+      "gate": "red_game",
+      "ordinal": "81"
+    },
+    {
+      "class": "link",
+      "condition_zh": "该实例对应的工具组件已核实",
+      "gate": "red_tool",
+      "ordinal": "82"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "清单或独立发布结构绑定同一模组，不以目录名断言名称",
+      "gate": "mod_record",
+      "ordinal": "83"
+    },
+    {
+      "class": "root",
+      "condition_zh": "确认 Ren'Py 运行环境和当前游戏的结构",
+      "gate": "renpy_runtime",
+      "ordinal": "84"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "核实的配套项目记录指明源码或编译成员",
+      "gate": "script_record",
+      "ordinal": "85"
+    },
+    {
+      "class": "version",
+      "condition_zh": "当前安装遵从 Office16 目录布局",
+      "gate": "office16",
+      "ordinal": "86"
+    },
+    {
+      "class": "link",
+      "condition_zh": "对应 Word 组件与用户目录相符",
+      "gate": "word_instance",
+      "ordinal": "87"
+    },
+    {
+      "class": "version",
+      "condition_zh": "包族与新 Teams 身份相符",
+      "gate": "teams_package",
+      "ordinal": "88"
+    },
+    {
+      "class": "format",
+      "condition_zh": "声明结构和身份与登记包匹配",
+      "gate": "package_manifest",
+      "ordinal": "89"
+    },
+    {
+      "class": "format",
+      "condition_zh": "已验证清单中同包的分块表结构",
+      "gate": "block_map",
+      "ordinal": "90"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "已有安装记录明确该包的对应成员",
+      "gate": "package_record",
+      "ordinal": "91"
+    },
+    {
+      "class": "root",
+      "condition_zh": "当前 Photoshop 应用版本与插件根一致",
+      "gate": "photoshop_install",
+      "ordinal": "92"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核实 Creative Cloud 共用组件根，未指定单一产品",
+      "gate": "adobe_shared",
+      "ordinal": "93"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核实 After Effects 桌面版组件及其脚本位置",
+      "gate": "ae_layout",
+      "ordinal": "94"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核实 OBS 程序与所用插件根",
+      "gate": "obs_install",
+      "ordinal": "95"
+    },
+    {
+      "class": "version",
+      "condition_zh": "当前版本和配置允许老式 x64 插件目录",
+      "gate": "obs_legacy",
+      "ordinal": "96"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已验证系统级安装实例，排除便携或仅用户安装",
+      "gate": "machine_install",
+      "ordinal": "97"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核实 Visual Studio IDE 及对应实例",
+      "gate": "vs_install",
+      "ordinal": "98"
+    },
+    {
+      "class": "link",
+      "condition_zh": "当前目录对应唯一版本和实例",
+      "gate": "instance_binding",
+      "ordinal": "99"
+    },
+    {
+      "class": "link",
+      "condition_zh": "该版本程序的独立模板登记有效",
+      "gate": "template_binding",
+      "ordinal": "100"
+    },
+    {
+      "class": "root",
+      "condition_zh": "同一直接根的主程序与独立配套模块或登记吻合，无第三方冲突",
+      "gate": "workstation_install",
+      "ordinal": "101"
+    },
+    {
+      "class": "link",
+      "condition_zh": "目标程序产品资源与期望家族和所在实例相符",
+      "gate": "same_product",
+      "ordinal": "102"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已有记录明确本机保存的机器实例，非应用安装根",
+      "gate": "vmware_guest",
+      "ordinal": "103"
+    },
+    {
+      "class": "root",
+      "condition_zh": "解释器与同实例配套程序及标准库或嵌入式结构相符",
+      "gate": "python_runtime",
+      "ordinal": "104"
+    },
+    {
+      "class": "version",
+      "condition_zh": "库和解释器代际一致",
+      "gate": "runtime_version",
+      "ordinal": "105"
+    },
+    {
+      "class": "version",
+      "condition_zh": "实际缓存格式符合 pip 23.3 后的 HTTP 布局",
+      "gate": "pip_generation",
+      "ordinal": "106"
+    },
+    {
+      "class": "format",
+      "condition_zh": "独立核实的依赖锁类型和结构",
+      "gate": "lock_schema",
+      "ordinal": "107"
+    },
+    {
+      "class": "root",
+      "condition_zh": "当前工程构建信息及工程边界有效",
+      "gate": "gradle_project",
+      "ordinal": "108"
+    },
+    {
+      "class": "link",
+      "condition_zh": "Wrapper 声明与相配组件同时存在",
+      "gate": "wrapper_pair",
+      "ordinal": "109"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已知全局工具记录与用户目录吻合",
+      "gate": "sdk_tools",
+      "ordinal": "110"
+    },
+    {
+      "class": "root",
+      "condition_zh": "对应程序集、依赖和运行时设置之间存在配套关系",
+      "gate": "dotnet_set",
+      "ordinal": "111"
+    },
+    {
+      "class": "format",
+      "condition_zh": "同实例运行时声明结构有效",
+      "gate": "runtime_schema",
+      "ordinal": "112"
+    },
+    {
+      "class": "root",
+      "condition_zh": "程序与相配 Electron 运行库或发布记录同根",
+      "gate": "electron_runtime",
+      "ordinal": "113"
+    },
+    {
+      "class": "format",
+      "condition_zh": "应用清单的入口字段和结构有效，不执行命令",
+      "gate": "entry_schema",
+      "ordinal": "114"
+    },
+    {
+      "class": "root",
+      "condition_zh": "已核实 Android SDK 根和相邻工具结构",
+      "gate": "sdk_layout",
+      "ordinal": "115"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "同一工具包的清单或独立元数据与版本相符",
+      "gate": "tool_record",
+      "ordinal": "116"
+    },
+    {
+      "class": "link",
+      "condition_zh": "独立目录或索引证据表明为数据集型仓库",
+      "gate": "dataset_repo",
+      "ordinal": "117"
+    },
+    {
+      "class": "link",
+      "condition_zh": "独立目录或索引证据表明为应用型仓库",
+      "gate": "space_repo",
+      "ordinal": "118"
+    },
+    {
+      "class": "manifest",
+      "condition_zh": "分片索引键与同组权重声明相符",
+      "gate": "shard_index",
+      "ordinal": "119"
+    },
+    {
+      "class": "link",
+      "condition_zh": "分片序号有效、分母一致且配套完整，无重复或跨根借用",
+      "gate": "shard_set",
+      "ordinal": "120"
+    },
+    {
+      "class": "format",
+      "condition_zh": "已验证张量结构和边界，未解释权重含义",
+      "gate": "tensor_header",
+      "ordinal": "121"
+    },
+    {
+      "class": "root",
+      "condition_zh": "ComfyUI 实例和已知模型根明确",
+      "gate": "comfy_layout",
+      "ordinal": "122"
+    },
+    {
+      "class": "link",
+      "condition_zh": "当前已核实的搜索类型与目录一致，无额外路径冲突",
+      "gate": "model_search",
+      "ordinal": "123"
+    },
+    {
+      "class": "link",
+      "condition_zh": "已有元数据表明该配置绑定当前实例，不读取实际指向内容",
+      "gate": "config_binding",
+      "ordinal": "124"
+    }
+  ],
+  "full_spec_sha256": "7f7364fe7cf61d0fb25dbffa9f43bf495d73ad49f4281922a90f69ad8f7d9b0f",
+  "license": "See THIRD_PARTY_NOTICES.md and LICENSE-winget.txt. The rights holder permits public distribution of these compiled rules and attribution records.",
+  "platform": "Windows x64",
+  "provider_reviews": {
+    "cargo.env": {
+      "author": "Rust project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:51:02 UTC",
+      "fact_sha256": "13e78a7b31ea461cd11105cd794701797c3072b89bd9bd13ffd17714da92346a",
+      "key": "cargo.env",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "用户可另行指定根。只与清点内绝对路径比较，不访问变量指向的位置。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://doc.rust-lang.org/cargo/reference/environment-variables.html",
+      "version": "The Cargo Book"
+    },
+    "cargo.home": {
+      "author": "Rust project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:51:02 UTC",
+      "fact_sha256": "4a4cc0cca0ece4c5e17e8e68496818795bf083232b801f8cd08bfc47ab907016",
+      "key": "cargo.home",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "源缓存、索引、压缩包和检出目录。内部布局会变化。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "rustDoc",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+      "version": "The Cargo Book"
+    },
+    "gradle.env": {
+      "author": "Gradle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:51:02 UTC",
+      "fact_sha256": "56dde0dbcd8a04801f2840df6ba758944c098df2bcc51590dd98f046c05ae46b",
+      "key": "gradle.env",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "自定义用户主目录可能与默认位置不同。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.gradle.org/current/userguide/build_environment.html",
+      "version": "Gradle 9.9.4"
+    },
+    "gradle.home": {
+      "author": "Gradle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:51:02 UTC",
+      "fact_sha256": "c113de8ce644e187ae3f18230cbf1b394487fb712ceafc239cf2766c76102fa2",
+      "key": "gradle.home",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "依赖缓存、守护进程、自动安装的 JDK 及分发缓存。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "gradle",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.gradle.org/current/userguide/directory_layout.html",
+      "version": "Gradle 9.9.4"
+    },
+    "gradle.wrapper": {
+      "author": "Gradle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:51:02 UTC",
+      "fact_sha256": "bcf19045bbc6c6e696b7eb840e5da853231ef6a18e1aa8cfcb214d816bfa12c3",
+      "key": "gradle.wrapper",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "按版本核对封装工具所用的分发目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "gradleWrapper",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.gradle.org/current/userguide/gradle_wrapper.html",
+      "version": "Gradle 9.9.4"
+    },
+    "model.locations": {
+      "author": "Comfy-Org",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:42 UTC",
+      "fact_sha256": "0f94e193bfc8eb0ccb5390d94413e92ba73f2e1f951f21da5fac9351d6411ca5",
+      "key": "model.locations",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "模型目录只描述常见搜索位置。不能推断模型内容、真实用途或加载结果。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "comfy",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.comfy.org/development/core-concepts/models",
+      "version": "ComfyUI documentation"
+    },
+    "model.override": {
+      "author": "Comfy-Org",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:33 UTC",
+      "fact_sha256": "afb1200737b0af7d9d58b1c17137ac7c2958c42a889cf462488f0df52607549c",
+      "key": "model.override",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "启动参数可能改变默认目录，静态检查无法观察实际参数。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/master/comfy/cli_args.py",
+      "version": "ComfyUI master"
+    },
+    "model.paths": {
+      "author": "Comfy-Org",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:33 UTC",
+      "fact_sha256": "58953f33b3129d3e21f99c5f088097768fd33819c9f3edc5b48c0ba3f937e205",
+      "key": "model.paths",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "核对默认模型映射。允许控制网络目录与适配器目录并存。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/Comfy-Org/ComfyUI/master/folder_paths.py",
+      "version": "ComfyUI master"
+    },
+    "package.data": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:50 UTC",
+      "fact_sha256": "5882e8e6d24303b3643f08c6ac3cda7df3a42e5ac4d6eceddc40fb8f9999713b",
+      "key": "package.data",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "应用本地、缓存、漫游和临时状态的生命周期各异。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/uwp/api/windows.storage.applicationdata",
+      "version": "Windows AppModel"
+    },
+    "package.family": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:38 UTC",
+      "fact_sha256": "50e45a8d030bf3c67e1ddd89f3938932f239f3adc0291f1dff25ad784da1b1f0",
+      "key": "package.family",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "将系统返回的包全名转换回家族名，再与当前目录比较。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/appmodel/nf-appmodel-packagefamilynamefromfullname",
+      "version": "Windows SDK"
+    },
+    "package.folders": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:38 UTC",
+      "fact_sha256": "0fa63d02d48d0c8dc3cc18663893f69db3565c0ddeaa85c41c0f5cc58d4a9b99",
+      "key": "package.folders",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "通过系统已知文件夹定位本机用户数据范围。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/shlobj_core/nf-shlobj_core-shgetknownfolderpath",
+      "version": "Windows SDK"
+    },
+    "package.lookup": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:50 UTC",
+      "fact_sha256": "6649d0690a3be2e56a2c9e94fb38518511798d6b0a7e2272534e265bcf54907b",
+      "key": "package.lookup",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "限定已知包家族。查当前用户的登记结果，返回不唯一时放弃提示。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/appmodel/nf-appmodel-getpackagesbypackagefamily",
+      "version": "Windows AppModel"
+    },
+    "package.teams": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:40 UTC",
+      "fact_sha256": "5e6d5c9094b8728c719a9e427f7b92a8bf28c8d0a207f014f533ee5b7517bda6",
+      "key": "package.teams",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "新 Teams 在 Windows 上的缓存相对位置。仅提供位置说明。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoftteams/teams-administration/clear-teams-cache",
+      "version": "New Teams for Windows"
+    },
+    "red.distribution": {
+      "author": "CD PROJEKT RED",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:44 UTC",
+      "fact_sha256": "53d039ecf2d8e8ca4659b041b29d8cb0570333beea6fda2b48a72610395116a3",
+      "key": "red.distribution",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "工具与游戏独立分发，游戏存在不等于已安装工具。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://www.cyberpunk.net/en/modding-support",
+      "version": "REDmod"
+    },
+    "red.structure": {
+      "author": "CD PROJEKT RED",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:44 UTC",
+      "fact_sha256": "25d32dcbccad9ae5a32697a38fbc413cc0e48efeda09ebd6f4d1c624a3f66b10",
+      "key": "red.structure",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "模组的描述记录和内容子目录。不能据此确认是否启用、作者或来源。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "redmod",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://cdn-l-cyberpunk.cdprojektred.com/REDmod-docs.pdf",
+      "version": "REDmod"
+    },
+    "rpa.build": {
+      "author": "Ren'Py contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:47 UTC",
+      "fact_sha256": "fc51d826cc286af8f89779eadf4ba06cb77e329f322afb0b8db19dbda6ba9954",
+      "key": "rpa.build",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "构建可产生松散文件和归档文件。只检查配套运行库和受支持的归档头。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://www.renpy.org/doc/html/build.html",
+      "version": "Ren'Py distribution manual"
+    },
+    "rpa.entry": {
+      "author": "Ren'Py contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:28 UTC",
+      "fact_sha256": "0852329ce8b5542501ee0539c7dde9de51188c3e22b1864d7af259fdff0464a8",
+      "key": "rpa.entry",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "运行入口、引擎模块和游戏目录的关系。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/renpy/renpy/master/renpy.py",
+      "version": "Ren'Py master"
+    },
+    "rpa.loader": {
+      "author": "Ren'Py contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:35 UTC",
+      "fact_sha256": "d727023a545e498cd81a9e666702302f53c69bb9f3170e03c43549834011a92d",
+      "key": "rpa.loader",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "读取 RPA 3 的标头与索引位置即可筛出明显不符的文件。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/renpy/renpy/master/renpy/loader.py",
+      "version": "Ren'Py master"
+    },
+    "rpa.windows": {
+      "author": "Ren'Py contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:28 UTC",
+      "fact_sha256": "b4cd701da1822ad4d30a8fc9844202acf5ac2b99802f618dba2d0b58db5c63ed",
+      "key": "rpa.windows",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "桌面发行布局和相关入口文件。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/renpy/renpy/master/launcher/game/distribute.rpy",
+      "version": "Ren'Py master"
+    },
+    "rpa.writer": {
+      "author": "Ren'Py contributors",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:39:35 UTC",
+      "fact_sha256": "bb639ca42cfbd8775a83b48a105af0b3b8d10d2c0954240f9f05041d48bc579d",
+      "key": "rpa.writer",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "版本、偏移及压缩索引的起点。跳过目录内容与反序列化。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://raw.githubusercontent.com/renpy/renpy/master/launcher/game/archiver.rpy",
+      "version": "Ren'Py master"
+    },
+    "sdk.manager": {
+      "author": "Google",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:39 UTC",
+      "fact_sha256": "48a3ebe2bbafe8b35ff8e90c18d51b88bccb724d4ad0de9b7efd0547d4b1a528",
+      "key": "sdk.manager",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "命令行工具的版本目录、管理器与本地元数据应共同存在。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://developer.android.com/tools/sdkmanager",
+      "version": "Android Studio SDK tools"
+    },
+    "sdk.props": {
+      "author": "Android Open Source Project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:40:35 UTC",
+      "fact_sha256": "382143d836b07230694fc9f3f084003eff8a4b598dca23e572b8368c0a931277",
+      "key": "sdk.props",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "本地元数据的描述与修订字段。校验只支持不含转义的明确声明。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": null,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://android.googlesource.com/platform/tools/base/%2B/refs/heads/main/sdklib/src/main/java/com/android/sdklib/repository/PkgProps.java",
+      "version": "tools/base main, sdklib"
+    },
+    "sdk.tools": {
+      "author": "Google",
+      "channel": "web",
+      "checked_utc": "2026-12-15 10:37:39 UTC",
+      "fact_sha256": "ebd6b01f4e9e4e4187eae16ed76051261e5354862a8d05bc32882b3775422d76",
+      "key": "sdk.tools",
+      "license_scope": "Independent observations only. No upstream text included or redistribution assumed.",
+      "note": "工具目录和不同工具类别的用途。检查平台工具与构建工具是否配套。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "review_of": "android",
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://developer.android.com/tools",
+      "version": "Android Studio SDK tools"
+    }
+  },
+  "provider_revision": "B.3 R5",
+  "provider_scope": {
+    "android": "sdk",
+    "cargo": "cargo",
+    "comfy": "model",
+    "gradle": "gradle",
+    "redmod": "red",
+    "renpy": "rpa",
+    "teams": "package",
+    "uwp": "package"
+  },
+  "revision": "2026.12.15-2",
+  "rule_index": {
+    "adobe.audio": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "a2475d8af5f30fb07345c274760ff59b77d89c0de9e28925a4ce2c4c028785a3",
+      "family": "adobe-media",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "media_cache",
+        "cache_bucket",
+        "media_pair"
+      ],
+      "review": "limit",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "adobe",
+        "adobe1"
+      ],
+      "version_scope": [
+        "Premiere Desktop",
+        "Premiere Desktop"
+      ],
+      "wire_id": 33
+    },
+    "adobe.peak": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "084f5068f10f16955e39545754406e08a7b9ab5d7e7a0f0a238a4775845993cf",
+      "family": "adobe-media",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "media_cache",
+        "cache_bucket",
+        "media_pair"
+      ],
+      "review": "limit",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "adobe",
+        "adobe1"
+      ],
+      "version_scope": [
+        "Premiere Desktop",
+        "Premiere Desktop"
+      ],
+      "wire_id": 34
+    },
+    "adobe.shared": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "7984209561eaa58b863f7293fd41abbc7d1af15db3bbf75a4d1e32ddd0cc4fca",
+      "family": "adobe-shared",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "adobe_shared",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "COMMONFILES",
+      "scope": "descendant_location_only",
+      "sources": [
+        "psplug",
+        "known"
+      ],
+      "version_scope": [
+        "Photoshop CC",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 118
+    },
+    "aftereffects.panels": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "32b8132dc68bd10bbc5ff4a9e4e014d28a809fd5f8184aa871cd8a2486d3ca1f",
+      "family": "aftereffects",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "ae_layout"
+      ],
+      "review": "new",
+      "root": "AFTER_EFFECTS",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ae"
+      ],
+      "version_scope": [
+        "After Effects desktop"
+      ],
+      "wire_id": 120
+    },
+    "aftereffects.scripts": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "dd3d06ebd034f98e477a08d685a4a15b4a91c1d94da42dd7f4bfce85a461fee8",
+      "family": "aftereffects",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "ae_layout"
+      ],
+      "review": "new",
+      "root": "AFTER_EFFECTS",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ae",
+        "aeWin"
+      ],
+      "version_scope": [
+        "After Effects desktop",
+        "After Effects for Windows"
+      ],
+      "wire_id": 119
+    },
+    "android.build": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "b5e3d3429ba281e7597b2a7e59bd27902fa52321eb66741be22f1869118860ac",
+      "family": "android",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "sdk_layout",
+        "tool_record"
+      ],
+      "review": "new",
+      "root": "ANDROID_SDK",
+      "scope": "descendant_location_only",
+      "sources": [
+        "android"
+      ],
+      "version_scope": [
+        "Android SDK Command-Line Tools"
+      ],
+      "wire_id": 153
+    },
+    "android.cli": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "430f97be8b1104dc4448a133fd28563dcbfe8903ff8ad4ba540d296a9cd64a81",
+      "family": "android",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "sdk_layout",
+        "tool_record"
+      ],
+      "review": "new",
+      "root": "ANDROID_SDK",
+      "scope": "descendant_location_only",
+      "sources": [
+        "android"
+      ],
+      "version_scope": [
+        "Android SDK Command-Line Tools"
+      ],
+      "wire_id": 154
+    },
+    "android.platform": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "3388c7fe5754347e33f7ab5fe172add68f3538dbee1f69e2fe07b19a9d42d88f",
+      "family": "android",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "sdk_layout",
+        "tool_record"
+      ],
+      "review": "new",
+      "root": "ANDROID_SDK",
+      "scope": "descendant_location_only",
+      "sources": [
+        "android"
+      ],
+      "version_scope": [
+        "Android SDK Command-Line Tools"
+      ],
+      "wire_id": 152
+    },
+    "blender.addons": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "c42f17ece9e18adfb167f58e0984311d4f9d3b9213b3e371f156f56c45290a9c",
+      "family": "blender",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "blender_layout",
+        "blender_generation"
+      ],
+      "review": "limit",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "blender",
+        "blens",
+        "blend42",
+        "blend45"
+      ],
+      "version_scope": [
+        "最新手册 / 索引标记 5.3",
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS"
+      ],
+      "wire_id": 29
+    },
+    "blender.extensions": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "42fd67c7986a6191e657aaa0572206640d8acf6f2cb29bcb262c681fe9530315",
+      "family": "blender",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "blender_layout",
+        "blender_generation"
+      ],
+      "review": "limit",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "blender",
+        "blens",
+        "blend42",
+        "blend45"
+      ],
+      "version_scope": [
+        "最新手册 / 索引标记 5.3",
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS"
+      ],
+      "wire_id": 30
+    },
+    "blender.pref": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "65bce377d8cc8354beb4cf8fbec813e93d135edefc6807bcb6b02dd3bebc146a",
+      "family": "blender",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "blender_layout",
+        "blend_header"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "blender",
+        "blens",
+        "blend42",
+        "blend45"
+      ],
+      "version_scope": [
+        "最新手册 / 索引标记 5.3",
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS"
+      ],
+      "wire_id": 28
+    },
+    "blender.start": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "1dc17e552084c67e0cfe03a17946dfc0813f99efa27aee51fb6ef35ea0b098a2",
+      "family": "blender",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "blender_layout",
+        "blend_header"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "blender",
+        "blens",
+        "blend42",
+        "blend45"
+      ],
+      "version_scope": [
+        "最新手册 / 索引标记 5.3",
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS"
+      ],
+      "wire_id": 27
+    },
+    "blender.template.pref": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "93b473c0706bfeade5fa66f4ec84ed8543a09635f6e8c2a9946d28661def8e73",
+      "family": "blender",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "blender_layout",
+        "template_binding",
+        "blend_header"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "blend42",
+        "blend45",
+        "blens"
+      ],
+      "version_scope": [
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS",
+        "最新手册 / 索引标记 5.3"
+      ],
+      "wire_id": 132
+    },
+    "blender.template.start": {
+      "category": "template",
+      "ceiling": "supported_candidate",
+      "digest": "08901788f2fc06cca8b31bbe1fdd5ba38596f20e39dab65f390815bd5e102dd6",
+      "family": "blender",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "blender_layout",
+        "template_binding",
+        "blend_header"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "blend42",
+        "blend45",
+        "blens"
+      ],
+      "version_scope": [
+        "Blender 4.2 LTS",
+        "Blender 4.5 LTS",
+        "最新手册 / 索引标记 5.3"
+      ],
+      "wire_id": 131
+    },
+    "camera.preset": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "8e0ae74f8625bdb01273dfd04ba1f1593ba5571ebf9dd92f263e8a309f62f9ec",
+      "family": "adobe-camera",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "camera_layout",
+        "xmp_record"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "adobe2"
+      ],
+      "version_scope": [
+        "Photoshop Desktop"
+      ],
+      "wire_id": 31
+    },
+    "cargo.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "071af01e5759aca0b7c24ad34af5434657761edc8b4d0bfacd25c02dfbafcc5d",
+      "family": "cargo",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "cargo_layout"
+      ],
+      "review": "retain",
+      "root": "CARGO_HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "rustDoc"
+      ],
+      "version_scope": [
+        "Cargo Book"
+      ],
+      "wire_id": 54
+    },
+    "cargo.git": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "3cd1cf7e5ff66864088532f745258059c4492230d404a02c8f90db2b97c4f2fe",
+      "family": "cargo",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "cargo_layout"
+      ],
+      "review": "retain",
+      "root": "CARGO_HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "rustDoc"
+      ],
+      "version_scope": [
+        "Cargo Book"
+      ],
+      "wire_id": 56
+    },
+    "cargo.index": {
+      "category": "metadata",
+      "ceiling": "supported_candidate",
+      "digest": "a75e570e469432a7ba3d6a2a43c3073cc305ee0b242111b2dd7ee043aab3edbd",
+      "family": "cargo",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "cargo_layout"
+      ],
+      "review": "retain",
+      "root": "CARGO_HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "rustDoc"
+      ],
+      "version_scope": [
+        "Cargo Book"
+      ],
+      "wire_id": 53
+    },
+    "cargo.source": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "f3b5616501440f1c4d8b89f309cb83a5a32db76082feb0fd2d1801080db2d965",
+      "family": "cargo",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "cargo_layout"
+      ],
+      "review": "retain",
+      "root": "CARGO_HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "rustDoc"
+      ],
+      "version_scope": [
+        "Cargo Book"
+      ],
+      "wire_id": 55
+    },
+    "comfy.checkpoints": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "72ea069c3810c7e4605b699ca94f8b5c90c8be1172b3f2db67e108132f682980",
+      "family": "comfy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "model_search"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "comfy"
+      ],
+      "version_scope": [
+        "手动与便携版"
+      ],
+      "wire_id": 160
+    },
+    "comfy.control": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "894bc36c71df383e0e470efae1a372f2e03d58cf830e2b091b086afa5819fec0",
+      "family": "comfy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "model_search"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "comfy"
+      ],
+      "version_scope": [
+        "手动与便携版"
+      ],
+      "wire_id": 163
+    },
+    "comfy.extra": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "4cbc46b03619837d40e12884de0f922c36d19cc049d2fef808b4eb3fe3bf39d8",
+      "family": "comfy",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "config_binding"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "exact_file",
+      "sources": [
+        "comfy"
+      ],
+      "version_scope": [
+        "手动与便携版"
+      ],
+      "wire_id": 165
+    },
+    "comfy.lora": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "b30f04caeff97af8d018d984194675e2ec920809076da8e3238fa0cf31445767",
+      "family": "comfy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "model_search"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "comfy"
+      ],
+      "version_scope": [
+        "手动与便携版"
+      ],
+      "wire_id": 161
+    },
+    "comfy.text": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "502013e8193d737ec87fcf214dcfa216f706ac7631108c1e2f0c5740de7481d9",
+      "family": "comfy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "model_search"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "comfy",
+        "enc"
+      ],
+      "version_scope": [
+        "手动与便携版",
+        "DualCLIPLoader"
+      ],
+      "wire_id": 164
+    },
+    "comfy.vae": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "8744b32a7381c98a1edaefa00d3f663319067e33d645319c864f98a5a0cb4056",
+      "family": "comfy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "comfy_layout",
+        "model_search"
+      ],
+      "review": "new",
+      "root": "COMFY_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "comfy"
+      ],
+      "version_scope": [
+        "手动与便携版"
+      ],
+      "wire_id": 162
+    },
+    "cuda.toolkit": {
+      "category": "application",
+      "ceiling": "supported_candidate",
+      "digest": "cba0c7b996720e877ce28dc6bee4a4a28ba176300e4b52e3e3fad2d54bcc8d52",
+      "family": "cuda",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "cuda_install",
+        "toolkit_version"
+      ],
+      "review": "strengthen",
+      "root": "PROGRAMFILES",
+      "scope": "directory_only",
+      "sources": [
+        "nvidia"
+      ],
+      "version_scope": [
+        "CUDA Windows 13.x"
+      ],
+      "wire_id": 69
+    },
+    "dotnet.deps": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "05efda304cbb657e5bb280046b78450f39cd0eb3487a6cddd2ebe4394aba5dc6",
+      "family": "dotnet",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "dotnet_set",
+        "bound_stem",
+        "dependencies_schema"
+      ],
+      "review": "new",
+      "root": "DOTNET_APP",
+      "scope": "exact_file",
+      "sources": [
+        "publish"
+      ],
+      "version_scope": [
+        ".NET SDK publish"
+      ],
+      "wire_id": 147
+    },
+    "dotnet.global": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "b4a119095c6f5fd4df5e3664d3f88fb5d3b105f9f5da9582a16d51372b013819",
+      "family": "dotnet",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "sdk_tools",
+        "default_path"
+      ],
+      "review": "new",
+      "root": "HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "dottool"
+      ],
+      "version_scope": [
+        ".NET SDK"
+      ],
+      "wire_id": 146
+    },
+    "dotnet.runtime": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "ee83d691292f64d7a6f1af143cab31efec329096dc022f0f3b5c030834fd1ad4",
+      "family": "dotnet",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "dotnet_set",
+        "bound_stem",
+        "runtime_schema"
+      ],
+      "review": "new",
+      "root": "DOTNET_APP",
+      "scope": "exact_file",
+      "sources": [
+        "publish"
+      ],
+      "version_scope": [
+        ".NET SDK publish"
+      ],
+      "wire_id": 148
+    },
+    "electron.archive": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "d6a1bfe5530587e00903f5e9b555839d838394c9ccaf7075314ff205ff31324e",
+      "family": "electron",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "electron_runtime",
+        "pack_header",
+        "pack_binding"
+      ],
+      "review": "new",
+      "root": "ELECTRON_APP",
+      "scope": "exact_file",
+      "sources": [
+        "electron"
+      ],
+      "version_scope": [
+        "Electron latest"
+      ],
+      "wire_id": 149
+    },
+    "electron.loose": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "2f3ceadfb4a88a2f51ec0154ac9de1974a79307d24bb532b46d8b1aeb70d51b5",
+      "family": "electron",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "electron_runtime",
+        "js_project"
+      ],
+      "review": "new",
+      "root": "ELECTRON_APP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "electron"
+      ],
+      "version_scope": [
+        "Electron latest"
+      ],
+      "wire_id": 150
+    },
+    "electron.manifest": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "bfa9c1e6f39ebfb5b1484f4824bf85ee49c118bac0021820cefb9e47bb66a3e1",
+      "family": "electron",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "electron_runtime",
+        "js_project",
+        "entry_schema"
+      ],
+      "review": "new",
+      "root": "ELECTRON_APP",
+      "scope": "exact_file",
+      "sources": [
+        "electron"
+      ],
+      "version_scope": [
+        "Electron latest"
+      ],
+      "wire_id": 151
+    },
+    "epic.web": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "8646f72bdd4e7b1381c3938f4c972076a9cdc979676834996bd3353d77be9d8f",
+      "family": "epic",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "epic_layout",
+        "legacy_launcher"
+      ],
+      "review": "limit",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "bnet"
+      ],
+      "version_scope": [
+        "Launcher Windows / Classic"
+      ],
+      "wire_id": 3
+    },
+    "epic.web.version": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "b79a415dc5ec7d699475a48600367b423bcf72d97f90fb348c91cc227738fd0a",
+      "family": "epic",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "epic_layout",
+        "legacy_launcher",
+        "cache_generation"
+      ],
+      "review": "limit",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "bnet"
+      ],
+      "version_scope": [
+        "Launcher Windows / Classic"
+      ],
+      "wire_id": 4
+    },
+    "excel.library": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "fc5c97ce097a89f083b4f4123b679f992c406e792c8b4a54d22d522a00767138",
+      "family": "excel",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "office_install",
+        "excel_instance",
+        "office16"
+      ],
+      "review": "new",
+      "root": "OFFICE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "office"
+      ],
+      "version_scope": [
+        "Microsoft 365 Office16"
+      ],
+      "wire_id": 106
+    },
+    "excel.profile": {
+      "category": "startup",
+      "ceiling": "supported_candidate",
+      "digest": "55343efbf7e76e937aa55b72d8b0ca88519d34bdbeb953cfe6ec609e107682f2",
+      "family": "excel",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "excel_instance",
+        "default_path"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "off",
+        "office"
+      ],
+      "version_scope": [
+        "Excel desktop",
+        "Microsoft 365 Office16"
+      ],
+      "wire_id": 105
+    },
+    "excel.start": {
+      "category": "startup",
+      "ceiling": "supported_candidate",
+      "digest": "235b4db518d0e823b59cc2f19d7193b7ae3eb0d861e352c16dfc6aec822c4c44",
+      "family": "excel",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "office_install",
+        "excel_instance"
+      ],
+      "review": "strengthen",
+      "root": "OFFICE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "off",
+        "office"
+      ],
+      "version_scope": [
+        "Excel desktop",
+        "Microsoft 365 Office16"
+      ],
+      "wire_id": 36
+    },
+    "godot.import": {
+      "category": "build",
+      "ceiling": "supported_candidate",
+      "digest": "3ab295eb890331b4bf3890386ec9a36126ee8031067b62b86ad534d3e1d0a429",
+      "family": "godot",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "godot_project"
+      ],
+      "review": "new",
+      "root": "GODOT_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "godimport"
+      ],
+      "version_scope": [
+        "stable 4.x"
+      ],
+      "wire_id": 91
+    },
+    "godot.pack": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "dd6bf21ead94480ff65be8a12dbe480c38ada9af84d15a748098a7c6b235d106",
+      "family": "godot",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "godot_layout",
+        "pack_binding",
+        "pack_header"
+      ],
+      "review": "new",
+      "root": "GODOT_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "godwin"
+      ],
+      "version_scope": [
+        "stable 4.x Windows"
+      ],
+      "wire_id": 90
+    },
+    "godot.user": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "1832c335d5d3b2be98badcf245219382e440e6e6a6defc5f69bb08c9d6e93ac8",
+      "family": "godot",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "godot_layout",
+        "default_path"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "directory_only",
+      "sources": [
+        "godot"
+      ],
+      "version_scope": [
+        "stable 4.x"
+      ],
+      "wire_id": 17
+    },
+    "gradle.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "9c60fe3351ae9f14c247e221d696ba32ad4fe8bb4bfdc7ed7d550ea041e532b3",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "gradle_layout"
+      ],
+      "review": "retain",
+      "root": "GRADLE_HOME_USER",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle"
+      ],
+      "version_scope": [
+        "Gradle 9.x"
+      ],
+      "wire_id": 49
+    },
+    "gradle.daemon": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "311c90f79ad160c48a5d1bf4760cec83552fbd22e4e7dc4f7781a2921418458a",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "gradle_layout"
+      ],
+      "review": "limit",
+      "root": "GRADLE_HOME_USER",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle"
+      ],
+      "version_scope": [
+        "Gradle 9.x"
+      ],
+      "wire_id": 51
+    },
+    "gradle.dist": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "7e2d0ae7ca56251b5d0a011a1ca570177ec193fa497e3b10e564c15444c5d8ef",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "gradle_layout"
+      ],
+      "review": "retain",
+      "root": "GRADLE_HOME_USER",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle"
+      ],
+      "version_scope": [
+        "Gradle 9.x"
+      ],
+      "wire_id": 50
+    },
+    "gradle.jdk": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "2d177ea96eae62ef23a2028cbaba5efbf21a293917c9723346998991e6a9093e",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "gradle_layout"
+      ],
+      "review": "retain",
+      "root": "GRADLE_HOME_USER",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle"
+      ],
+      "version_scope": [
+        "Gradle 9.x"
+      ],
+      "wire_id": 52
+    },
+    "gradle.local": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "5a5d003195ac9cbd3c2513741cded16e92dbb664e22bd7c0a167f5e1a4ff62b8",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "gradle_project"
+      ],
+      "review": "new",
+      "root": "GRADLE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle"
+      ],
+      "version_scope": [
+        "Gradle 9.x"
+      ],
+      "wire_id": 144
+    },
+    "gradle.wrapper": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "1f5ed3a2ee3541c79c34f53e1ca4bb4b4545d558b12670ce6fd06c658e0f39d7",
+      "family": "gradle",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "gradle_project",
+        "wrapper_pair"
+      ],
+      "review": "new",
+      "root": "GRADLE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "gradle",
+        "gradleWrapper"
+      ],
+      "version_scope": [
+        "Gradle 9.x",
+        "Gradle User Manual 9.x"
+      ],
+      "wire_id": 145
+    },
+    "hf.blobs": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "ff4f5845d6234b831e34722eb0d41527c1e45bdd967d59c2a9f2c1c766f98ec7",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "hf_repo"
+      ],
+      "review": "retain",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+"
+      ],
+      "wire_id": 57
+    },
+    "hf.dataset": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "88fcc077a428e8ae5f20145ef0a378fb33d93312b0d0ff76d54886f0421a1d6c",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "hf_repo",
+        "dataset_repo"
+      ],
+      "review": "new",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc",
+        "hfHub"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+",
+        "Hub Local Cache"
+      ],
+      "wire_id": 156
+    },
+    "hf.index": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "9230c71706214b0802e7653435dfe7027a0b13346e1387b5ad44359884eef430",
+      "family": "hf",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "shard_index",
+        "shard_set"
+      ],
+      "review": "new",
+      "root": "MODEL_EXPORT",
+      "scope": "exact_file",
+      "sources": [
+        "transform"
+      ],
+      "version_scope": [
+        "Transformers 4.48.1"
+      ],
+      "wire_id": 158
+    },
+    "hf.refs": {
+      "category": "metadata",
+      "ceiling": "supported_candidate",
+      "digest": "0f16d9e32b176ad6033315bbd35839c440feffafd678ce706906dff7a2a2d681",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "hf_repo"
+      ],
+      "review": "retain",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+"
+      ],
+      "wire_id": 58
+    },
+    "hf.revision": {
+      "category": "snapshot",
+      "ceiling": "supported_candidate",
+      "digest": "7b693c9893076656484e437e034ca30c1d8071d8d150e5b46ada0ef9647dc015",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "hf_repo",
+        "revision_layout"
+      ],
+      "review": "strengthen",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc",
+        "hfHub"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+",
+        "Hub Local Cache"
+      ],
+      "wire_id": 59
+    },
+    "hf.snapshots": {
+      "category": "snapshot",
+      "ceiling": "supported_candidate",
+      "digest": "bb375b7e9d992657f117d3d7643ee1450082a1af897c6ab2e43397fad1e1443f",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "hf_repo"
+      ],
+      "review": "new",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc",
+        "hfHub"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+",
+        "Hub Local Cache"
+      ],
+      "wire_id": 155
+    },
+    "hf.space": {
+      "category": "metadata",
+      "ceiling": "supported_candidate",
+      "digest": "9c83c3cff04dd84542a5651d8ba46ebf0abe97bd17091e95ee4700b400d4576e",
+      "family": "hf",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "hf_repo",
+        "space_repo"
+      ],
+      "review": "new",
+      "root": "HF_HUB_CACHE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "hfDoc",
+        "hfHub"
+      ],
+      "version_scope": [
+        "Hub file cache 0.8+",
+        "Hub Local Cache"
+      ],
+      "wire_id": 157
+    },
+    "hf.weights": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "406f99ada89596d0f43a849aaeb27bf1042ff0cba85b88200c2c238af64f579d",
+      "family": "hf",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "shard_index",
+        "shard_set",
+        "tensor_header"
+      ],
+      "review": "new",
+      "root": "MODEL_EXPORT",
+      "scope": "exact_file",
+      "sources": [
+        "transform"
+      ],
+      "version_scope": [
+        "Transformers 4.48.1"
+      ],
+      "wire_id": 159
+    },
+    "jetbrains.config": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "885c855562198791819a2571659b524ac3bb96c29f1b28cca49bb05332d15be8",
+      "family": "jetbrains",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "ide_known"
+      ],
+      "review": "retain",
+      "root": "ROAMING",
+      "scope": "directory_only",
+      "sources": [
+        "jetbrains"
+      ],
+      "version_scope": [
+        "2020.1+ / 示例 2022.2"
+      ],
+      "wire_id": 25
+    },
+    "jetbrains.log": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "7b4cfa14f0118ec1a63b09928aa5935ef88c6cd9743a25617276064c5e502ef0",
+      "family": "jetbrains",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ide_known"
+      ],
+      "review": "retain",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "jetbrains"
+      ],
+      "version_scope": [
+        "2020.1+ / 示例 2022.2"
+      ],
+      "wire_id": 24
+    },
+    "jetbrains.plugins": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "8b409e62129d845781052b802cd8f41ff1b7c318cb794d3ee2cbd03d620e8962",
+      "family": "jetbrains",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ide_known",
+        "extension_manifest"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "jetbrains"
+      ],
+      "version_scope": [
+        "2020.1+ / 示例 2022.2"
+      ],
+      "wire_id": 23
+    },
+    "jetbrains.system": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "2598db29e2069ed1728e3f985f7bd30e1182339624590468dec0228933b73c4b",
+      "family": "jetbrains",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "ide_known"
+      ],
+      "review": "retain",
+      "root": "LOCAL",
+      "scope": "directory_only",
+      "sources": [
+        "jetbrains"
+      ],
+      "version_scope": [
+        "2020.1+ / 示例 2022.2"
+      ],
+      "wire_id": 26
+    },
+    "msix.blockmap": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "f0111bcd0911c0d7b5eb6ba32c35123c7ac60611517e2abe992e014047c952d6",
+      "family": "windows-app",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "package_identity",
+        "block_map"
+      ],
+      "review": "new",
+      "root": "MSIX_PACKAGE",
+      "scope": "exact_file",
+      "sources": [
+        "msixapp"
+      ],
+      "version_scope": [
+        "MSIX / Windows"
+      ],
+      "wire_id": 115
+    },
+    "msix.manifest": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "e3ebf0b2ea67792d06e151f9bcc00a6088f4397f5e44843fb30b0239c2f95381",
+      "family": "windows-app",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "package_identity",
+        "package_manifest"
+      ],
+      "review": "new",
+      "root": "MSIX_PACKAGE",
+      "scope": "exact_file",
+      "sources": [
+        "msixapp"
+      ],
+      "version_scope": [
+        "MSIX / Windows"
+      ],
+      "wire_id": 114
+    },
+    "msix.signature": {
+      "category": "metadata",
+      "ceiling": "supported_candidate",
+      "digest": "2d132b597301d56f4b9045186af07bdd62cf3b8a2bf3728e7e6874f972dab6a3",
+      "family": "windows-app",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "package_identity",
+        "package_record"
+      ],
+      "review": "new",
+      "root": "MSIX_PACKAGE",
+      "scope": "exact_file",
+      "sources": [
+        "msixapp"
+      ],
+      "version_scope": [
+        "MSIX / Windows"
+      ],
+      "wire_id": 116
+    },
+    "node.commands": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "e47663d72dddc3a993f345112aede1f7f194e5438cf22ac06a0cff4e00e0084c",
+      "family": "node",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "js_project",
+        "command_record"
+      ],
+      "review": "strengthen",
+      "root": "NODE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "npm"
+      ],
+      "version_scope": [
+        "CLI v9"
+      ],
+      "wire_id": 45
+    },
+    "node.dependencies": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "5f10b30e1d4d15ccc98465c0c5062197555e6754d958bd24a6bb4d4662f968ae",
+      "family": "node",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "js_project"
+      ],
+      "review": "retain",
+      "root": "NODE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "npm"
+      ],
+      "version_scope": [
+        "CLI v9"
+      ],
+      "wire_id": 44
+    },
+    "node.hidden": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "afa0e97b813d6e270226e1770bdff8706063133f0ae9e381f5503aebd983a4ef",
+      "family": "node",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "js_project",
+        "lock_schema"
+      ],
+      "review": "new",
+      "root": "NODE_PROJECT",
+      "scope": "exact_file",
+      "sources": [
+        "lock"
+      ],
+      "version_scope": [
+        "CLI v11 / 隐藏锁从 v7 引入"
+      ],
+      "wire_id": 143
+    },
+    "node.lock": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "066454d0f65541f2e5375aa17ac94735bf0764365083daf4c343e63fcb0a307e",
+      "family": "node",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "js_project",
+        "lock_schema"
+      ],
+      "review": "new",
+      "root": "NODE_PROJECT",
+      "scope": "exact_file",
+      "sources": [
+        "lock"
+      ],
+      "version_scope": [
+        "CLI v11 / 隐藏锁从 v7 引入"
+      ],
+      "wire_id": 142
+    },
+    "npm.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "6c67765548daf9bb1c3c8b5ea3b9f65fbecd7ed3fe4da9ac0c7464e33500ab6a",
+      "family": "node",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "npm_layout",
+        "default_path"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "npm",
+        "npm1"
+      ],
+      "version_scope": [
+        "CLI v9",
+        "CLI v10"
+      ],
+      "wire_id": 46
+    },
+    "nuget.http": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "d438d4ece46139310e0aec9f344d62c500d20e631b852a8ce6e49747083a9b6f",
+      "family": "dotnet",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "nuget_layout",
+        "default_path"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "dotnet"
+      ],
+      "version_scope": [
+        "NuGet v3"
+      ],
+      "wire_id": 48
+    },
+    "nuget.store": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "08869af07e0b8ef88237dbf1ea89db4d75b800782df492476be42af484a26bfc",
+      "family": "dotnet",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "nuget_layout",
+        "default_path"
+      ],
+      "review": "strengthen",
+      "root": "HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "dotnet"
+      ],
+      "version_scope": [
+        "NuGet v3"
+      ],
+      "wire_id": 47
+    },
+    "obs.data": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "098d301c07116651a62345be64bb693de156a61817bde94ac5722709d0d01e4c",
+      "family": "obs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "obs_install",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "PROGRAMDATA",
+      "scope": "descendant_location_only",
+      "sources": [
+        "obs2"
+      ],
+      "version_scope": [
+        "OBS Studio / 多代"
+      ],
+      "wire_id": 123
+    },
+    "obs.legacy": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "b2b7d2782331ec371225472c4c999df243e254b404def8d797424cf480855da8",
+      "family": "obs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "obs_install",
+        "obs_legacy"
+      ],
+      "review": "new",
+      "root": "OBS_INSTALL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "obs",
+        "obs2"
+      ],
+      "version_scope": [
+        "OBS Studio Windows",
+        "OBS Studio / 多代"
+      ],
+      "wire_id": 125
+    },
+    "obs.module": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "68bb567358be9c0e7dedebe23446d4464acd759b30c749a7198b8e26c202d51e",
+      "family": "obs",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "obs_install",
+        "pe_module",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "PROGRAMDATA",
+      "scope": "exact_file",
+      "sources": [
+        "obs2"
+      ],
+      "version_scope": [
+        "OBS Studio / 多代"
+      ],
+      "wire_id": 122
+    },
+    "obs.plugins": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "9b15c667ef6a93c795616895db665b87d4c8fec45ac67e275a8f5a5387b786ca",
+      "family": "obs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "obs_install",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "PROGRAMDATA",
+      "scope": "descendant_location_only",
+      "sources": [
+        "obs",
+        "obs2",
+        "known"
+      ],
+      "version_scope": [
+        "OBS Studio Windows",
+        "OBS Studio / 多代",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 121
+    },
+    "obs.portable": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "0adbf654ad235b14724449ef7f45f7b314dc2351793b2f602e4f19bcc1e3dc54",
+      "family": "obs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "obs_install",
+        "portable_data",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "OBS_PORTABLE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "obs2"
+      ],
+      "version_scope": [
+        "OBS Studio / 多代"
+      ],
+      "wire_id": 124
+    },
+    "office.start": {
+      "category": "startup",
+      "ceiling": "supported_candidate",
+      "digest": "e52017ad22b9f28b4bf30a8cf08b4936a5355897d11037b8d46b0a62f1549b35",
+      "family": "office",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "office_install",
+        "office16"
+      ],
+      "review": "new",
+      "root": "OFFICE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "office"
+      ],
+      "version_scope": [
+        "Microsoft 365 Office16"
+      ],
+      "wire_id": 107
+    },
+    "office.templates": {
+      "category": "template",
+      "ceiling": "supported_candidate",
+      "digest": "fd1a32d252add0955baacee5e74098504e2a87f8eef626c83b555f39bed2cd17",
+      "family": "office",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "office_install",
+        "default_path"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "office"
+      ],
+      "version_scope": [
+        "Microsoft 365 Office16"
+      ],
+      "wire_id": 108
+    },
+    "ollama.app": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "09dd808740b351b0c1f6b9889ea17c6732cb7b00311fcf58040419ea62369e18",
+      "family": "ollama",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "ollama_layout",
+        "log_binding"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "exact_file",
+      "sources": [
+        "ollamaDoc"
+      ],
+      "version_scope": [
+        "Windows"
+      ],
+      "wire_id": 63
+    },
+    "ollama.bin": {
+      "category": "application",
+      "ceiling": "supported_candidate",
+      "digest": "68027633ed9dc2e85d90bb6c70615248332389b9a6b5ea04a1d7d2548d1f5f39",
+      "family": "ollama",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "ollama_layout",
+        "user_install"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "directory_only",
+      "sources": [
+        "ollamaDoc"
+      ],
+      "version_scope": [
+        "Windows"
+      ],
+      "wire_id": 61
+    },
+    "ollama.models": {
+      "category": "model",
+      "ceiling": "supported_candidate",
+      "digest": "9029edb1970dd004665f5f9cca2d5da0dac3c434be21955c563c577e93cb5f32",
+      "family": "ollama",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ollama_layout",
+        "default_path",
+        "model_store"
+      ],
+      "review": "strengthen",
+      "root": "HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ollamafaq"
+      ],
+      "version_scope": [
+        "Windows local"
+      ],
+      "wire_id": 60
+    },
+    "ollama.server": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "27961f45173f8cb6c4a8bd7b54adb3525a971ea0f59d34ae66199bce76986534",
+      "family": "ollama",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "ollama_layout",
+        "log_binding"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "exact_file",
+      "sources": [
+        "ollamaDoc"
+      ],
+      "version_scope": [
+        "Windows"
+      ],
+      "wire_id": 62
+    },
+    "ollama.upgrade": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "7cb5d2185bdce2fff62c42e853d75524113a11448d39416d0862b68cbc9ace9f",
+      "family": "ollama",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "ollama_layout",
+        "log_binding"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "exact_file",
+      "sources": [
+        "ollamaDoc"
+      ],
+      "version_scope": [
+        "Windows"
+      ],
+      "wire_id": 64
+    },
+    "photoshop.plugins": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "49fcef675178cfff22b97b72ad78a7d209e793d9846e84a1d7f5a4580738eadf",
+      "family": "photoshop",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "photoshop_install",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "PHOTOSHOP",
+      "scope": "descendant_location_only",
+      "sources": [
+        "psplug"
+      ],
+      "version_scope": [
+        "Photoshop CC"
+      ],
+      "wire_id": 117
+    },
+    "photoshop.settings": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "898a244d691069a493f3e3cdf018813898d3d9d5ea06792b055bf32509cd24e4",
+      "family": "photoshop",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "photoshop_layout"
+      ],
+      "review": "retain",
+      "root": "ROAMING",
+      "scope": "directory_only",
+      "sources": [
+        "adobe21"
+      ],
+      "version_scope": [
+        "Photoshop Desktop"
+      ],
+      "wire_id": 32
+    },
+    "pip.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "9898bd1d173ffcf4970f980c1108f628300d32b05f89c3ace3536331f1e66938",
+      "family": "python",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "pip_layout",
+        "default_path"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "pip"
+      ],
+      "version_scope": [
+        "pip 缓存 / 23.3 变更"
+      ],
+      "wire_id": 43
+    },
+    "pip.http": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "e6c62aad1004c525cc356a91cd20fb41466fe32fb4e6854fca516695c11e394d",
+      "family": "python",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "pip_layout",
+        "default_path",
+        "pip_generation"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "pip"
+      ],
+      "version_scope": [
+        "pip 缓存 / 23.3 变更"
+      ],
+      "wire_id": 141
+    },
+    "python.bytecode": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "6f23e8672efe8ca5c7ce8bf3e296ded9931bca53579c337b706311e62a9de040",
+      "family": "python",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "pyc_match",
+        "pyc_header"
+      ],
+      "review": "strengthen",
+      "root": "PY_PACKAGE",
+      "scope": "exact_file",
+      "sources": [
+        "pyc",
+        "pep"
+      ],
+      "version_scope": [
+        "Python 3 FAQ",
+        "PEP 3147"
+      ],
+      "wire_id": 71
+    },
+    "python.console": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "a1d71461ef42236a25b007e9582bf09f7c59f3b2d717e5f7d17fe11437183e24",
+      "family": "python",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "python_runtime",
+        "pe_entry",
+        "same_product"
+      ],
+      "review": "new",
+      "root": "PYTHON_RUNTIME",
+      "scope": "exact_file",
+      "sources": [
+        "pywin",
+        "python"
+      ],
+      "version_scope": [
+        "Python 3 Windows",
+        "Python 3 venv / Windows"
+      ],
+      "wire_id": 137
+    },
+    "python.library": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "8050ebd22c8182cc0e1a8cf080194ba1c76b49502d8721eef617c83b817f45e8",
+      "family": "python",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "python_runtime",
+        "pe_module",
+        "same_product",
+        "runtime_version"
+      ],
+      "review": "new",
+      "root": "PYTHON_RUNTIME",
+      "scope": "exact_file",
+      "sources": [
+        "pywin"
+      ],
+      "version_scope": [
+        "Python 3 Windows"
+      ],
+      "wire_id": 139
+    },
+    "python.metadata": {
+      "category": "metadata",
+      "ceiling": "supported_candidate",
+      "digest": "c8b4a8c430efcbecdeaacf1a0ba9cbe1d582ac29de6f94e1f21c374ff20b10f9",
+      "family": "python",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "dist_metadata",
+        "metadata_schema"
+      ],
+      "review": "strengthen",
+      "root": "SITE_PACKAGES",
+      "scope": "exact_file",
+      "sources": [
+        "pyDoc"
+      ],
+      "version_scope": [
+        "recording-installed-packages"
+      ],
+      "wire_id": 42
+    },
+    "python.record": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "e51fd092532969c7f6d365e07e5187c46b1fc642109690c66fe2a6ca403e481b",
+      "family": "python",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "dist_metadata",
+        "record_schema"
+      ],
+      "review": "strengthen",
+      "root": "SITE_PACKAGES",
+      "scope": "exact_file",
+      "sources": [
+        "pyDoc"
+      ],
+      "version_scope": [
+        "recording-installed-packages"
+      ],
+      "wire_id": 41
+    },
+    "python.window": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "6f06b23b9feaafa5751d77f2eb76cfb40bfc038e9d61debb0cdce1f0ca96e83a",
+      "family": "python",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "python_runtime",
+        "pe_entry",
+        "same_product"
+      ],
+      "review": "new",
+      "root": "PYTHON_RUNTIME",
+      "scope": "exact_file",
+      "sources": [
+        "pywin"
+      ],
+      "version_scope": [
+        "Python 3 Windows"
+      ],
+      "wire_id": 138
+    },
+    "redmod.archives": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "959f04b86d6f89e76636860207a9afa04e88f8f772cc852873e7e6a933cd8667",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 96
+    },
+    "redmod.audio": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "3dd2284dada260a281fd90be1fa50cc1d94ea59703b100c58c93e52961159212",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 99
+    },
+    "redmod.collection": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "65c8690570b3ba2a0b6458ff49d936ce39833f39dde497b86c678be29f93379d",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 95
+    },
+    "redmod.legacy": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "86cd85c534c65da0e97c82a719576f40e9c662739f070dafb15b1a6e63152520",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 100
+    },
+    "redmod.scripts": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "55f9845cc3f85b401edd299510c7bdfb01aa05cacc1265ab83fcac0310fa92e9",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 97
+    },
+    "redmod.tools": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "fb4db2df85574a43061396502ed0638913ad121736c2ff2809978a1258c174c6",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "red_tool"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 94
+    },
+    "redmod.tweaks": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "f89acb83c91bc754a54233868a722fe1b9d1a137b4874a60b6f38b68ecf0f27e",
+      "family": "redmod",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "red_game",
+        "mod_record"
+      ],
+      "review": "new",
+      "root": "REDMOD_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "redmod"
+      ],
+      "version_scope": [
+        "REDmod 文档 2022-09"
+      ],
+      "wire_id": 98
+    },
+    "renpy.archive": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "06179dae6031ed445227d24ecf22a967e0c10e8f8c69d602118a831a9b0aed2e",
+      "family": "renpy",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "renpy_runtime",
+        "pack_binding",
+        "pack_header"
+      ],
+      "review": "new",
+      "root": "RENPY_GAME",
+      "scope": "exact_file",
+      "sources": [
+        "renpy"
+      ],
+      "version_scope": [
+        "语言基础手册"
+      ],
+      "wire_id": 104
+    },
+    "renpy.compiled": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "af453bc7ee816c670d96991187f7ed774170c1a602154433c23e7b663934a632",
+      "family": "renpy",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "renpy_runtime",
+        "script_record"
+      ],
+      "review": "new",
+      "root": "RENPY_GAME",
+      "scope": "exact_file",
+      "sources": [
+        "renpy"
+      ],
+      "version_scope": [
+        "语言基础手册"
+      ],
+      "wire_id": 103
+    },
+    "renpy.files": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "622f0c96659ca7fa77f5b73bde6699ec7509341a6559d4fd3c4378fe8f4a38ad",
+      "family": "renpy",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "renpy_runtime"
+      ],
+      "review": "new",
+      "root": "RENPY_GAME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "renpy"
+      ],
+      "version_scope": [
+        "语言基础手册"
+      ],
+      "wire_id": 101
+    },
+    "renpy.script": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "fc53ec63972ab16fb07b49cb42b42cff949604dc7b19ea39f28efea7fa1573ff",
+      "family": "renpy",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "renpy_runtime",
+        "script_record"
+      ],
+      "review": "new",
+      "root": "RENPY_GAME",
+      "scope": "exact_file",
+      "sources": [
+        "renpy"
+      ],
+      "version_scope": [
+        "语言基础手册"
+      ],
+      "wire_id": 102
+    },
+    "source.info": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "8be8ef8b65bd93c3d66e850e418f0a7959c9a81e51afd6cfe130b66c44017567",
+      "family": "source",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "source_runtime",
+        "gameinfo_keys",
+        "vpk_binding"
+      ],
+      "review": "new",
+      "root": "SOURCE_MODULE",
+      "scope": "exact_file",
+      "sources": [
+        "source"
+      ],
+      "version_scope": [
+        "Source SDK 2013 mod 示例"
+      ],
+      "wire_id": 92
+    },
+    "source2.info": {
+      "category": "config",
+      "ceiling": "pattern_only",
+      "digest": "b32a7df67a4a4ec081d9b74fc657010cd4fdc02ee7e1a0583f2026d30c421a03",
+      "family": "source2",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "source_runtime",
+        "gameinfo_keys",
+        "vpk_binding"
+      ],
+      "review": "new",
+      "root": "SOURCE2_MODULE",
+      "scope": "exact_file",
+      "sources": [
+        "source2"
+      ],
+      "version_scope": [
+        "CLI master 参考"
+      ],
+      "wire_id": 93
+    },
+    "steam.manifest": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "854eb52bd49923d4a2e9ab35438f5f83fe35872f6ee05c506cd0323427fa5bf7",
+      "family": "steam",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "library_verified",
+        "acf_match"
+      ],
+      "review": "strengthen",
+      "root": "STEAM_LIBRARY",
+      "scope": "exact_file",
+      "sources": [
+        "steamapps"
+      ],
+      "version_scope": [
+        "SteamPipe SDK"
+      ],
+      "wire_id": 2
+    },
+    "steam.scope": {
+      "category": "application",
+      "ceiling": "supported_candidate",
+      "digest": "55b9f3c3925c2e04d0d75dd887413ecb2591c7b4942a52914d28c445de2762a9",
+      "family": "steam",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "library_verified",
+        "manifest_path",
+        "manifest_live"
+      ],
+      "review": "limit",
+      "root": "STEAM_LIBRARY",
+      "scope": "descendant_location_only",
+      "sources": [
+        "steamp",
+        "steamapps"
+      ],
+      "version_scope": [
+        "Steamworks Cloud",
+        "SteamPipe SDK"
+      ],
+      "wire_id": 1
+    },
+    "teams.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "713be2498347b9f39fa78f2151d9bbfa52f93130d9a14ea8d4938d41e671c08c",
+      "family": "teams",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "package_identity",
+        "teams_package"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "teams",
+        "known"
+      ],
+      "version_scope": [
+        "新版 Teams / MSIX",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 110
+    },
+    "ue.binaries": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "4513076a9bcbce6bc097c4d82911abcbcc3abdf0263151c241b43cafa2dc2876",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "retain",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 6
+    },
+    "ue.config": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "55756ef0b69951ae83a009e97dc3b98ce927336f3948e41ed99ca0f6e6d4e20b",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "retain",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 5
+    },
+    "ue.content": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "88bbea77bef0582291c176e16ebc6b2890fa6360eae53a7f1a90d25df1a1a089",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "retain",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 7
+    },
+    "ue.engine.binaries": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "1df46e74fc05e3191cec9e868e31e6418eb5ee7737581362a40ac05674239e42",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "engine_root"
+      ],
+      "review": "retain",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 12
+    },
+    "ue.engine.config": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "a5aac013b35038fab8f46048a96f35eec65d268c674f49627752f84ce8cc6597",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "engine_root"
+      ],
+      "review": "new",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 74
+    },
+    "ue.engine.content": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "857a1da3fb9a67b05bf1d690962f88b6aeae2665c95e4c5ce80902bdd5ef9c24",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "engine_root"
+      ],
+      "review": "new",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 73
+    },
+    "ue.engine.derived": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "3949eb6c81da3098d80cc30c6fa08538cfb8cbe9371b054e585db75143cabf4b",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "engine_root"
+      ],
+      "review": "new",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 76
+    },
+    "ue.engine.plugin": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "f537347f86b2de0742443eb40a25ff502a2d5f0934aad6f3163cdfeab548e6e6",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "engine_root",
+        "plugin_record"
+      ],
+      "review": "strengthen",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue",
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x",
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 11
+    },
+    "ue.engine.source": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "d8ba69019b2c376c7a4baa8281beea0192c0a93f65805a1e6050a046836b0436",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "engine_root"
+      ],
+      "review": "new",
+      "root": "UE_ENGINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 75
+    },
+    "ue.intermediate": {
+      "category": "build",
+      "ceiling": "supported_candidate",
+      "digest": "85cd8bf56c42d07216c98e94cb071cd13548d001d8c16332cfb5a191b4c0ce6a",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "retain",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 10
+    },
+    "ue.log": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "6aa4cb8d2909fc662189f7f2ba6845223f721afb0d89de7b1399331b0b432477",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "retain",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "epic"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 9
+    },
+    "ue.plugin": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "e874d035a3dc802616785d3386f4c730772b93efffef137381bfa3e5eef53cdb",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "ue_layout",
+        "plugin_record"
+      ],
+      "review": "strengthen",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue",
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x",
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 8
+    },
+    "ue.plugin.content": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "922636f27cf68d3c541f2b4cbc176b2ad7c24589dfce277b23a09fc5a98fec11",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "plugin_record",
+        "ue_plugin"
+      ],
+      "review": "new",
+      "root": "UE_PLUGIN",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 80
+    },
+    "ue.plugin.modules": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "9cd24483ffbd19e193a261ae4ca2f529c26ff18a7ae4f563fb54cf8cb7f15f17",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "plugin_record",
+        "ue_plugin"
+      ],
+      "review": "new",
+      "root": "UE_PLUGIN",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 79
+    },
+    "ue.plugin.record": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "86cfab971c52a85d90c0a99d15b873bfa74374ba4f7dcc7ba96903da96aa42a5",
+      "family": "unreal",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "plugin_record",
+        "ue_plugin"
+      ],
+      "review": "new",
+      "root": "UE_PLUGIN",
+      "scope": "exact_file",
+      "sources": [
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 78
+    },
+    "ue.plugin.source": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "76ca46e8564e42a02efabe0391cc4d1a139595070c0d2f7079869391964cb9f2",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "plugin_record",
+        "ue_plugin"
+      ],
+      "review": "new",
+      "root": "UE_PLUGIN",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ueplug"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 81
+    },
+    "ue.project.source": {
+      "category": "source",
+      "ceiling": "supported_candidate",
+      "digest": "8d476a73cfb7b170c2d57fa949a7a2da43da0b059a6fd6dfaa378c80e0dde391",
+      "family": "unreal",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "ue_layout"
+      ],
+      "review": "new",
+      "root": "UE_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ue"
+      ],
+      "version_scope": [
+        "Unreal Engine 5.x"
+      ],
+      "wire_id": 77
+    },
+    "unity.assembly": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "77e70eee4bac304b266f9ff48a17598dc17e52e453567e9ab11e25691e76f1c5",
+      "family": "unity",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "unity_triplet",
+        "pe_module",
+        "il2cpp"
+      ],
+      "review": "new",
+      "root": "UNITY_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "il2",
+        "unity",
+        "il2build"
+      ],
+      "version_scope": [
+        "Windows IL2CPP 2019.3",
+        "Unity 2022.2 Windows",
+        "Windows Player / Unity 2018.4"
+      ],
+      "wire_id": 83
+    },
+    "unity.content": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "29b667180b250c3f7d90535f16b6469e02dea7e8d8024b490743076a9277398c",
+      "family": "unity",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "unity_triplet",
+        "bound_stem"
+      ],
+      "review": "strengthen",
+      "root": "UNITY_BUILD",
+      "scope": "descendant_location_only",
+      "sources": [
+        "unity"
+      ],
+      "version_scope": [
+        "Unity 2022.2 Windows"
+      ],
+      "wire_id": 14
+    },
+    "unity.crash": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "42801fb7f2f462ef0ceeffb6f9e96c9a1238852daeb0884c06edfa3fd1700cde",
+      "family": "unity",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "unity_triplet",
+        "pe_entry",
+        "unity_runtime"
+      ],
+      "review": "new",
+      "root": "UNITY_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "il2"
+      ],
+      "version_scope": [
+        "Windows IL2CPP 2019.3"
+      ],
+      "wire_id": 84
+    },
+    "unity.engine": {
+      "category": "component",
+      "ceiling": "supported_candidate",
+      "digest": "4ea16b24f01fac3cc54eb7fe1c2ffe0b0fcf9d1a9d081f933bd818e807a60812",
+      "family": "unity",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "unity_triplet",
+        "pe_module",
+        "unity_runtime"
+      ],
+      "review": "strengthen",
+      "root": "UNITY_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "unity"
+      ],
+      "version_scope": [
+        "Unity 2022.2 Windows"
+      ],
+      "wire_id": 13
+    },
+    "unity.entry": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "08b49938376021bf8b3cffbfba81ec4f35b90b606bc82ee0d5a0d91832c54f59",
+      "family": "unity",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "unity_triplet",
+        "bound_stem",
+        "pe_entry"
+      ],
+      "review": "strengthen",
+      "root": "UNITY_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "unity"
+      ],
+      "version_scope": [
+        "Unity 2022.2 Windows"
+      ],
+      "wire_id": 15
+    },
+    "unity.project.assets": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "873bf5d66497f34f499caa6e5df39ecf5f274e7832822cf7cf602e395100bf72",
+      "family": "unity",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "unity_project"
+      ],
+      "review": "new",
+      "root": "UNITY_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "uassets"
+      ],
+      "version_scope": [
+        "Unity Package Manager 桌面"
+      ],
+      "wire_id": 86
+    },
+    "unity.project.manifest": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "5f677b4e57841efe292efb182c225f020fa9bd9e0a9c64f20f705608a50519ad",
+      "family": "unity",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "unity_project",
+        "dependencies_schema"
+      ],
+      "review": "new",
+      "root": "UNITY_PROJECT",
+      "scope": "exact_file",
+      "sources": [
+        "uproj"
+      ],
+      "version_scope": [
+        "Unity Package Manager 桌面"
+      ],
+      "wire_id": 89
+    },
+    "unity.project.packages": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "40af60f6fd267a9206e36240f1d4d6f435ab6fee715b894cf2fd60d4f417eea2",
+      "family": "unity",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "unity_project"
+      ],
+      "review": "new",
+      "root": "UNITY_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "uassets"
+      ],
+      "version_scope": [
+        "Unity Package Manager 桌面"
+      ],
+      "wire_id": 88
+    },
+    "unity.project.settings": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "8bffee1be902a2d4b0816ac88e267dd947c702751cee7eed1dd94a8135074504",
+      "family": "unity",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "unity_project"
+      ],
+      "review": "new",
+      "root": "UNITY_PROJECT",
+      "scope": "descendant_location_only",
+      "sources": [
+        "uassets"
+      ],
+      "version_scope": [
+        "Unity Package Manager 桌面"
+      ],
+      "wire_id": 87
+    },
+    "unity.streaming": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "86040771a3d214a8d77cdc2f3f3ba6f9bd15c1451d96feebef8edc3022d786d3",
+      "family": "unity",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "unity_triplet",
+        "bound_stem",
+        "desktop_player"
+      ],
+      "review": "new",
+      "root": "UNITY_BUILD",
+      "scope": "descendant_location_only",
+      "sources": [
+        "ustream",
+        "unity"
+      ],
+      "version_scope": [
+        "Unity 2023.2",
+        "Unity 2022.2 Windows"
+      ],
+      "wire_id": 82
+    },
+    "unity.symbols": {
+      "category": "debug",
+      "ceiling": "supported_candidate",
+      "digest": "33c1a7598566e653e70d361e5bd52e1abeb0a124d6e3980604807bf32f31e745",
+      "family": "unity",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "unity_triplet",
+        "debug_pair"
+      ],
+      "review": "new",
+      "root": "UNITY_BUILD",
+      "scope": "exact_file",
+      "sources": [
+        "unity"
+      ],
+      "version_scope": [
+        "Unity 2022.2 Windows"
+      ],
+      "wire_id": 85
+    },
+    "unity.user": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "fdd4d1756279d99168d7c197583212ed1f2d4b1b8df533e2eef572088b34c130",
+      "family": "unity",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "unity_identity",
+        "desktop_player"
+      ],
+      "review": "limit",
+      "root": "LOCALLOW",
+      "scope": "directory_only",
+      "sources": [
+        "ud"
+      ],
+      "version_scope": [
+        "Unity 6.0 Windows Player"
+      ],
+      "wire_id": 16
+    },
+    "uwp.cache": {
+      "category": "cache",
+      "ceiling": "supported_candidate",
+      "digest": "620fe097cfe0fd278117f915c324d6a7f404339be2e068f819b8204742bb33b8",
+      "family": "windows-app",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "package_identity"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "msix",
+        "known"
+      ],
+      "version_scope": [
+        "UWP / Windows 10–11",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 113
+    },
+    "uwp.local": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "4751ec1193c025ce93a6b7d493039293bf3f8d579926c337842093ab4427cb47",
+      "family": "windows-app",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "package_identity"
+      ],
+      "review": "retain",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "msix",
+        "known"
+      ],
+      "version_scope": [
+        "UWP / Windows 10–11",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 37
+    },
+    "uwp.roaming": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "fece4341faa04e8a510738bb2a907e55fc0cf1f621ee42398332c171d02e9d8d",
+      "family": "windows-app",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "package_identity"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "msix",
+        "known"
+      ],
+      "version_scope": [
+        "UWP / Windows 10–11",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 111
+    },
+    "uwp.temporary": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "c3a859fcf84395b0b3725aed2a13d8c79dba15c598a83251136ba9e114e27d7c",
+      "family": "windows-app",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "package_identity"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "msix",
+        "known"
+      ],
+      "version_scope": [
+        "UWP / Windows 10–11",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 112
+    },
+    "vbox.cfg": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "cfccab4f1af419f790cd58f6dcdc5576d2c3308aa095a93216dd914212a7322b",
+      "family": "vbox",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "vbox_identity",
+        "machine_binding"
+      ],
+      "review": "strengthen",
+      "root": "VBOX_MACHINE",
+      "scope": "exact_file",
+      "sources": [
+        "virtualbox1"
+      ],
+      "version_scope": [
+        "VirtualBox 7.0"
+      ],
+      "wire_id": 65
+    },
+    "vbox.disk": {
+      "category": "disk",
+      "ceiling": "supported_candidate",
+      "digest": "13ebd7b900c0db6b70cb42d1b671a5bf050a0beb897814cb3a8ae92a3b131e02",
+      "family": "vbox",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "vbox_identity",
+        "disk_binding",
+        "disk_header"
+      ],
+      "review": "strengthen",
+      "root": "VBOX_MACHINE",
+      "scope": "exact_file",
+      "sources": [
+        "virtualbox1"
+      ],
+      "version_scope": [
+        "VirtualBox 7.0"
+      ],
+      "wire_id": 66
+    },
+    "vbox.logs": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "0e20b21fb5a1e03fccc362378b488338c44d42821668f6b15a702c83a1194974",
+      "family": "vbox",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "vbox_identity"
+      ],
+      "review": "retain",
+      "root": "VBOX_MACHINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "virtualbox1"
+      ],
+      "version_scope": [
+        "VirtualBox 7.0"
+      ],
+      "wire_id": 68
+    },
+    "vbox.snapshots": {
+      "category": "snapshot",
+      "ceiling": "supported_candidate",
+      "digest": "4ff52643c967c2a93e6b7427746eddc64c115b99eb8fd64b8f89c98877536b14",
+      "family": "vbox",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "vbox_identity",
+        "snapshot_binding"
+      ],
+      "review": "strengthen",
+      "root": "VBOX_MACHINE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "virtualbox1"
+      ],
+      "version_scope": [
+        "VirtualBox 7.0"
+      ],
+      "wire_id": 67
+    },
+    "venv.config": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "ca14851dab825bfd96c8f06ec3ed0b9b931d9950f8bad04b730543a9d403dace",
+      "family": "python",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "venv_layout",
+        "venv_cfg"
+      ],
+      "review": "strengthen",
+      "root": "VENV",
+      "scope": "exact_file",
+      "sources": [
+        "python"
+      ],
+      "version_scope": [
+        "Python 3 venv / Windows"
+      ],
+      "wire_id": 38
+    },
+    "venv.interpreter": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "04f6f2db0e6055ac66539b55a75342109a9c6c2ebe596fc34dfb1d4aa6236c29",
+      "family": "python",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "venv_cfg",
+        "venv_layout",
+        "pe_entry",
+        "same_product"
+      ],
+      "review": "new",
+      "root": "VENV",
+      "scope": "exact_file",
+      "sources": [
+        "python",
+        "pywin"
+      ],
+      "version_scope": [
+        "Python 3 venv / Windows",
+        "Python 3 Windows"
+      ],
+      "wire_id": 140
+    },
+    "venv.packages": {
+      "category": "dependency",
+      "ceiling": "supported_candidate",
+      "digest": "0a7e5f5dc7ef8dc868c42295a249b399b20a31848003c7a26ae6f74607f6369c",
+      "family": "python",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "venv_layout",
+        "venv_cfg"
+      ],
+      "review": "strengthen",
+      "root": "VENV",
+      "scope": "descendant_location_only",
+      "sources": [
+        "python"
+      ],
+      "version_scope": [
+        "Python 3 venv / Windows"
+      ],
+      "wire_id": 40
+    },
+    "venv.scripts": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "d89fcce42cd01ea257b58ac8c9661d09c4013d960c5d6d9723c16c06dfe8286e",
+      "family": "python",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "venv_layout",
+        "venv_cfg"
+      ],
+      "review": "strengthen",
+      "root": "VENV",
+      "scope": "descendant_location_only",
+      "sources": [
+        "python"
+      ],
+      "version_scope": [
+        "Python 3 venv / Windows"
+      ],
+      "wire_id": 39
+    },
+    "vmware.config": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "2c1ad3a1e5eed64ac4adaab9e048eade79351d08b6dd347b0fe19a6e08009606",
+      "family": "vmware",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "machine_binding",
+        "vmware_guest"
+      ],
+      "review": "new",
+      "root": "VMWARE_MACHINE",
+      "scope": "exact_file",
+      "sources": [
+        "vmx"
+      ],
+      "version_scope": [
+        "VDDK Virtual Disk API"
+      ],
+      "wire_id": 134
+    },
+    "vmware.disk": {
+      "category": "disk",
+      "ceiling": "supported_candidate",
+      "digest": "56370835b97708a5a04821b49e432a46ccd911e8be0dbe26eca520e3b76ca3df",
+      "family": "vmware",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "disk_header",
+        "disk_binding",
+        "vmware_guest"
+      ],
+      "review": "new",
+      "root": "VMWARE_MACHINE",
+      "scope": "exact_file",
+      "sources": [
+        "vmdk"
+      ],
+      "version_scope": [
+        "VDDK Virtual Disk API"
+      ],
+      "wire_id": 135
+    },
+    "vmware.entry": {
+      "category": "program",
+      "ceiling": "supported_candidate",
+      "digest": "d1dea157cf65d98287f535c05083768e77ce07b12a685dc27a8aeb8c4a40bdc3",
+      "family": "vmware",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "workstation_install",
+        "pe_entry",
+        "same_product"
+      ],
+      "review": "new",
+      "root": "VMWARE_INSTALL",
+      "scope": "exact_file",
+      "sources": [
+        "workstation",
+        "workinstall"
+      ],
+      "version_scope": [
+        "VMware Workstation Windows",
+        "VMware Workstation Windows"
+      ],
+      "wire_id": 133
+    },
+    "vmware.log": {
+      "category": "log",
+      "ceiling": "supported_candidate",
+      "digest": "678c70ce05d6243716f322c71472ba9fec2efb5ea12e4972532837b2f2522049",
+      "family": "vmware",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "log_binding",
+        "vmware_guest"
+      ],
+      "review": "new",
+      "root": "VMWARE_MACHINE",
+      "scope": "exact_file",
+      "sources": [
+        "vmactivity"
+      ],
+      "version_scope": [
+        "Hosted VMware"
+      ],
+      "wire_id": 136
+    },
+    "vs.extensions": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "9bbefc1a1f10b87ed9f27e931953f6a28df52acb177c8cb6fe002fee581548b8",
+      "family": "vs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "vs_install",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "VS_INSTANCE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "vsi",
+        "vsix"
+      ],
+      "version_scope": [
+        "Visual Studio Windows",
+        "VSIX"
+      ],
+      "wire_id": 128
+    },
+    "vs.manifest": {
+      "category": "manifest",
+      "ceiling": "supported_candidate",
+      "digest": "a6e34aba6718db99b38c1e5f8b9630d248086155a55f1e4475deac24ac02a741",
+      "family": "vs",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "vs_install",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "VS_EXTENSION",
+      "scope": "exact_file",
+      "sources": [
+        "vsix"
+      ],
+      "version_scope": [
+        "VSIX"
+      ],
+      "wire_id": 130
+    },
+    "vs.user.extensions": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "245bec2f44e612c77a81a635d3fb8fa1abe5e820a73f447c8a675647255c02e5",
+      "family": "vs",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "vs_install",
+        "instance_binding",
+        "extension_manifest"
+      ],
+      "review": "new",
+      "root": "LOCAL",
+      "scope": "descendant_location_only",
+      "sources": [
+        "vsi",
+        "vsix"
+      ],
+      "version_scope": [
+        "Visual Studio Windows",
+        "VSIX"
+      ],
+      "wire_id": 129
+    },
+    "vscode.extensions": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "9c5703758fd40bcd40d32f02f25856435146a4f644f26d09ddf03a6f44f58eea",
+      "family": "code",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "extension_manifest",
+        "code_profile"
+      ],
+      "review": "strengthen",
+      "root": "HOME",
+      "scope": "descendant_location_only",
+      "sources": [
+        "vsext"
+      ],
+      "version_scope": [
+        "VS Code Stable"
+      ],
+      "wire_id": 20
+    },
+    "vscode.install": {
+      "category": "application",
+      "ceiling": "supported_candidate",
+      "digest": "e644f5f7028ccb4866cc66d81b9e4f72895b40c0ff6a99be963ab16fe9a91288",
+      "family": "code",
+      "kind": "dir",
+      "origin": "seed/0.1",
+      "requires": [
+        "code_install",
+        "user_install"
+      ],
+      "review": "strengthen",
+      "root": "LOCAL",
+      "scope": "directory_only",
+      "sources": [
+        "vs"
+      ],
+      "version_scope": [
+        "VS Code Windows"
+      ],
+      "wire_id": 18
+    },
+    "vscode.portable.extensions": {
+      "category": "plugin",
+      "ceiling": "supported_candidate",
+      "digest": "726437b42fe13cd2a1a23a910de6fd33629f287531de6460a9d9a0feba32dc74",
+      "family": "code",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "code_install",
+        "portable_data",
+        "extension_manifest"
+      ],
+      "review": "strengthen",
+      "root": "VSCODE_PORTABLE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "portable",
+        "vsmanifest"
+      ],
+      "version_scope": [
+        "VS Code ZIP / 示例 1.84.2",
+        "VS Code Extension Manifest API"
+      ],
+      "wire_id": 21
+    },
+    "vscode.portable.profile": {
+      "category": "userdata",
+      "ceiling": "supported_candidate",
+      "digest": "7a46a43d7eeca1681adaf5253194a9b85292ca99059afd11d0f54fedc7a89ee9",
+      "family": "code",
+      "kind": "tree",
+      "origin": "seed/0.1",
+      "requires": [
+        "code_install",
+        "portable_data"
+      ],
+      "review": "retain",
+      "root": "VSCODE_PORTABLE",
+      "scope": "descendant_location_only",
+      "sources": [
+        "portable"
+      ],
+      "version_scope": [
+        "VS Code ZIP / 示例 1.84.2"
+      ],
+      "wire_id": 22
+    },
+    "vscode.profile.settings": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "2a8a8189a451d758350c4a4cb5820a9ee93d5f69c815eb79c8ec9b2d0e7731e4",
+      "family": "code",
+      "kind": "file",
+      "origin": "public-review",
+      "requires": [
+        "code_profile",
+        "setting_record"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "vscode"
+      ],
+      "version_scope": [
+        "VS Code Stable"
+      ],
+      "wire_id": 127
+    },
+    "vscode.settings": {
+      "category": "config",
+      "ceiling": "supported_candidate",
+      "digest": "97590aa0a0b21f88d0f767e969eeb1553fa4751b672d1ced42e4c2bd5debdab5",
+      "family": "code",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "code_profile",
+        "setting_record"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "vscode"
+      ],
+      "version_scope": [
+        "VS Code Stable"
+      ],
+      "wire_id": 19
+    },
+    "vscode.system": {
+      "category": "application",
+      "ceiling": "supported_candidate",
+      "digest": "34d6fcee7b577741d7de939f3583d62688d4e50d21f0774c73b39e751d6805af",
+      "family": "code",
+      "kind": "dir",
+      "origin": "public-review",
+      "requires": [
+        "code_install",
+        "machine_install"
+      ],
+      "review": "new",
+      "root": "PROGRAMFILES",
+      "scope": "directory_only",
+      "sources": [
+        "vs",
+        "known"
+      ],
+      "version_scope": [
+        "VS Code Windows",
+        "Win32 Known Folders"
+      ],
+      "wire_id": 126
+    },
+    "windows.driver": {
+      "category": "driver",
+      "ceiling": "supported_candidate",
+      "digest": "3c96d7e819a80fbe35ac094c382c2ad2bd5d28d91e460c39e6f3743c1660b967",
+      "family": "windows",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "driver_record",
+        "pe_driver"
+      ],
+      "review": "limit",
+      "root": "WINDOWS",
+      "scope": "exact_file",
+      "sources": [
+        "sys",
+        "dirid",
+        "driver"
+      ],
+      "version_scope": [
+        "Windows INF / DIRID",
+        "Windows 10 1709+"
+      ],
+      "wire_id": 72
+    },
+    "windows.mui": {
+      "category": "resource",
+      "ceiling": "supported_candidate",
+      "digest": "020a372c1f4797702712c3dd65f98c332a20bbe4a97466356ba7857af3a4860c",
+      "family": "windows",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "valid_locale",
+        "sibling_binary",
+        "pe_module"
+      ],
+      "review": "strengthen",
+      "root": "MODULE_PARENT",
+      "scope": "exact_file",
+      "sources": [
+        "mui"
+      ],
+      "version_scope": [
+        "Win32 MUI"
+      ],
+      "wire_id": 70
+    },
+    "word.default": {
+      "category": "template",
+      "ceiling": "supported_candidate",
+      "digest": "c3682bb65f8ac6a91ad7aaddc3c5d0c48174f61343efb6a0154a72e6d4daed33",
+      "family": "word",
+      "kind": "file",
+      "origin": "seed/0.1",
+      "requires": [
+        "word_template",
+        "document_template"
+      ],
+      "review": "strengthen",
+      "root": "ROAMING",
+      "scope": "exact_file",
+      "sources": [
+        "word"
+      ],
+      "version_scope": [
+        "Word desktop"
+      ],
+      "wire_id": 35
+    },
+    "word.start": {
+      "category": "startup",
+      "ceiling": "supported_candidate",
+      "digest": "9fb3b81096d34928ab84d30fd415cfbe3777c2bb890d4ca001d0f8abefefd8cc",
+      "family": "word",
+      "kind": "tree",
+      "origin": "public-review",
+      "requires": [
+        "word_instance",
+        "default_path"
+      ],
+      "review": "new",
+      "root": "ROAMING",
+      "scope": "descendant_location_only",
+      "sources": [
+        "wordstart"
+      ],
+      "version_scope": [
+        "Word desktop"
+      ],
+      "wire_id": 109
+    }
+  },
+  "runtime_notes": [
+    "Only supported checks with local evidence may produce an advisory hint.",
+    "No device or model data were added."
+  ],
+  "schema": "dsvm.layout/1",
+  "scope": "DSVM compiled rules and source descriptions. No upstream text, installers or training grant.",
+  "sha256": "0ef6c19b8292dc0b1bca168fd6d302730d3f4ce7e8229f09d5ed0114c88758ca",
+  "sources": {
+    "adobe": {
+      "author": "Adobe",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "15d46d480b91274bdbd31df8d3b663e63a4c9f8ed260e3e05c873f9560319d07",
+      "key": "adobe",
+      "note": "默认媒体缓存位于共享区，允许迁移。不得把 Common 下所有文件都算缓存。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/premiere/desktop/troubleshooting/media-issues/delete-media-cache-files-manually.html",
+      "version": "Premiere Desktop"
+    },
+    "adobe1": {
+      "author": "Adobe",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "e0258e89e1a3f746ec613a9e775a3bd74621b73bc0e92c78128aa1f0ad5e0130",
+      "key": "adobe1",
+      "note": "音频适配与峰值文件属于媒体缓存线索，后缀不能校验内容。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/premiere/desktop/troubleshooting/playback-issues/choppy-playback-and-poor-performance-issue.html",
+      "version": "Premiere Desktop"
+    },
+    "adobe2": {
+      "author": "Adobe",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "0f1219de1254670ce01489111a882acae6de831323fd748cd24a2689a0d86b74",
+      "key": "adobe2",
+      "note": "Camera Raw 的 Windows 预设位置和 XMP 格式。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/photoshop/desktop/troubleshoot/tool-feature-issues/missing-presets-actions-plugins.html",
+      "version": "Photoshop Desktop"
+    },
+    "adobe21": {
+      "author": "Adobe",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "99a82658906024dd331cfb199036a30480265030f5bc583a357a864a6b84a202",
+      "key": "adobe21",
+      "note": "设置目录前后的版本标识需要相同。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/photoshop/desktop/get-started/settings-and-preferences/preference-and-preset-file-locations.html",
+      "version": "Photoshop Desktop"
+    },
+    "ae": {
+      "author": "Adobe",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a44625e163eb2342725b371a69d75de793d603c8b863b79d9d5680da3df4ca18",
+      "key": "ae",
+      "note": "脚本目录和 ScriptUI 面板目录位于安装子树，不能指定是否自动运行。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/after-effects/desktop/automate-in-after-effects/automate-animation/scripts.html",
+      "version": "After Effects desktop"
+    },
+    "aeWin": {
+      "author": "Adobe",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:49:10 UTC",
+      "fact_sha256": "d341cec12467dc46b190543866407765bf24cfc398c681a2c28b3d0d8bf46403",
+      "key": "aeWin",
+      "note": "Windows 桌面应用的主程序可以位于支持文件目录。须另验 PE 身份与同根组件。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/my_en/after-effects/desktop/troubleshooting/fixed-and-known-issues/known-issues-after-effects.html",
+      "version": "After Effects for Windows"
+    },
+    "android": {
+      "author": "Google",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "3789f5d8075e2a50a8f200cc3a031c4b84569789622c1beb4b09ebccd7264789",
+      "key": "android",
+      "note": "工具分命令行、平台工具和版本化构建工具。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://developer.android.com/tools",
+      "version": "Android SDK Command-Line Tools"
+    },
+    "blend42": {
+      "author": "Blender Foundation",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "41cf7758e95b670e3c9315652157a51001df244fcf66400c572f787e158b86e8",
+      "key": "blend42",
+      "note": "已发布文档的索引佐证配置与插件目录，勿把整个版本目录标为设置。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.blender.org/manual/en/4.2/advanced/blender_directory_layout.html",
+      "version": "Blender 4.2 LTS"
+    },
+    "blend45": {
+      "author": "Blender Foundation",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "9518ed8131d90ad3587eb06b01b62ce6d83b1df5f33879de75211b5bfe9d0faf",
+      "key": "blend45",
+      "note": "官方手册测试域搜索索引佐证启动、偏好文件和扩展约定，不把测试入口视为发布保证。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.blender.org/UATEST/manual/en/4.5/advanced/blender_directory_layout.html",
+      "version": "Blender 4.5 LTS"
+    },
+    "blender": {
+      "author": "Blender Foundation",
+      "channel": "indirect",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "ad3a3bc61e9e088ed2b27bef666b798b0ec51644b1a936e52260634444329674",
+      "key": "blender",
+      "note": "直接页面未可读，改查同版官方手册索引和另一入口。此链接不单独支撑。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.blender.org/manual/en/4.5/advanced/blender_directory_layout.html",
+      "version": "Blender 4.5 LTS"
+    },
+    "blens": {
+      "author": "Blender Foundation",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "0b35379280871d8a9d6d6e7d01e66674bbba2dbb4556e1c7941ec17cb30214f7",
+      "key": "blens",
+      "note": "搜索索引可见 Windows 漫游根及便携差异，启动文件、偏好、脚本和扩展的分工。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.blender.org/manual/en/latest/advanced/blender_directory_layout.html",
+      "version": "最新手册 / 索引标记 5.3"
+    },
+    "bnet": {
+      "author": "Epic Games",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "fab54a6dde2a7a587d91a53f19b6e5f2fc07e34db4561b59d62a2c688eed21b3",
+      "key": "bnet",
+      "note": "此键对应 Epic 启动器，并非 Battle.net。官方只列固定缓存目录和部分数字后缀示例。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://www.epicgames.com/help/c-32735058/c-36403860/pc-a20673770",
+      "version": "Launcher Windows / Classic"
+    },
+    "comfy": {
+      "author": "Comfy Org",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "b0be8f42ed3bec5e0a3997beb81db20b9fbf370cce6d69b961f9c1b914e48e2a",
+      "key": "comfy",
+      "note": "模型子目录是搜索路径的选择之一，额外路径配置会改变布局和共享关系。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.comfy.org/development/core-concepts/models",
+      "version": "手动与便携版"
+    },
+    "dirid": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "4b14d0f2f37796c68b0a6003ce8650519dce2debfc359de6a33b8ad9ce905e83",
+      "key": "dirid",
+      "note": "目录号 12 可指系统驱动目录，13 指驱动程序存储区。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/using-dirids",
+      "version": "Windows INF / DIRID"
+    },
+    "dotnet": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a1551448178673712eb40dfd25a32f04c3cc7cdbd4d1c747c8da1d59fa17d737",
+      "key": "dotnet",
+      "note": "全局包和 HTTP 缓存属于不同位置，均可重定向。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/nuget/Consume-Packages/managing-the-global-packages-and-cache-folders",
+      "version": "NuGet v3"
+    },
+    "dottool": {
+      "author": "Microsoft",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a89fa70820252f1109d582286a621217e1fe811403b0158b9d0ecb056e9bbd87",
+      "key": "dottool",
+      "note": "当前用户下全局工具默认路径和可选的独立路径。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-tool-install",
+      "version": ".NET SDK"
+    },
+    "driver": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "4f6b5f35eb2c3e01bbb4ac1001ce9ccbc106918da4dec123b29047b019e39648",
+      "key": "driver",
+      "note": "从驱动存储区运行是有效布局。不能假设所有服务程序都位于旧目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/develop/run-from-driver-store",
+      "version": "Windows 10 1709+"
+    },
+    "electron": {
+      "author": "OpenJS Foundation",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a702cb8941d57d52cb69c33dad483c714e9115b55896b78cf4f39ad473e6c2d6",
+      "key": "electron",
+      "note": "发行应用的资源目录可使用应用包归档或展开的应用目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://www.electronjs.org/docs/latest/tutorial/application-distribution",
+      "version": "Electron latest"
+    },
+    "enc": {
+      "author": "Comfy Org",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "d0ca8f730db3a542f28a94b170245d077269bd3753f74e5fcfdb9f25454cc42c",
+      "key": "enc",
+      "note": "文本编码器默认搜索目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.comfy.org/built-in-nodes/DualCLIPLoader",
+      "version": "DualCLIPLoader"
+    },
+    "epic": {
+      "author": "Epic Games",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f8e38c705a00f0be9c4c7f96dd4f64afea37ccfb24ab2f816ac714df0d1c4d7c",
+      "key": "epic",
+      "note": "项目日志位于 Saved 的日志目录，不确定后缀或是哪次运行产生。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/logging-in-unreal-engine",
+      "version": "Unreal Engine 5.x"
+    },
+    "godimport": {
+      "author": "Godot Engine",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "b1b7f6d6455b744f73df6a0ab04b33d3bf0cd89fcfdd2389d9760d6574439230",
+      "key": "godimport",
+      "note": "导入后派生资源在项目内部专用目录，不能替代原始资源。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/import_process.html",
+      "version": "stable 4.x"
+    },
+    "godot": {
+      "author": "Godot Engine",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "84bf7b60bc2457a6f3a7ea9898e65f892c669909507cd2140ccf894e4f807d81",
+      "key": "godot",
+      "note": "默认桌面项目使用漫游应用数据下的项目专用目录，可被自定义选项替代。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html",
+      "version": "stable 4.x"
+    },
+    "godwin": {
+      "author": "Godot Engine",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f293328b9e6de500006bd88832cc8be5c1cbe481409e9ea233911f072c8a0952",
+      "key": "godwin",
+      "note": "外置 PCK 数据和程序构成一种导出形式，支持内嵌，不能根据文件名推断游戏。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_windows.html",
+      "version": "stable 4.x Windows"
+    },
+    "gradle": {
+      "author": "Gradle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "5e45e1f495e8624d43b6c8c2fdedb2504cb6ed072b696a8ef67225dc89061841",
+      "key": "gradle",
+      "note": "用户目录、项目局部状态、发行包、缓存、守护进程和 JDK 的层次。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.gradle.org/current/userguide/directory_layout.html",
+      "version": "Gradle 9.x"
+    },
+    "gradleWrapper": {
+      "author": "Gradle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:49:10 UTC",
+      "fact_sha256": "f2b89cdd7231fc0add64f9ed6fc22d728b338a6286a02d92b2a0bbb7683ef45d",
+      "key": "gradleWrapper",
+      "note": "项目 Wrapper 目录内的 JAR 与配置互为配套，Windows 批处理入口是另一层证据。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.gradle.org/current/userguide/gradle_wrapper.html",
+      "version": "Gradle User Manual 9.x"
+    },
+    "hfDoc": {
+      "author": "Hugging Face",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "c903bb95bf75f8c99d60f9c5d3cdaec34a0e08c5d491fb0d7e4a8efdb61b0434",
+      "key": "hfDoc",
+      "note": "仓库类型、对象、引用和版本快照。Windows 可缺少链接，不追随链接。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://huggingface.co/docs/huggingface_hub/en/guides/manage-cache",
+      "version": "Hub file cache 0.8+"
+    },
+    "hfHub": {
+      "author": "Hugging Face",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:49:10 UTC",
+      "fact_sha256": "e26316aa7daf8cbd7db35f2919a14352af0ed4a38596e502f2a03fa919ae504b",
+      "key": "hfHub",
+      "note": "版本目录按提交标识分层。以同仓结构核实，绝不跟随引用。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://huggingface.co/docs/hub/en/local-cache",
+      "version": "Hub Local Cache"
+    },
+    "il2": {
+      "author": "Unity Technologies",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "ade5c7c88e114ea3141add9a454e4b239dcf94d69bfc6ccfa8e140be92012680",
+      "key": "il2",
+      "note": "运行时程序集和崩溃处理辅助程序是不同组件，需要代际证据。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/ru/2019.3/Manual/WindowsPlayerIL2CPPBuildProducedFiles.html",
+      "version": "Windows IL2CPP 2019.3"
+    },
+    "il2build": {
+      "author": "Unity Technologies",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:49:10 UTC",
+      "fact_sha256": "481edb427c00bc90ead4c8fa4c64fd03b9d861c26c8fa525bf4f0c313c1f1280",
+      "key": "il2build",
+      "note": "Windows IL2CPP 的程序集名称与后端证据需同时出现，不视为任意版本的通用身份。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/cn/2018.4/Manual/WindowsPlayerIL2CPPBuildProducedFiles.html",
+      "version": "Windows Player / Unity 2018.4"
+    },
+    "jetbrains": {
+      "author": "JetBrains",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "875739be57ecfc96e19c076d64f99b53eeb5acbf63af4c47356524913b6df743",
+      "key": "jetbrains",
+      "note": "IDE 目录标识依产品和版本，漫游配置与本地系统数据分置。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://support.jetbrains.com/hc/en-us/articles/40501921617938-Directories-used-by-the-IDE-to-store-settings-caches-plugins-and-logs",
+      "version": "2020.1+ / 示例 2022.2"
+    },
+    "known": {
+      "author": "Microsoft",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "5b3e6cee6f399008d3267b4672d7b14972269dd1c00a29c2f4c1da560a5e558f",
+      "key": "known",
+      "note": "用户配置、应用数据和系统目录以实际已知目录身份为准。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/shell/knownfolderid",
+      "version": "Win32 Known Folders"
+    },
+    "lock": {
+      "author": "npm",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "3466d51e4ab43fa4c62cc08839254d5f28b76f307abacfbbfd4b0f2e90e40e73",
+      "key": "lock",
+      "note": "顶层锁与依赖目录内部的隐藏锁有不同作用。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/",
+      "version": "CLI v11 / 隐藏锁从 v7 引入"
+    },
+    "msix": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a3058a6f4b7fbcb633a9d97cb39e1d789aa549c32dec9e25140a9e70be96aa81",
+      "key": "msix",
+      "note": "包身份目录下本地、漫游和临时状态。Windows 11 漫游目录不代表正在同步。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/uwp/get-started/fileio-learning-track",
+      "version": "UWP / Windows 10–11"
+    },
+    "msixapp": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "6fdd6c1ef419682f8a3eb45f77583cde961b66ae963c5d8bb84fdd443eeb3826",
+      "key": "msixapp",
+      "note": "软件包声明、文件分块表和签名文件各自职责，不推断签名有效。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/msix/overview",
+      "version": "MSIX / Windows"
+    },
+    "mui": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "4ab85e2696ad60fae286f7806035d1be27189df087813f952d4f84587df623a5",
+      "key": "mui",
+      "note": "按语言子目录和基础模块全名匹配，不能仅依赖 mui 扩展名。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/windows/win32/intl/mui-resource-management",
+      "version": "Win32 MUI"
+    },
+    "npm": {
+      "author": "npm",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "68f7e2696908118e4484823f9fc4c340e6268402435ab389ed351fac11bd9891",
+      "key": "npm",
+      "note": "项目依赖、命令目录以及 Windows 默认缓存家目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.npmjs.com/cli/v9/configuring-npm/folders/?v=true",
+      "version": "CLI v9"
+    },
+    "npm1": {
+      "author": "npm",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "d7c96633811eaa7b6b139d868d75ba65e30af2bfa06d3b7faba8a1086e4b782e",
+      "key": "npm1",
+      "note": "不透明内容寻址缓存目录，禁止解释为可清理。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.npmjs.com/cli/v10/commands/npm-cache/",
+      "version": "CLI v10"
+    },
+    "nvidia": {
+      "author": "NVIDIA",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "cd512ae005c49b2403f092c4906a9890a77bfb92038f5bb77c83918f76f85818",
+      "key": "nvidia",
+      "note": "开发工具包的默认版本化安装根。仅凭版本串不确认安装。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.nvidia.com/cuda/cuda-installation-guide-microsoft-windows/",
+      "version": "CUDA Windows 13.x"
+    },
+    "obs": {
+      "author": "OBS Project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "ee98fa7ef50e17e74167badfc13606a98cbd02f4d3ab4ddcca32937f9a578071",
+      "key": "obs",
+      "note": "共享数据根下的扩展位置以及较早安装目录下的位置。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://obsproject.com/kb/plugins-guide",
+      "version": "OBS Studio Windows"
+    },
+    "obs2": {
+      "author": "OBS Project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "509a98dab161dcbd058e93b82bf74944c00a6349b0a742a0a107b12394647f1f",
+      "key": "obs2",
+      "note": "插件文件名与插件名的联系及便携存放差异，区分 legacy 与新引擎。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://obsproject.com/kb/legacy-plugin-developer-info",
+      "version": "OBS Studio / 多代"
+    },
+    "off": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "328c8add1c48483a1de18263fe33b994d23d61a7cf4f86e201e3626cae7884ef",
+      "key": "off",
+      "note": "安装目录与个人目录分别可有启动目录。不会据此推断某文件已执行。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://support.microsoft.com/en-gb/excel/description-of-workbook-link-management-and-storage-in-excel",
+      "version": "Excel desktop"
+    },
+    "office": {
+      "author": "Microsoft",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "d2a0ef37636a8c0b7711f9a6eb1003297113a69441e0b5d54643293990e50f16",
+      "key": "office",
+      "note": "Office 桌面版默认用户模板、Office 和 Excel 启动目录，以及加载项目录。只取相对位置，不评价信任。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/microsoft-365-apps/security/trusted-locations",
+      "version": "Microsoft 365 Office16"
+    },
+    "ollamaDoc": {
+      "author": "Ollama",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "2579faec31599cac38cba28b3556f38753cd8db17d85e105f349d46859a4bc2f",
+      "key": "ollamaDoc",
+      "note": "当前用户安装目录和三类日志。只做元数据匹配。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.ollama.com/windows",
+      "version": "Windows"
+    },
+    "ollamafaq": {
+      "author": "Ollama",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "55d12a6d2aa4304dfb8d0bbb769964c43459930887236d20286f3819a159a702",
+      "key": "ollamafaq",
+      "note": "模型默认目录可被环境变量替换。不能推出模型内容。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.ollama.com/faq",
+      "version": "Windows local"
+    },
+    "pep": {
+      "author": "Python Software Foundation",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "291707c1172ebe684281d9d6a0a60c8f5256503cb594f1c0aa5e1f94e0dddfdd",
+      "key": "pep",
+      "note": "解释器标签和模块配对。位置和命名不能替代字节码格式验证。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://peps.python.org/pep-3147/",
+      "version": "PEP 3147"
+    },
+    "pip": {
+      "author": "PyPA",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "188f13d0ef0fd8c13dcbd7153c0138ab02f89f74eb5eb0182ae64ec8dac117d6",
+      "key": "pip",
+      "note": "本机缓存默认位置和新 HTTP 子目录。保留自定义目录与禁用缓存可能。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://pip.pypa.io/en/stable/topics/caching/?highlight=pip",
+      "version": "pip 缓存 / 23.3 变更"
+    },
+    "portable": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "0d9f0c3cc3ea52f2e16506a83b0d450aecf40521f5ed4453b0b82c2c1ede0c12",
+      "key": "portable",
+      "note": "便携 data 内分用户数据与扩展。必须有该实例便携证据。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://code.visualstudio.com/docs/setup/portable",
+      "version": "VS Code ZIP / 示例 1.84.2"
+    },
+    "psplug": {
+      "author": "Adobe",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "5598379f4dec008baa1dc29b6ba6a110f99eb1f8cb51a96cc5d44465664b84fb",
+      "key": "psplug",
+      "note": "当前版本专用与共享的插件目录不同，不能归给唯一应用实例。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://helpx.adobe.com/photoshop/desktop/troubleshoot/tool-feature-issues/photoshop-plug-in-folder-locations.html",
+      "version": "Photoshop CC"
+    },
+    "publish": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "c97d67141c7130b0d0a12da21434d08bad95808970a1235ceadd17aa0f649bfc",
+      "key": "publish",
+      "note": "多文件发布的同名前缀依赖清单与运行时设置。单文件模式不套用。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish",
+      "version": ".NET SDK publish"
+    },
+    "pyDoc": {
+      "author": "PyPA",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "4b1d901e314292106394d605f94bdcf371ddc4be90c309dfec9a010a99e7cd06",
+      "key": "pyDoc",
+      "note": "dist-info 所属发行包的元数据及可选文件清单。记录的路径不能直接信任。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://packaging.python.org/en/latest/specifications/recording-installed-packages/",
+      "version": "recording-installed-packages"
+    },
+    "pyc": {
+      "author": "Python Software Foundation",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "bbf00b3af566683eba87f9a19125063f1e85f784510810dd87713af74fad774d",
+      "key": "pyc",
+      "note": "缓存名关联源模块及解释器版本，字节码签名另核实。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.python.org/3/faq/programming.html",
+      "version": "Python 3 FAQ"
+    },
+    "python": {
+      "author": "Python Software Foundation",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "cb6dc250c726e1c7691e7810f3de16843eb576cd761d808aacc99b0f658b3280",
+      "key": "python",
+      "note": "配置、脚本和环境独立的库目录。系统包共享与复制方式需另核。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.python.org/3/library/venv.html",
+      "version": "Python 3 venv / Windows"
+    },
+    "pywin": {
+      "author": "Python Software Foundation",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "93facf250ca2c90934650eace7b368f7715c5b89e601330b21ce9db7f1a2382f",
+      "key": "pywin",
+      "note": "嵌入式发行包含相配解释器与运行库，不保证有完整标准库目录或包管理器。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.python.org/3/using/windows.html",
+      "version": "Python 3 Windows"
+    },
+    "redmod": {
+      "author": "CD PROJEKT RED",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "6a372bdf2c59f69691e3f2bae46d76696fbf95cf31f4e4e5eb679c28e3f7682a",
+      "key": "redmod",
+      "note": "工具、传统模组、分组模组及其脚本和资源归档目录。已放入目录不代表已经部署。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://cdn-l-cyberpunk.cdprojektred.com/REDmod-docs.pdf",
+      "version": "REDmod 文档 2022-09"
+    },
+    "renpy": {
+      "author": "Ren'Py",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "6db93ecf3ba54a9c147d252b7d5276fda8b31b430e14effdb39f18af1751e53b",
+      "key": "renpy",
+      "note": "游戏目录下运行脚本、编译脚本和归档的区别。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://renpy.org/doc/html/language_basics.html",
+      "version": "语言基础手册"
+    },
+    "rustDoc": {
+      "author": "Rust Project",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "c2142f09d5f38246ac9746fb0a66be54ddf4ca1da0a1e5079bb22d0b6f88687b",
+      "key": "rustDoc",
+      "note": "注册表索引、压缩包、解包源码和 Git 工作副本分离，布局不承诺永久不变。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+      "version": "Cargo Book"
+    },
+    "source": {
+      "author": "Valve",
+      "channel": "example",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "c97231de702ec57be308c32acf24107d8348099816fa2c364702da91f755c105",
+      "key": "source",
+      "note": "仅记录 SDK 示例的游戏信息文件相对位置，不含源码、游戏资产或针对某个游戏的判断。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/ValveSoftware/source-sdk-2013/blob/master/game/mod_hl2mp/gameinfo.txt",
+      "version": "Source SDK 2013 mod 示例"
+    },
+    "source2": {
+      "author": "ValveResourceFormat 维护者",
+      "channel": "secondary",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f9c3f8975b5a8c49aae9e8050ce2769affb2a131fe7f15f744031168b5f36398",
+      "key": "source2",
+      "note": "独立开源工具文档提及第二代游戏信息文件和搜索路径。缺少第一方定义，单凭线索不确认。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://github.com/ValveResourceFormat/ValveResourceFormat/blob/master/CLI/Decompiler.cs",
+      "version": "CLI master 参考"
+    },
+    "steamapps": {
+      "author": "Valve",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "cabb02e5ad6d4fa301e5d82053a17cb6bfb004d0df280e3ad70eff1178b9c2c1",
+      "key": "steamapps",
+      "note": "appmanifest 与数字编号对应的 KeyValues 记录需核对目录和状态。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://partner.steamgames.com/doc/sdk/uploading",
+      "version": "SteamPipe SDK"
+    },
+    "steamp": {
+      "author": "Valve",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "fb275e0c3a2c6c17000ba2e3b3b19eab4161d598bbcc1e00c75d5c595faf5e55",
+      "key": "steamp",
+      "note": "SteamApps/common 是客户端安装目录类型。云数据约定不能证明某文件由游戏安装。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://partner.steamgames.com/doc/features/cloud",
+      "version": "Steamworks Cloud"
+    },
+    "sys": {
+      "author": "Microsoft",
+      "channel": "legacy",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "deaa4b2a82e737b60e021bdefe9a538d571928ac9d09d51a269976a6b5bc0935",
+      "key": "sys",
+      "note": "仅为历史驱动复制约定。现代驱动可能从驱动程序存储区运行。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/drivers/install/files-hwcomponent-id-section-of-a-txtsetup-oem-file",
+      "version": "TxtSetup.oem 历史"
+    },
+    "teams": {
+      "author": "Microsoft",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "e451c91b3a7c522ce059cfb45855303a2d607173586c126edda7014fa755b9a8",
+      "key": "teams",
+      "note": "新 Teams 数据目录中有应用缓存，包族和已登记用户数据根需吻合。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://support.microsoft.com/en-us/teams/troubleshooting/i-can-t-reconnect-to-microsoft-teams",
+      "version": "新版 Teams / MSIX"
+    },
+    "transform": {
+      "author": "Hugging Face",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "156340a208788601c3bf3bcfbd1e4686b84fef5dfdabdb509a954c493cd49e1f",
+      "key": "transform",
+      "note": "分片权重、权重映射和模型配置文件分离。单个文件名不证明存在完整权重。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://huggingface.co/docs/transformers/v4.48.1/big_models",
+      "version": "Transformers 4.48.1"
+    },
+    "uassets": {
+      "author": "Unity Technologies",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "aa3b8fb30698428edbdf0924a2455b31e60ce4e4b252b3a4b5138291834fcc25",
+      "key": "uassets",
+      "note": "项目的 Assets、Packages 和 ProjectSettings 分工。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/es/current/Manual/upm-ui-local.html",
+      "version": "Unity Package Manager 桌面"
+    },
+    "ud": {
+      "author": "Unity Technologies",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "96df62fdc84e34ac0c1dce57a57987e156dff48336e8126a8b5f3d4d80c91ac8",
+      "key": "ud",
+      "note": "LocalLow 的公司与产品两层约定限桌面玩家或编辑器，UWP 另行处理。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/kr/current/ScriptReference/Application-persistentDataPath.html",
+      "version": "Unity 6.0 Windows Player"
+    },
+    "ue": {
+      "author": "Epic Games",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "806c6f1aba3a17bea92219b819d155ac28096d8c5c397a0902c33e164c9021e5",
+      "key": "ue",
+      "note": "引擎和项目有配置、内容、中间产物等不同用途的子树。共享目录名不证明是项目。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-directory-structure?lang=en-US",
+      "version": "Unreal Engine 5.x"
+    },
+    "ueplug": {
+      "author": "Epic Games",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "0c8c50413f6b7dd1e4998865f13b659a6dfaf73f697dfbffbbd64fb02dd4f687",
+      "key": "ueplug",
+      "note": "插件描述文件与插件自身的二进制、源代码和内容目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/plugins-in-unreal-engine",
+      "version": "Unreal Engine 5.x"
+    },
+    "unity": {
+      "author": "Unity Technologies",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f351cb3d2bb48dae00d7be664b77b4764a4eb81ad71e8ebe0728e3648fe2d0cc",
+      "key": "unity",
+      "note": "独立构建的同名前缀程序与数据目录、播放器模块和可选符号文件。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/cn/2022.2/Manual/WindowsStandaloneBinaries.html",
+      "version": "Unity 2022.2 Windows"
+    },
+    "uproj": {
+      "author": "Unity Technologies",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "290cd8cba8cffc7e06da3f737f5f645d78ba0f6ee63db04ea8f1475513bebb56",
+      "key": "uproj",
+      "note": "项目包清单与单个依赖的描述文件不同。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/es/current/Manual/upm-manifestPrj.html",
+      "version": "Unity Package Manager 桌面"
+    },
+    "ustream": {
+      "author": "Unity Technologies",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "d1001d7a6c892b04b495763e8b2767ed767e785e16997aec715bf33d35f1fb7c",
+      "key": "ustream",
+      "note": "Windows 玩家可在运行数据目录的 StreamingAssets 寻找直读资源。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.unity3d.com/cn/2023.2/Manual/StreamingAssets.html",
+      "version": "Unity 2023.2"
+    },
+    "virtualbox1": {
+      "author": "Oracle",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "9fb89fd90090faf0cb3b048b99b65185851ec8d7c5f9c0a25116549b627df6b5",
+      "key": "virtualbox1",
+      "note": "默认虚拟机配置、磁盘、日志及快照的分工，磁盘及快照允许另存。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://docs.oracle.com/en/virtualization/virtualbox/7.0/user/TechnicalBackground.html",
+      "version": "VirtualBox 7.0"
+    },
+    "vmactivity": {
+      "author": "Broadcom",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f35a56815b68762e324f88238803da727ee145c8125b1aa28d310b9b45ea0436",
+      "key": "vmactivity",
+      "note": "虚拟机活动日志文件名只能结合已验证虚拟机根使用。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://knowledge.broadcom.com/external/article/341503/investigating-if-a-hosted-virtual-machin.html",
+      "version": "Hosted VMware"
+    },
+    "vmdk": {
+      "author": "Broadcom",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "246beab5bf296a2a4730e525ca7ee9215878b9fe5afde5a589e0700e59fcdf2a",
+      "key": "vmdk",
+      "note": "Workstation 虚拟磁盘存储结构和 VMDK 职责。不能由 ISO 推出它是虚拟磁盘。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://developer.broadcom.com/xapis/virtual-disk-api/latest/vddkIntro.3.5.html",
+      "version": "VDDK Virtual Disk API"
+    },
+    "vmx": {
+      "author": "Broadcom",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "9378434627dd4271af2dee91a2fe6439e201d15e0a271cc2971aecea0ac4dbec",
+      "key": "vmx",
+      "note": "虚拟机配置与虚拟磁盘不同，二者不要求位于同一目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://developer.broadcom.com/xapis/virtual-disk-api/latest/vddkFunctions.6.3.html",
+      "version": "VDDK Virtual Disk API"
+    },
+    "vs": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "d20e07cb38c9fcaa5284dd081b202bedd683f5b548f966312cadfee7f56ffd26",
+      "key": "vs",
+      "note": "用户和系统级安装目录不同，解压版不要求默认名称。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://code.visualstudio.com/docs/setup/windows",
+      "version": "VS Code Windows"
+    },
+    "vscode": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "00784af87b8ce062bfcb7cb5a9d1d2c7d17bf6088b71f9b3ae9a589fb9cff321",
+      "key": "vscode",
+      "note": "用户默认设置与可选配置文件分别存放，工作区配置与此不同。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://code.visualstudio.com/docs/configure/settings",
+      "version": "VS Code Stable"
+    },
+    "vsext": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "da945dcba38c2a4a6213c98ac9b5df4351a99f8d005843e7538e96163378bf78",
+      "key": "vsext",
+      "note": "用户插件默认目录可以重定向。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+      "version": "VS Code Stable"
+    },
+    "vsi": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "963e00d092445580b083102f09111da57e086288ee13c46c8efda8e542b131ce",
+      "key": "vsi",
+      "note": "实例内部共享扩展目录，排除 VS Code。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/visualstudio/ide/finding-and-using-visual-studio-extensions",
+      "version": "Visual Studio Windows"
+    },
+    "vsix": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "b66e17c0deb642d4f4b9fa40e92c328bd1bf0f92d652621621188196e3e4ce7f",
+      "key": "vsix",
+      "note": "扩展清单文件提供扩展身份。名称相同并不能证明已安装。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://learn.microsoft.com/en-us/visualstudio/extensibility/anatomy-of-a-vsix-package",
+      "version": "VSIX"
+    },
+    "vsmanifest": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:49:10 UTC",
+      "fact_sha256": "d7a22586f1a070ea503084bfbceacff52c3814431db612550214324b58fe74e7",
+      "key": "vsmanifest",
+      "note": "扩展描述包含发布者、名称、版本和兼容 API 范围。配对只在同一安装树中成立。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://code.visualstudio.com/api/references/extension-manifest",
+      "version": "VS Code Extension Manifest API"
+    },
+    "winget": {
+      "author": "Microsoft",
+      "channel": "metadata",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a947bf20f97baf289b53237d9f22586f6731d381be756c9be808a8d6a90461b8",
+      "key": "winget",
+      "note": "使用已锁定公开清单的包标识、显示名称和发行者线索，不能单独确定安装目录。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "mit_metadata_R4",
+      "train": false,
+      "url": "https://github.com/microsoft/winget-pkgs",
+      "version": "winget-pkgs / B.3 Catalog R4"
+    },
+    "word": {
+      "author": "Microsoft",
+      "channel": "web",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "4f2d00ed4eb2131d78b697a5bb045def93e2ff9d1e6020a0b848781c11a3c1a0",
+      "key": "word",
+      "note": "默认 Normal.dotm 在用户模板目录，允许管理员和用户调整。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://support.microsoft.com/en-us/word/change-the-normal-template-normal-dotm",
+      "version": "Word desktop"
+    },
+    "wordstart": {
+      "author": "Microsoft",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "f2f7d0973c40080f4a57ae1032906e0ddbf6f3e4b3b5d2b5d0b0e02052bebf15",
+      "key": "wordstart",
+      "note": "当前用户默认启动模板和加载项目录，可重定向。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://support.microsoft.com/en-us/word/you-are-prompted-to-save-the-changes-to-the-normal-dotm-template-every-time-you-quit-word",
+      "version": "Word desktop"
+    },
+    "workinstall": {
+      "author": "Broadcom",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "e8a6deeee5b3401c8cee2a38e2fd16c867bb36f88034207f956571c3890f2f98",
+      "key": "workinstall",
+      "note": "安装目录可能在不同程序文件根之下，厂商上层目录不等于安装根。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://knowledge.broadcom.com/external/article?articleNumber=377149",
+      "version": "VMware Workstation Windows"
+    },
+    "workstation": {
+      "author": "Broadcom",
+      "channel": "indexed",
+      "checked_utc": "2026-12-15 06:12:15 UTC",
+      "fact_sha256": "a030d2befdba3ea918583eaf10aebd958b5ecac34b346f0f8c7adf55d93f2ffd",
+      "key": "workstation",
+      "note": "通过官方文章索引核实安装目录含主程序。安装路径仅示例，不参照注册命令。",
+      "platform": "windows",
+      "redistribute_upstream": false,
+      "scope": "facts_and_citation_only",
+      "train": false,
+      "url": "https://knowledge.broadcom.com/external/article/320235/determining-vmware-software-version-and.html",
+      "version": "VMware Workstation Windows"
+    }
+  }
+}

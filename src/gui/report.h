@@ -2,7 +2,7 @@
 #define DSVM_REPORT_H
 #include "index_ui.h"
 #include "cleanup_ui.h"
-enum {RP_VOLUMES,RP_CLASSES,RP_DIRS,RP_FILES,RP_GROUPS,RP_HISTORY,RP_CHANGES,RP_CACHE,RP_TASKS,RP_TYPES};
+enum {RP_VOLUMES,RP_CLASSES,RP_DIRS,RP_FILES,RP_GROUPS,RP_HISTORY,RP_CHANGES,RP_CACHE,RP_TASKS,RP_SEMANTIC,RP_TYPES};
 typedef struct Report {
     unsigned type;
     bool json,filtered,hide,replace;
@@ -15,6 +15,10 @@ typedef struct Report {
     DWORD error;
     const Inventory *inventory,*parked; /* scan gate pins this object and the cleanup result */
     const CuResult *cleanup;
+    const struct SemPanel *insights;
+    bool chinese;
+    uint32_t *semantic_ids;
+    size_t semantic_count;
     ViewRequest request;
     HistTable table;
     int64_t a,b,only;

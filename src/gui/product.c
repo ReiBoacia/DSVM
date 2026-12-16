@@ -1,3 +1,4 @@
+#include "semantic_ui.h"
 #include "product.h"
 #define W(zh,en) ex_word(a,L##zh,L##en)
 const wchar_t *pr_subtitle(App *a)
@@ -22,6 +23,7 @@ void pr_icon(Canvas *c,int x,int y,int size)
 static bool active(App *a,int k)
 {
     switch(k){
+    case PJ_SEM:return sm_busy(a);
     case PJ_VOLUME:return a->job.thread!=NULL;
     case PJ_BROWSER:return ex_busy(a);
     case PJ_CLEAN:return cu_ui_busy(a);
@@ -35,6 +37,7 @@ void pr_stop(App *a,int k)
 {
     if(k<0 || k>=PJ_COUNT || !active(a,k))return;
     switch(k){
+    case PJ_SEM:sm_cancel(a);break;
     case PJ_VOLUME:job_cancel(a);break;
     case PJ_BROWSER:ex_cancel(a);break;
     case PJ_CLEAN:cu_ui_cancel(a);break;
@@ -56,9 +59,10 @@ void pr_summary(Canvas *c,int w)
         if(!a->product->start[i])a->product->start[i]=GetTickCount64();
         n++;
     }
-    if(w<80){button(c,PR_TASKS,10,57,w-20,31,n?L"●":L"≡",n?1:0,true);return;}
-    swprintf(line,64,W("任务   ·   %d","Tasks   ·   %d"),n);
-    button(c,PR_TASKS,10,57,w-20,31,line,n?1:a->product->panel==PR_TASKS?2:0,true);
+    if(w<80){button(c,PR_TASKS,10,a->height-118,w-20,31,n?L"●":L"≡",n?1:0,true);return;}
+    if(n)swprintf(line,64,W("任务   ·   %d","Tasks   ·   %d"),n);
+    else gui_copy(line,W("任务状态","Task status"),64);
+    button(c,PR_TASKS,10,a->height-118,w-20,31,line,n?1:a->product->panel==PR_TASKS?2:0,true);
 }
 static int task(Canvas *c,int x,int y,int w,int k)
 {
@@ -96,6 +100,11 @@ static int task(Canvas *c,int x,int y,int w,int k)
         p.files=InterlockedCompareExchange64(&v->files,0,0);p.logical=InterlockedCompareExchange64(&v->bytes,0,0);
         p.reused=InterlockedCompareExchange64(&v->reused,0,0);p.errors=InterlockedCompareExchange64(&v->errors,0,0);
         p.skipped_files=InterlockedCompareExchange64(&v->skips,0,0);counters=true;break;}
+    case PJ_SEM:{
+        SemProgress sem={0};bool done=false;sm_status(a,&p,&sem,&done);
+        title=W("文件语义分析","File insights");scope=a->sem->scope;began=a->sem->start;
+        stage=a->sem->searching?W("正在筛选","Filtering"):done?sem_stage_name(sem.stage,cn):W("清点文件","Inventory");
+        counters=true;break;}
     case PJ_REPORT:
         title=W("导出报告","Export report");scope=a->report->output;began=a->report->start;
         stage=a->report->json?L"JSON":L"CSV";p.files=InterlockedCompareExchange64(&a->report->rows,0,0);
@@ -131,6 +140,7 @@ static int note(Canvas *c,int x,int y,int w,const wchar_t *heading,const wchar_t
 int pr_draw(Canvas *c,int x,int y,int w)
 {
     App *a=c->a;int panel=a->product->panel;
+    if(panel==SM_OPEN)return sm_draw(c,x,y,w);
     const wchar_t *title=panel==PR_GUIDE?W("开始使用 DSVM","Get started"):panel==PR_TASKS?W("任务状态","Task status"):W("关于 DSVM","About DSVM");
     label(c,x,y,w-113,40,title,F_TITLE,a->theme.ink,0);
     button(c,PR_CLOSE,x+w-101,y+4,101,32,panel==PR_GUIDE?W("跳过","Skip"):W("返回","Back"),0,true);y+=55;
@@ -143,14 +153,16 @@ int pr_draw(Canvas *c,int x,int y,int w)
     }
     if(panel==PR_ABOUT){
         pr_icon(c,x,y,64);label(c,x+78,y,w-82,32,L"DSVM  " DSVM_VERSION_W L"  ·  x64",F_SUBTITLE,a->theme.ink,0);
-        label(c,x+78,y+30,w-82,28,L"Disk Space Visualization & Management",F_BODY,a->theme.muted,0);y+=86;
-        y=note(c,x,y,w,W("磁盘空间可视化管理工具","Disk space visualization and management"),
+        label(c,x+78,y+30,w-82,28,L"磁盘空间可视化管理工具（DSVM）",F_BODY,a->theme.muted,0);
+        label(c,x,y+64,w,28,L"Disk Space Visualization & Management (DSVM)",F_BODY,a->theme.muted,0);y+=102;
+        y=note(c,x,y,w,W("本机分析","On-device analysis"),
           W("面向 Windows 11 的本地磁盘分析、快照比较与容量监控工具。永久免费，完全离线。","Explore disk usage, compare snapshots and monitor capacity on Windows 11. Always free and offline."));
         y=note(c,x,y,w,L"Copyright © 2026 Rei  ·  PolyForm Noncommercial 1.0.0",W("源代码公开，禁止未经授权的商业使用。完整条款见 LICENSE。","Source available. No unauthorized commercial use. See LICENSE for terms."));
-        y=note(c,x,y,w,W("第三方组件","Third-party software"),W("SQLite 属于公有领域。详见 third_party/sqlite/NOTICE.txt。","SQLite is in the public domain. See third_party/sqlite/NOTICE.txt."));
+        y=note(c,x,y,w,W("第三方组件","Third-party software"),W("SQLite 与可选深度推理组件的许可见 THIRD_PARTY_NOTICES.md。","For SQLite and optional inference licenses, see THIRD_PARTY_NOTICES.md."));
         y=note(c,x,y,w,W("本地数据","Local storage"),W("设置及可选的数据库、任务和索引保存在本地用户数据目录。路径和元数据未加密。","Settings, optional databases, tasks and indexes use local user storage. Paths and metadata are unencrypted."));
         label(c,x,y,w,25,ex_path(a->settingsPath),F_SMALL,a->theme.muted,DT_PATH_ELLIPSIS);return y+38;
     }
+    button(c,SM_OPEN,x,y,w,40,W("文件语义分析    ·    查看格式、归属与用途","File insights    ·    Explore formats, membership and purpose"),1,true);y+=50;
     y=note(c,x,y,w,W("选择一个卷或文件夹","Choose a volume or folder"),
       W("点击“分析此卷”直接开始。分析特定文件夹或多个磁盘，请在目录分析中选择位置。","Analyze a drive directly in Overview. Choose folders or multiple drives in Directory analysis."));
     y=note(c,x,y,w,W("查找占用空间的文件","Find what takes space"),

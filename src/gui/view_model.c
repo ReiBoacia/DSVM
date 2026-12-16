@@ -1,3 +1,4 @@
+#include "hub.h"
 #include "explorer.h"
 #include <shlwapi.h>
 #include <string.h>
@@ -32,10 +33,26 @@ bool ex_date_filter(const wchar_t *s,uint64_t *value)
     *value=ex_time(utc);return true;
 }
 void ex_projection_free(Projection *p) {free(p->rows);*p=(Projection){0};}
+void ex_data_release(DsvmAnalysis *d,LONG **owners)
+{
+    if(!*owners||InterlockedDecrement(*owners)==0){
+        free(*owners);dsvm_analysis_free(d);
+    }else *d=(DsvmAnalysis){0};
+    *owners=NULL;
+}
+bool ex_data_share(DsvmAnalysis *dst,LONG **refs,const DsvmAnalysis *d,LONG **owners)
+{
+    if(!*owners){
+        LONG *counter=malloc(sizeof(*counter));if(!counter)return false;
+        *counter=1;*owners=counter;
+    }
+    InterlockedIncrement(*owners);*refs=*owners;*dst=*d;return true;
+}
 void ex_inventory_free(Inventory *s)
 {
+    free(s->tops);
     if(s->cards){for(int k=0;k<26;k++)summary_free(s->cards+k);free(s->cards);}
-    free(s->scope);free(s->branches);free(s->children);free(s->groupOf);dsvm_analysis_free(&s->data);*s=(Inventory){0};
+    free(s->scope);free(s->branches);free(s->children);free(s->groupOf);ex_data_release(&s->data,&s->owners);*s=(Inventory){0};
 }
 DWORD ex_index(Inventory *s)
 {
@@ -84,6 +101,7 @@ DWORD ex_index(Inventory *s)
         *head=i;
         if(parent!=SIZE_MAX){s->branches[parent].files+=b->files;s->branches[parent].weak+=b->weak;}
     }
+    rc_top_build(s);
     return summary_build(s);
 }
 static bool active(void *ctx)

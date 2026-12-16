@@ -1,3 +1,5 @@
+#include "hub.h"
+#include "semantic_ui.h"
 #include "product.h"
 #define W(zh,en) ex_word(a,L##zh,L##en)
 static bool set_scope(App *a,const wchar_t *scope,int page)
@@ -5,6 +7,7 @@ static bool set_scope(App *a,const wchar_t *scope,int page)
     if(!scope || a->job.thread || ex_busy(a) || a->browser->modal)return false;
     wchar_t *copy=_wcsdup(scope);if(!copy)return false;
     free(a->browser->scope);a->browser->scope=copy;ex_restore(a,copy);
+    if(page==1)a->hub.view.files=1;
     gui_action(a,NAV+page);recent_visit(a,true);return true;
 }
 static void history_filter(HUI *h)
@@ -107,6 +110,7 @@ bool pr_command(App *a,int id,int cmd)
     if(dir>=s->data.dir_count)return false;
     if(cmd==PR_SCOPE)return set_scope(a,ex_path(s->data.dirs[dir].directory.path),1);
     if(cmd!=PR_FOLDER)return false;
+    a->hub.view.files=1;
     b->views[0].directory=dir;ex_projection_free(b->pages);gui_action(a,NAV+1);return true;
 }
 void pr_context(App *a,POINT pt,int id)
@@ -129,6 +133,7 @@ void pr_context(App *a,POINT pt,int id)
 bool pr_key(App *a,WPARAM key,bool ctrl,bool alt)
 {
     if(a->closing || a->dialog || a->browser->modal || a->history->modal || a->automation->modal)return false;
+    if(sm_key(a,key,ctrl,alt))return true;
     if(alt && (key==VK_LEFT || key==VK_RIGHT))return trail_go(a,key==VK_RIGHT);
     if(ctrl && key==VK_OEM_COMMA){gui_action(a,NAV+7);return true;}
     if(a->product->panel){
@@ -167,6 +172,7 @@ bool pr_key(App *a,WPARAM key,bool ctrl,bool alt)
    are valid only for the same inventory generation and path. */
 typedef struct Place {
     int page,detail,tab,scroll,view,panel;
+    RcView rc;
     wchar_t *scope,*folder;
     FILETIME generation;
     ViewRequest *request;
@@ -181,7 +187,7 @@ static Place *capture_place(App *a)
 {
     Place *p=calloc(1,sizeof(*p));if(!p)return NULL;
     p->page=a->page;p->detail=a->detail;p->tab=a->settingsTab;p->scroll=a->scroll;
-    p->view=a->view;p->panel=a->product->panel;
+    p->view=a->view;p->panel=a->product->panel;p->rc=a->hub.view;
     if(p->page>=1 && p->page<=3){
         Browser *b=a->browser;Inventory *inv=&b->cache;int k=p->page-1;
         p->request=malloc(sizeof(ViewRequest));
@@ -210,6 +216,9 @@ void trail_free(App *a)
 static bool moved(App *a,const Place *p)
 {
     if(a->page!=p->page || a->detail!=p->detail || a->settingsTab!=p->tab || a->product->panel!=p->panel)return true;
+    const RcView *v=&a->hub.view;
+    if(v->overview!=p->rc.overview||v->drive!=p->rc.drive||v->files!=p->rc.files||v->category!=p->rc.category||
+       v->map!=p->rc.map||v->tools!=p->rc.tools)return true;
     if(!p->request)return false;
     Browser *b=a->browser;ViewRequest *q=b->views+a->page-1;
     return q->directory!=p->request->directory || q->group!=p->request->group ||
@@ -256,6 +265,9 @@ bool trail_go(App *a,bool next)
     }
     push_place(next?u->prev:u->next,next?&u->prevCount:&u->nextCount,now);
     u->travel=true;gui_dispatch(a,NAV+p->page);u->travel=false;
+    a->hub.view=p->rc;
+    if(a->hub.view.drive&&!a->present[a->hub.view.drive-1])a->hub.view.drive=0;
+    rc_invalidate(a,false);
     a->detail=p->detail;a->view=p->view;a->settingsTab=p->tab;u->panel=p->panel;a->scroll=p->scroll;
     drop_place(p);gui_redraw(a);return true;
 invalid:
@@ -263,7 +275,7 @@ invalid:
     gui_copy(a->notice,W("原位置已不可用，请选择其他位置或重新分析。","That location is no longer available. Choose another or analyze again."),1024);
     a->scroll=0;gui_redraw(a);return true;
 }
-int rail_width(const App *a){return 66+a->product->rail;}
+int rail_width(const App *a){return rc_side(a)>66?rc_side(a):66+a->product->rail;}
 double gui_now(void)
 {
     LARGE_INTEGER t,hz;QueryPerformanceFrequency(&hz);QueryPerformanceCounter(&t);
@@ -280,7 +292,7 @@ static double refresh_ms(HWND hwnd)
 }
 void rail_to(App *a,bool expand)
 {
-    Product *p=a->product;int target=expand?136:0;
+    Product *p=a->product;int target=expand&&rc_side(a)==66&&!a->hub.drawer?136:0;
     if(p->railTarget==target)return;
     p->railTarget=target;p->railStart=p->rail;
     BOOL animate=TRUE;

@@ -1,3 +1,4 @@
+#include "hub.h"
 #include "product.h"
 #include "analysis_internal.h"
 #include "index_ui.h"
@@ -108,6 +109,7 @@ DWORD summary_build(Inventory *s)
 void summary_observe(App *a,const Inventory *s)
 {
     if(!s->cards || s->stale)return;
+    rc_top_observe(a,s);
     for(int k=0;k<26;k++){
         const Summary *c=s->cards+k;
         if(!c->scope || !a->present[k])continue;
@@ -207,7 +209,10 @@ bool job_collect(App *a)
     if (a->present[j->slot] && !_wcsicmp(j->guid,a->volumes[j->slot].guid)) {
         summary_free(&a->results[j->slot]);a->results[j->slot]=j->result;j->result=(Summary){0};
         bool ready=j->inventory && (a->results[j->slot].phase==DSVM_DONE || a->results[j->slot].phase==DSVM_INCOMPLETE);
-        if(ready)summary_observe(a,j->inventory);
+        if(ready){
+            j->inventory->insightsPending=j->insights&&!a->prefs.skipInsights&&!a->closing;
+            summary_observe(a,j->inventory);
+        }
         ex_take_overview(a,j->inventory);j->inventory=NULL;
         if(ready){recent_save(a,false);if(!a->closing)volume_start(a);}
     } else {if(j->inventory){ex_inventory_free(j->inventory);free(j->inventory);j->inventory=NULL;}
@@ -222,6 +227,21 @@ static void receive(const DsvmVolume *v,void *ctx)
 static DWORD WINAPI enumerate(void *ctx)
 {
     VolumeJob *j=ctx;j->error=dsvm_volumes(receive,j);
+    if(!j->error){
+        /* The scanner intentionally omits remote drives. Keep their letters
+           visible without contacting the share or offering analysis. */
+        DWORD mask=GetLogicalDrives();
+        for(size_t i=0;i<j->count;i++){
+            unsigned k=(unsigned)(j->list[i].root[0]-L'A');
+            if(k<26)mask&=~(1u<<k);
+        }
+        for(unsigned k=0;k<26&&j->count<26;k++)if(mask&(1u<<k)){
+            DsvmVolume absent={0};absent.root[0]=(wchar_t)(L'A'+k);
+            absent.root[1]=L':';absent.root[2]=L'\\';
+            absent.type=DRIVE_REMOTE;absent.info_error=ERROR_NOT_SUPPORTED;
+            j->list[j->count++]=absent;
+        }
+    }
     if(!j->error)for(size_t i=0;i<j->count;i++)
         disk_query(j->list+i,j->devices+i,j->devices,i);
     return 0;
@@ -246,12 +266,14 @@ bool volume_collect(App *a)
             DsvmVolume *v=&j->list[i];int k=v->root[0]-L'A';
             if (k<0 || k>=26) continue;
             seen[k]=true;
-            if (_wcsicmp(v->guid,a->volumes[k].guid)) summary_free(&a->results[k]);
+            if (_wcsicmp(v->guid,a->volumes[k].guid)){summary_free(&a->results[k]);rc_top_clear(a,k);}
             a->volumes[k]=*v;
             a->hardware[k]=j->devices[i];j->devices[i]=(DiskSet){0};
         }
-        for (int i=0;i<26;i++) if (!seen[i]) summary_free(&a->results[i]);
+        for (int i=0;i<26;i++) if (!seen[i]){summary_free(&a->results[i]);rc_top_clear(a,i);}
         memcpy(a->present,seen,sizeof(seen));
+        if(a->hub.view.drive&&!seen[a->hub.view.drive-1])a->hub.view.drive=0;
+        if(a->hub.drawer==RC_VOLUME&&!seen[a->hub.focusDisk])rc_close(a);
         if (a->job.thread && (!seen[a->job.slot] || _wcsicmp(a->job.guid,a->volumes[a->job.slot].guid))) job_cancel(a);
         if (a->detail>=0 && !seen[a->detail]) a->detail=-1;
     }
@@ -270,6 +292,6 @@ void task_release(App *a)
     if (a->job.thread) {WaitForSingleObject(a->job.thread,INFINITE);job_collect(a);}
     a->refreshing=false;
     if (a->enumeration.thread) {WaitForSingleObject(a->enumeration.thread,INFINITE);volume_collect(a);}
-    im_free(a);am_unlock(a);
+    im_free(a);am_unlock(a);rc_release(a);
     for (int i=0;i<26;i++) {summary_free(&a->results[i]);disk_clear(a->hardware+i);}
 }

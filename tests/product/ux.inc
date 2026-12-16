@@ -55,7 +55,7 @@ int recovery_child(const wchar_t *config,const wchar_t *mode)
         bool restored=false;for(int k=0;k<26;k++)if(a->results[k].restored && a->results[k].last.counts.files==3)restored=true;
         CHECK(restored);
     }
-    gui_action(a,NAV+(clean?4:verified?3:1));CHECK(wait_recent(a) && !a->scanGate && paint(a));
+    gui_action(a,NAV+(clean?4:verified?3:1));if(clean){CHECK(control(a,RC_TOOLS));gui_action(a,RC_TOOLS);}CHECK(wait_recent(a) && !a->scanGate && paint(a));
     if(clean)CHECK(a->cleanup && a->cleanup->restored && a->cleanup->result.count && a->cleanup->visible_count);
     else{
         Inventory *s=&a->browser->cache;
@@ -170,7 +170,10 @@ static int ui_cases(App *a,const wchar_t *name)
         SendMessageW(a->hwnd,WM_SYSKEYDOWN,VK_RIGHT,1L<<29);CHECK(a->page==2);return 0;
     }
     if(CASE("rail")){
-        CHECK(rail_width(a)==66);rail_to(a,true);a->product->railAt=gui_now()-201;rail_step(a);
+        CHECK(paint(a));
+        if(a->width>=1030)CHECK(rail_width(a)>170);
+        SetWindowPos(a->hwnd,NULL,0,0,gui_scale(a,800),gui_scale(a,665),SWP_NOZORDER|SWP_NOMOVE|SWP_NOACTIVATE);
+        CHECK(paint(a)&&rail_width(a)==66);rail_to(a,true);a->product->railAt=gui_now()-201;rail_step(a);
         CHECK(rail_width(a)>170 && paint(a));rail_to(a,false);a->product->railAt=gui_now()-201;rail_step(a);
         CHECK(rail_width(a)==66 && !a->scanGate);return 0;
     }
@@ -181,7 +184,7 @@ static int ui_cases(App *a,const wchar_t *name)
         SendMessageW(a->hwnd,WM_MOUSELEAVE,0,0);CHECK(!a->product->hover);return 0;
     }
     if(CASE("version")){
-        CHECK(!wcscmp(DSVM_TAG_W,L"v1.0.0") && !(GetWindowLongW(a->hwnd,GWL_STYLE)&WS_VSCROLL));
+        CHECK(!wcscmp(DSVM_TAG_W,L"v1.1.0") && !(GetWindowLongW(a->hwnd,GWL_STYLE)&WS_VSCROLL));
         CHECK(paint(a));gui_scroll(a,a->scrollMax);CHECK(paint(a) && a->scroll==a->scrollMax);return 0;
     }
     if(CASE("privacy")){
@@ -219,7 +222,7 @@ static int recovery_cases(App *a,Fixture *f,const wchar_t *name)
         return 0;
     }
     if(CASE("clean") || CASE("restore-clean")){
-        gui_action(a,NAV+4);CHECK(control(a,CU_UNIFIED) && a->cleanup->scope==CU_ALL);
+        gui_action(a,NAV+4);CHECK(control(a,RC_TOOLS));gui_action(a,RC_TOOLS);CHECK(control(a,CU_UNIFIED) && a->cleanup->scope==CU_ALL);
         gui_action(a,CU_START);CHECK(wait_recent(a) && paint(a) && !a->resultError && a->cleanup->visible_count);
         CHECK(control(a,CU_STORAGE) && a->cleanup->result.count>=6 && a->hasResults);
         if(CASE("restore-clean"))CHECK(settings_save(a) && !child_run(a->settingsPath,L"recover-clean"));
@@ -235,7 +238,8 @@ static int recovery_cases(App *a,Fixture *f,const wchar_t *name)
         /* Same dispatch path, restricted to the dedicated fixture rather than
            traversing an arbitrary user's entire volume in CTest. */
         CHECK(gui_direct(a,k,dir+4) && !a->dialog && !a->page && a->detail==-1 && control(a,CANCEL_SCAN));
-        CHECK(wait_recent(a) && !a->page && a->detail==-1 && control(a,CARD_USAGE+k));
+        CHECK(wait_recent(a) && !a->page && a->detail==-1 && control(a,RC_MORE));gui_action(a,RC_MORE);
+        CHECK(control(a,CARD_USAGE+k));
         CHECK(a->results[k].phase==DSVM_DONE && a->results[k].last.counts.logical==219 && !a->resultError);return 0;
     }
     gui_action(a,NAV+(verified?3:1));b->scope=_wcsdup(dir+4);CHECK(b->scope);

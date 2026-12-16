@@ -3,3 +3,10 @@ LICENSE -text
 third_party/sqlite/NOTICE.txt -text
 *.jpg binary
 *.ico binary
+*.sqlite binary
+*.dkl binary
+*.bin binary
+packs/knowledge/LICENSE-winget.txt -text
+packs/knowledge/catalog.json -text
+packs/so/model.json -text
+src/semantic/*_hash.h -text

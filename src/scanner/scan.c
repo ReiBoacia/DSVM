@@ -28,6 +28,7 @@ typedef struct {
     const DsvmOptions *options;
     DsvmResult *result;
     DsRetainFile retain;
+    bool protected_volume;
     Frame *frames;
     size_t depth, frame_capacity, row_capacity;
 } Scan;
@@ -45,7 +46,7 @@ static void issue(Scan *s, const wchar_t *path, bool dir, DsvmReason why, DWORD 
     if (!ds_add(*n, 1, n) || (code && !ds_add(p->errors, 1, &p->errors))) {
         fail(s, ERROR_ARITHMETIC_OVERFLOW);
     }
-    if (s->options->issue) s->options->issue(path, dir, why, code, s->options->context);
+    if (s->options->issue) s->options->issue(why==DSVM_EXCLUDED?L"":path, dir, why, code, s->options->context);
 }
 
 static bool proceed(Scan *s, const wchar_t *path)
@@ -60,7 +61,7 @@ static bool proceed(Scan *s, const wchar_t *path)
 
 /* Attribute-only opens inspect components but may allow a second open for deletion.
    Request list access as well when sharing must constrain a later open. */
-static DWORD guard_directory(const wchar_t *path, bool list, HANDLE *guard, DsvmReason *why)
+static DWORD guard_directory(const wchar_t *path, bool list, bool restricted, HANDLE *guard, DsvmReason *why)
 {
     DWORD attr = GetFileAttributesW(path);
     if (attr == INVALID_FILE_ATTRIBUTES) return GetLastError();
@@ -76,6 +77,9 @@ static DWORD guard_directory(const wchar_t *path, bool list, HANDLE *guard, Dsvm
     if (!GetFileInformationByHandle(h, &info)) e = GetLastError();
     else if ((*why = ds_policy(info.dwFileAttributes)) != DSVM_IO) e = ERROR_NOT_SUPPORTED;
     else if (!(info.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) e = ERROR_DIRECTORY;
+    if (!e && restricted && !ds_ordinary_ancestor(h,path)) {
+        *why=DSVM_EXCLUDED;e=ERROR_ACCESS_DENIED;
+    }
     if (e) CloseHandle(h);
     else *guard = h;
     return e;
@@ -92,7 +96,7 @@ static void pop(Scan *s)
 static DWORD enter(Scan *s, wchar_t *path, size_t parent, DsvmReason *why)
 {
     Frame f = {0};
-    DWORD e = guard_directory(path, true, &f.guard, why);
+    DWORD e = guard_directory(path, true, s->protected_volume, &f.guard, why);
     if (e) return e;
     f.find = INVALID_HANDLE_VALUE;
     wchar_t *pattern = ds_join(path, L"*");
@@ -137,6 +141,9 @@ static DWORD inspect(const Scan *s, const wchar_t *path, DsvmReason *why, DsvmFi
                            FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL,
                            OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT | FILE_FLAG_OPEN_NO_RECALL, NULL);
     if (h == INVALID_HANDLE_VALUE) return GetLastError();
+    if (s->protected_volume && !ds_single_name(h)) {
+        CloseHandle(h);*why=DSVM_EXCLUDED;return ERROR_ACCESS_DENIED;
+    }
     BY_HANDLE_FILE_INFORMATION i;
     if (!GetFileInformationByHandle(h, &i)) {
         DWORD e = GetLastError();
@@ -173,6 +180,8 @@ static DWORD inspect(const Scan *s, const wchar_t *path, DsvmReason *why, DsvmFi
 static DWORD accept_file(Scan *s, size_t row, const wchar_t *path, const wchar_t *name,
                          DsvmFile file, bool *retained)
 {
+    if (s->protected_volume && s->options->include_entry &&
+        !s->options->include_entry(path,name,file.attributes,s->options->context)) return 0;
     file.directory_index = row;
     DsvmDirectory *dir = &s->result->rows[row];
     DsvmProgress *p = &s->result->progress;
@@ -229,7 +238,7 @@ static void flush_files(Scan *s, size_t row)
                 else e = accept_file(s,row,p->path,leaf+1,p->file,&kept);
             }
             if (e == ERROR_ARITHMETIC_OVERFLOW || e == ERROR_OUTOFMEMORY) fail(s,e);
-            else if (e) issue(s,p->path,false,p->why,p->why == DSVM_IO ? e : 0);
+            else if (e) issue(s,s->protected_volume?L"":p->path,false,p->why,p->why == DSVM_IO ? e : 0);
         }
         if (!kept) free(p->path);
         p->path = NULL;
@@ -254,11 +263,16 @@ static void step(Scan *s)
     f->ready = false;
     const wchar_t *name = f->entry.cFileName;
     if (!wcscmp(name, L".") || !wcscmp(name, L"..")) return;
+    if (s->protected_volume && ds_protected_child(parent,name)) {
+        SecureZeroMemory(&f->entry,sizeof(f->entry));
+        issue(s,L"",true,DSVM_EXCLUDED,0);return;
+    }
     DWORD attr = f->entry.dwFileAttributes;
     wchar_t *path = ds_join(parent, name);
     if (!path) { fail(s, ERROR_OUTOFMEMORY); return; }
     bool dir = (attr & FILE_ATTRIBUTE_DIRECTORY) != 0;
-    if (proceed(s, path) && (!s->options->include_entry ||
+    bool defer=s->protected_volume&&!dir;
+    if (proceed(s, defer?parent:path) && (defer||!s->options->include_entry ||
         s->options->include_entry(path,name,attr,s->options->context))) {
         DsvmReason why = ds_policy(attr);
         DWORD e = ERROR_SUCCESS;
@@ -285,7 +299,7 @@ static void step(Scan *s)
             }
         }
         if (e == ERROR_OUTOFMEMORY || e == ERROR_ARITHMETIC_OVERFLOW) fail(s, e);
-        else if (why != DSVM_IO || e) issue(s, path, dir, why, why == DSVM_IO ? e : 0);
+        else if (why != DSVM_IO || e) issue(s, defer?L"":path, dir, why, why == DSVM_IO ? e : 0);
     }
     free(path);
 }
@@ -294,12 +308,17 @@ static void step(Scan *s)
    access mask after a denied execution guard. No enumeration occurs here. */
 static DWORD pin_ancestors(wchar_t *path, HANDLE **pins, size_t *count, bool pin_names, DsvmReason *why)
 {
+    bool restricted=ds_private_volume(path);
+    if(restricted&&ds_protected_path(path)){*why=DSVM_EXCLUDED;return ERROR_ACCESS_DENIED;}
     size_t capacity = 0, length = wcslen(path);
     for (size_t end = 7; end < length;) {
         wchar_t saved = path[end];
         path[end] = 0;
         HANDLE h = INVALID_HANDLE_VALUE;
-        DWORD e = guard_directory(path, pin_names, &h, why);
+        DWORD e = guard_directory(path, pin_names, restricted, &h, why);
+        if (!e && restricted && !ds_allowed_branch(path,path+end+1)) {
+            CloseHandle(h);*why=DSVM_EXCLUDED;e=ERROR_ACCESS_DENIED;
+        }
         path[end] = saved;
         if (e) return e;
         HANDLE *grown = ds_grow(*pins, *count, &capacity, sizeof(h));
@@ -323,11 +342,37 @@ void ds_guard_close(DsGuard *g)
 DWORD ds_guard_open_share(const wchar_t *path, DWORD access, bool directory, DWORD share, bool pin_names, DsGuard *g)
 {
     memset(g, 0, sizeof(*g));
+    if (!path || wcsncmp(path,L"\\\\?\\",4) || wcslen(path)<7 ||
+        ds_protected_path(path)) return ERROR_ACCESS_DENIED;
+    if (path[5]!=':'||path[6]!='\\'||wcspbrk(path+6,L":/*?<>|\"")) return ERROR_INVALID_NAME;
+    for (const wchar_t *c=path+7;*c;){
+        size_t n=wcscspn(c,L"\\");
+        if(!n||(n==1&&c[0]=='.')||(n==2&&!wcsncmp(c,L"..",2)))return ERROR_INVALID_NAME;
+        c+=n;if(*c)c++;
+    }
+    wchar_t root[4]={path[4],L':',L'\\',0};
+    DWORD check=ds_local_root(root);
+    if(check)return check;
+    bool restricted=ds_private_volume(path);
     wchar_t *copy = ds_join(path, L"");
     if (!copy) return ERROR_OUTOFMEMORY;
     DsvmReason why = DSVM_IO;
     DWORD e = pin_ancestors(copy, &g->pins, &g->count, pin_names, &why);
-    if (!e && directory) e = guard_directory(copy, false, &g->h, &why);
+    if(!e && restricted && !directory){
+        HANDLE gate=CreateFileW(copy,FILE_READ_ATTRIBUTES,FILE_SHARE_READ,NULL,OPEN_EXISTING,
+             FILE_FLAG_OPEN_REPARSE_POINT|FILE_FLAG_OPEN_NO_RECALL,NULL);
+        if(gate==INVALID_HANDLE_VALUE)e=GetLastError();
+        else{
+            if(!ds_single_name(gate))e=ERROR_ACCESS_DENIED;
+            else{
+                HANDLE *pins=realloc(g->pins,(g->count+1)*sizeof(*g->pins));
+                if(!pins)e=ERROR_OUTOFMEMORY;
+                else{g->pins=pins;g->pins[g->count++]=gate;gate=INVALID_HANDLE_VALUE;}
+            }
+            if(gate!=INVALID_HANDLE_VALUE)CloseHandle(gate);
+        }
+    }
+    if (!e && directory) e = guard_directory(copy, false, restricted, &g->h, &why);
     else if (!e) {
         DWORD a = GetFileAttributesW(copy);
         if (a == INVALID_FILE_ATTRIBUTES) e = GetLastError();
@@ -338,7 +383,8 @@ DWORD ds_guard_open_share(const wchar_t *path, DWORD access, bool directory, DWO
             if (g->h == INVALID_HANDLE_VALUE) e = GetLastError();
             else {
                 BY_HANDLE_FILE_INFORMATION i;
-                if (!GetFileInformationByHandle(g->h, &i)) e = GetLastError();
+                if (restricted && !ds_single_name(g->h)) e=ERROR_ACCESS_DENIED;
+                else if (!GetFileInformationByHandle(g->h, &i)) e = GetLastError();
                 else if (ds_policy(i.dwFileAttributes) != DSVM_IO ||
                          (i.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) e = ERROR_NOT_SUPPORTED;
             }
@@ -374,8 +420,10 @@ DsvmState ds_inventory_scan(const wchar_t *target, const DsvmOptions *options, D
     size_t count = 0;
     DsvmReason why = DSVM_IO;
     DWORD e = ds_path(target, &path);
+    if(!e)s.protected_volume=ds_private_volume(path);
+    if(e==ERROR_ACCESS_DENIED)why=DSVM_EXCLUDED;
     if (!e && proceed(&s, path)) {
-        e = pin_ancestors(path, &pins, &count, false, &why);
+        e = pin_ancestors(path, &pins, &count, s.protected_volume, &why);
         if (!e) e = enter(&s, path, SIZE_MAX, &why);
         if (!e) path = NULL;
     }
@@ -404,7 +452,7 @@ DsvmState ds_inventory_scan(const wchar_t *target, const DsvmOptions *options, D
     if (e) fail(&s, e);
     if (out->progress.state == DSVM_RUNNING)
         out->progress.state = out->progress.errors ? DSVM_PARTIAL : DSVM_COMPLETE;
-    if (s.options->progress) s.options->progress(&out->progress, target ? target : L"",
+    if (s.options->progress) s.options->progress(&out->progress, why!=DSVM_EXCLUDED&&target ? target : L"",
                                                  s.options->context);
     return out->progress.state;
 }

@@ -95,6 +95,7 @@ static bool start(App *a,bool scan)
 bool ex_scan(App *a)
 {
     Browser *b=a->browser;if(!b || !b->scope || !*b->scope || hu_saving(a) || ex_busy(a)||a->job.thread) return false;
+    b->runInsights=false;
     b->runScope=_wcsdup(b->scope);if(!b->runScope) return false;
     if(swprintf(b->rules,32768,L"%ls\\config\\classification.rules",a->baseDir)<0) {free(b->runScope);b->runScope=NULL;return false;}
     if(GetFileAttributesW(b->rules)==INVALID_FILE_ATTRIBUTES && GetLastError()==ERROR_FILE_NOT_FOUND) *b->rules=0;
@@ -120,6 +121,7 @@ static void clear_pages(Browser *b)
 }
 static void retire(Browser *b,const Inventory *next)
 {
+    b->cache.insightsPending=false;
     if(b->parked.scope && next->scope && !wcscmp(b->parked.scope,next->scope))ex_inventory_free(&b->parked);
     if(!b->cache.scope || b->cache.stale || !next->scope || !wcscmp(b->cache.scope,next->scope) ||
        b->cache.data.count>50000){ex_inventory_free(&b->cache);return;}
@@ -130,6 +132,7 @@ bool ex_restore(App *a,const wchar_t *scope)
     Browser *b=a->browser;
     if(recent_busy(a) || !scope || !b || b->thread || b->modal || a->job.thread || hu_saving(a) || a->report ||
        !b->parked.scope || b->parked.stale || wcscmp(scope,b->parked.scope) || (b->cache.scope && !wcscmp(scope,b->cache.scope)))return false;
+    b->cache.insightsPending=b->parked.insightsPending=false;
     clear_pages(b);Inventory old=b->cache;b->cache=b->parked;b->parked=old;
     if(b->cache.branches && b->cache.first!=SIZE_MAX && b->cache.branches[b->cache.first].sibling==SIZE_MAX)
         b->views[0].directory=b->cache.first;
@@ -145,7 +148,7 @@ void ex_take_overview(App *a,Inventory *s)
             clear_pages(b);retire(b,s);b->cache=*s;*s=(Inventory){0};
             free(b->scope);b->scope=scope;
             if(b->cache.branches && b->cache.first!=SIZE_MAX && b->cache.branches[b->cache.first].sibling==SIZE_MAX)b->views[0].directory=b->cache.first;
-            if(!a->closing && !b->cache.restored)hu_new_scan(a);
+            if(!a->closing && !b->cache.restored && !b->cache.owners)hu_new_scan(a);
             ex_query(a);
         }
     }
@@ -161,9 +164,11 @@ bool ex_collect(App *a)
         clear_pages(b);retire(b,&b->incoming);
         b->cache=b->incoming;b->incoming=(Inventory){0};
         b->cache.stale=b->invalidated;
+        b->cache.insightsPending=b->runInsights&&!b->invalidated&&!a->prefs.skipInsights&&!a->closing;
+        b->runInsights=false;
         if(b->cache.data.dir_count && b->cache.branches && b->cache.first!=SIZE_MAX && b->cache.branches[b->cache.first].sibling==SIZE_MAX)
             b->views[0].directory=b->cache.first;
-        summary_observe(a,&b->cache);recent_save(a,false);if(!a->closing && !b->cache.restored)hu_new_scan(a);
+        summary_observe(a,&b->cache);recent_save(a,false);if(!a->closing && !b->cache.restored && !b->cache.owners)hu_new_scan(a);
     } else {
         Projection *p=b->pages+b->origin-1;ex_projection_free(p);*p=b->result;p->ready=true;b->result=(Projection){0};
         if(b->resume==b->origin){
@@ -178,6 +183,7 @@ void ex_mark_stale(App *a)
 {
     Browser *b=a->browser;if(!b)return;
     b->cache.stale=b->parked.stale=true;
+    b->cache.insightsPending=b->parked.insightsPending=false;
     if(b->thread && b->scan){b->invalidated=true;ex_cancel(a);}
 }
 void ex_release(App *a)

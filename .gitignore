@@ -9,6 +9,8 @@ CMakeUserPresets.json
 *.db
 *.db-*
 *.sqlite*
+!/packs/knowledge/semantics.sqlite
+!/packs/knowledge/public.sqlite
 *.dmp
 *.log
 *.pdb
