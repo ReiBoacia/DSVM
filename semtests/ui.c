@@ -3,6 +3,7 @@
 #endif
 #define COBJMACROS
 #include "semantic_ui.h"
+#include <commctrl.h>
 #include <wincodec.h>
 #include <objbase.h>
 #include <psapi.h>
@@ -172,9 +173,33 @@ static bool click(App *a,int id)
     SendMessageW(a->hwnd,WM_LBUTTONDOWN,MK_LBUTTON,pos);
     SendMessageW(a->hwnd,WM_LBUTTONUP,0,pos);return true;
 }
+/* The hidden fixture may be larger than a hosted runner's virtual monitor.
+   Keep the production minimum and require the exact requested frame, even
+   for the 200% DPI passes. Only subclass this window during SetWindowPos. */
+static LRESULT CALLBACK fixture_frame(HWND hwnd,UINT msg,WPARAM wp,LPARAM lp,UINT_PTR id,DWORD_PTR data)
+{
+    (void)id;
+    LRESULT result=DefSubclassProc(hwnd,msg,wp,lp);
+    if(msg==WM_GETMINMAXINFO){
+        MINMAXINFO *mm=(MINMAXINFO*)lp;
+        const SIZE *frame=(const SIZE*)data;
+        if(mm->ptMaxTrackSize.x<frame->cx)mm->ptMaxTrackSize.x=frame->cx;
+        if(mm->ptMaxTrackSize.y<frame->cy)mm->ptMaxTrackSize.y=frame->cy;
+    }
+    return result;
+}
 static void resize(App *a,int w,int h)
 {
-    SetWindowPos(a->hwnd,NULL,0,0,gui_scale(a,w),gui_scale(a,h),SWP_NOMOVE|SWP_NOACTIVATE|SWP_NOZORDER);
+    SIZE frame={gui_scale(a,w),gui_scale(a,h)};
+    RECT box={0};
+    if(!SetWindowSubclass(a->hwnd,fixture_frame,1,(DWORD_PTR)&frame))exit(1);
+    BOOL ok=SetWindowPos(a->hwnd,NULL,0,0,frame.cx,frame.cy,SWP_NOMOVE|SWP_NOACTIVATE|SWP_NOZORDER);
+    if(!RemoveWindowSubclass(a->hwnd,fixture_frame,1)||!ok||!GetWindowRect(a->hwnd,&box)||
+       box.right-box.left!=frame.cx||box.bottom-box.top!=frame.cy){
+        fprintf(stderr,"Fixture requested %ld x %ld, got %ld x %ld at %u DPI\n",
+                frame.cx,frame.cy,box.right-box.left,box.bottom-box.top,(unsigned)a->dpi);
+        exit(1);
+    }
     a->scroll=0;paint(a);
 }
 /* Capture the app's own off-screen paint, never any pixels from the desktop.
